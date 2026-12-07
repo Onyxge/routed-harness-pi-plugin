@@ -1,0 +1,37 @@
+# Smoke runs
+
+Setup checks, not graded runs. Nothing here goes into RESULTS.md.
+
+## 2026-12-07 oracle run
+
+Checks that Docker, the dataset, the task image and the repository's tests work on this machine.
+The oracle applies the reference patch, so a pass says nothing about routing.
+
+- Command, run from `eval/`:
+  `uv run harbor run -d swe-rebench/swe-rebench-leaderboard -a oracle -i "*valohai__valohai-cli-321" -n 1 -o ../runs/smoke --quiet`
+- Harbor 0.28.0, pinned in `eval/pyproject.toml` and `eval/uv.lock`.
+- Task: `swe-rebench/valohai__valohai-cli-321`, task digest `sha256:94f1ba6f53b2904041afd1eb25d5130b2226246438eee21bed05fa9b9e4a8c09`.
+  The issue was created on 2025-01-30, in SWE-rebench's 2025_01 split, so it is far older than any window the held-out list can come from.
+- Result: reward 1.0. Both fail-to-pass tests passed, and the pass-to-pass tests still passed (`2026-12-07__17-31-18/.../verifier/report.json`).
+- Time: 1 min 25 s in total. Environment setup (image pull and build) took 70 s, the oracle took 0.5 s and the tests took 4 s.
+- Disk: free space went from 31 GB to 28 GB. Harbor deleted the task environment afterwards (`--delete` is the default), so every run pulls its image again.
+- The task requests 1 CPU, 8 GB of memory and 16 GB of storage (`task.toml`).
+
+## 2026-12-07 key-delivery check (`2026-12-07T18-33-41Z_keycheck`)
+
+Free check that `routed_eval.safe_pi:SafePi` passes the OpenRouter key into the task container through a file, never on a host command line. No model is called.
+- Command, run from `eval/`: `uv run python -m routed_eval.guard --label keycheck --task "*valohai__valohai-cli-321" --model openrouter/openai/gpt-6.2-sol --keycheck`
+- Result: `keycheck.txt` in the container reads `present: OPENROUTER_API_KEY` and `keys_file_deleted`. In all 5 watchdog samples, no host command line contained the key.
+
+## 2026-12-07 run (b): plain Pi on A (`2026-12-07T18-53-50Z_sol-A-smoke`)
+
+- Command, run from `eval/`: `uv run python -m routed_eval.guard --label sol-A-smoke --task "*valohai__valohai-cli-321" --agent routed_eval.safe_pi:SafePi --model openrouter/openai/gpt-6.2-sol`
+- Pi 1.8.0 ran Sol at thinking level medium. Reward 1.0.
+- Size: 19 calls; 4 min 20 s end to end, of which the agent took 2 min 17 s.
+- Cost: $0.1121419. OpenRouter's key usage (0 before), Harbor's `cost_usd` and Pi's own computed cost agree.
+- Per-call billing is in `openrouter_generations.json`; every call was served by OpenAI.
+
+## 2026-12-07 run (c): one classify() call (`eval/checks/classify-check.ts`)
+
+- Run in a throwaway `node:22-slim` container with Pi 1.8.0. Only the TypeSafe key was passed in, through an owner-only env file that was deleted afterwards. The image was removed afterwards too.
+- Result: `typesafe/jev-latest` answered `standard` (probability 1.0, confidence 1.0) in 211 ms, using 353 input and 33 output tokens. Pi records the cost as $0 because it has no catalog price for this model.

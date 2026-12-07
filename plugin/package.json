@@ -1,0 +1,17 @@
+{
+  "name": "routed-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pi plugin that routes each LLM call and sub-task to a model and effort under a readable policy",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./src/index.ts"]
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0"
+  }
+}

@@ -1,0 +1,28 @@
+fatal: bad revision 'HEAD'
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:59 0:00:00
+
+swe-rebench/swe-rebench-leaderboard • pi • openai/gpt-6.2-sol
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 59s
+Results written to 
+/home/yonatan/Tenx-trp2/routed-harness/runs/smoke/2026-12-07T18-53-50Z_sol-A-smo
+ke/jobs/2026-12-07__18-53-54/result.json
+Inspect results by running `harbor view 
+/home/yonatan/Tenx-trp2/routed-harness/runs/smoke/2026-12-07T18-53-50Z_sol-A-smo
+ke/jobs`
+Share results by running `harbor upload 
+/home/yonatan/Tenx-trp2/routed-harness/runs/smoke/2026-12-07T18-53-50Z_sol-A-smo
+ke/jobs/2026-12-07__18-53-54`
+

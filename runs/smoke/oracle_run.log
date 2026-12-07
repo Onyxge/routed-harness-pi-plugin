@@ -1,0 +1,27 @@
+Tip: There are many benchmarks available in Harbor's registry.
+Run `harbor datasets list` to see all available datasets.
+
+fatal: bad revision 'HEAD'
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:25 0:00:00
+
+swe-rebench/swe-rebench-leaderboard • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 25s
+Results written to ../runs/smoke/2026-12-07__17-31-18/result.json
+Inspect results by running `harbor view ../runs/smoke`
+Share results by running `harbor upload ../runs/smoke/2026-12-07__17-31-18`
+
+harbor exit 0
+/dev/sda1       387G  360G   28G  93% /

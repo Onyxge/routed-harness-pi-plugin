@@ -1,0 +1,9 @@
+# Secrets: keys live only in .env (see .env.example)
+.env
+
+# Dependencies and build output
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
