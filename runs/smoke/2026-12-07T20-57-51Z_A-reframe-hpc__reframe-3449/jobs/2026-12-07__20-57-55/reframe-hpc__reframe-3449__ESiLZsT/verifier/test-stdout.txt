@@ -1,0 +1,37 @@
+Updated 0 paths from 17e29c0d
+============================= test session starts ==============================
+collecting ... collected 12 items
+
+unittests/test_typecheck.py::test_bool_type PASSED                       [  8%]
+unittests/test_typecheck.py::test_duration_type PASSED                   [ 16%]
+unittests/test_typecheck.py::test_list_type FAILED                       [ 25%]
+unittests/test_typecheck.py::test_set_type PASSED                        [ 33%]
+unittests/test_typecheck.py::test_uniform_tuple_type PASSED              [ 41%]
+unittests/test_typecheck.py::test_non_uniform_tuple_type PASSED          [ 50%]
+unittests/test_typecheck.py::test_mapping_type PASSED                    [ 58%]
+unittests/test_typecheck.py::test_str_type PASSED                        [ 66%]
+unittests/test_typecheck.py::test_type_names PASSED                      [ 75%]
+unittests/test_typecheck.py::test_custom_types PASSED                    [ 83%]
+unittests/test_typecheck.py::test_custom_types_conversion PASSED         [ 91%]
+unittests/test_typecheck.py::test_composition_of_types PASSED            [100%]
+
+=================================== FAILURES ===================================
+/testbed/reframe/utility/typecheck.py:221: ValueError: invalid literal for int() with base 10: '[1'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED unittests/test_typecheck.py::test_bool_type
+PASSED unittests/test_typecheck.py::test_duration_type
+PASSED unittests/test_typecheck.py::test_set_type
+PASSED unittests/test_typecheck.py::test_uniform_tuple_type
+PASSED unittests/test_typecheck.py::test_non_uniform_tuple_type
+PASSED unittests/test_typecheck.py::test_mapping_type
+PASSED unittests/test_typecheck.py::test_str_type
+PASSED unittests/test_typecheck.py::test_type_names
+PASSED unittests/test_typecheck.py::test_custom_types
+PASSED unittests/test_typecheck.py::test_custom_types_conversion
+PASSED unittests/test_typecheck.py::test_composition_of_types
+FAILED unittests/test_typecheck.py::test_list_type - ValueError: invalid lite...
+========================= 1 failed, 11 passed in 0.08s =========================
+Updated 1 path from 17e29c0d
+SWE-rebench results:
+FAILED

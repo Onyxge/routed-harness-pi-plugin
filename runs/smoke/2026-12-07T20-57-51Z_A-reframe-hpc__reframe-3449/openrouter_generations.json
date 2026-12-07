@@ -1,0 +1,470 @@
+[
+ {
+  "responseId": "gen-1796677165-MSX7RoXvI3eRHlU663Ek",
+  "provider": "OpenAI",
+  "native_prompt": 1159,
+  "native_cached": 0,
+  "native_completion": 45,
+  "native_reasoning": 0,
+  "cost_usd": 0.003346,
+  "cache_discount": -0.000578,
+  "pi_usage": {
+   "input": 3,
+   "output": 45,
+   "cacheRead": 0,
+   "cacheWrite": 1156,
+   "reasoning": 0,
+   "totalTokens": 1204,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00045,
+    "cacheRead": 0,
+    "cacheWrite": 0.00289,
+    "total": 0.003346,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677167-l5oYC1C1TUZEy5RCW4EN",
+  "provider": "OpenAI",
+  "native_prompt": 1298,
+  "native_cached": 1156,
+  "native_completion": 42,
+  "native_reasoning": 0,
+  "cost_usd": 0.0008891,
+  "cache_discount": 0.0021269,
+  "pi_usage": {
+   "input": 3,
+   "output": 42,
+   "cacheRead": 1156,
+   "cacheWrite": 139,
+   "reasoning": 0,
+   "totalTokens": 1340,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00042,
+    "cacheRead": 0.0001156,
+    "cacheWrite": 0.0003475,
+    "total": 0.0008891,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677169-ofLx2acnz7Ryp55GOuak",
+  "provider": "OpenAI",
+  "native_prompt": 1469,
+  "native_cached": 1295,
+  "native_completion": 47,
+  "native_reasoning": 0,
+  "cost_usd": 0.001033,
+  "cache_discount": 0.002375,
+  "pi_usage": {
+   "input": 3,
+   "output": 47,
+   "cacheRead": 1295,
+   "cacheWrite": 171,
+   "reasoning": 0,
+   "totalTokens": 1516,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00047,
+    "cacheRead": 0.0001295,
+    "cacheWrite": 0.0004275,
+    "total": 0.001033,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677171-l5XDS86eA7WnnJx36NaO",
+  "provider": "OpenAI",
+  "native_prompt": 1685,
+  "native_cached": 1466,
+  "native_completion": 27,
+  "native_reasoning": 0,
+  "cost_usd": 0.0009626,
+  "cache_discount": 0.0026774,
+  "pi_usage": {
+   "input": 3,
+   "output": 27,
+   "cacheRead": 1466,
+   "cacheWrite": 216,
+   "reasoning": 0,
+   "totalTokens": 1712,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00027,
+    "cacheRead": 0.0001466,
+    "cacheWrite": 0.00054,
+    "total": 0.0009626,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677172-pX1B8oORa132kR33dEa4",
+  "provider": "OpenAI",
+  "native_prompt": 1777,
+  "native_cached": 1682,
+  "native_completion": 164,
+  "native_reasoning": 0,
+  "cost_usd": 0.0020442,
+  "cache_discount": 0.0031498,
+  "pi_usage": {
+   "input": 3,
+   "output": 164,
+   "cacheRead": 1682,
+   "cacheWrite": 92,
+   "reasoning": 0,
+   "totalTokens": 1941,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00164,
+    "cacheRead": 0.00016820000000000002,
+    "cacheWrite": 0.00023,
+    "total": 0.0020442,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677176-2DA3MSXMWmteP58qMtXD",
+  "provider": "OpenAI",
+  "native_prompt": 5158,
+  "native_cached": 1774,
+  "native_completion": 227,
+  "native_reasoning": 0,
+  "cost_usd": 0.0109059,
+  "cache_discount": 0.0016801,
+  "pi_usage": {
+   "input": 3,
+   "output": 227,
+   "cacheRead": 1774,
+   "cacheWrite": 3381,
+   "reasoning": 0,
+   "totalTokens": 5385,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00227,
+    "cacheRead": 0.0001774,
+    "cacheWrite": 0.0084525,
+    "total": 0.0109059,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677180-nlNf1q0B9QLaxcaIkSrL",
+  "provider": "OpenAI",
+  "native_prompt": 8127,
+  "native_cached": 5155,
+  "native_completion": 34,
+  "native_reasoning": 0,
+  "cost_usd": 0.008284,
+  "cache_discount": 0.00831,
+  "pi_usage": {
+   "input": 3,
+   "output": 34,
+   "cacheRead": 5155,
+   "cacheWrite": 2969,
+   "reasoning": 0,
+   "totalTokens": 8161,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00034,
+    "cacheRead": 0.0005155,
+    "cacheWrite": 0.0074225,
+    "total": 0.008284,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677181-6QDP0F487f0QNeOrD8AD",
+  "provider": "OpenAI",
+  "native_prompt": 10335,
+  "native_cached": 8124,
+  "native_completion": 88,
+  "native_reasoning": 54,
+  "cost_usd": 0.0072184,
+  "cache_discount": 0.0143316,
+  "pi_usage": {
+   "input": 3,
+   "output": 88,
+   "cacheRead": 8124,
+   "cacheWrite": 2208,
+   "reasoning": 54,
+   "totalTokens": 10423,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00088,
+    "cacheRead": 0.0008124000000000001,
+    "cacheWrite": 0.00552,
+    "total": 0.0072184,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677184-uT1N882jhwF3omoyCndJ",
+  "provider": "OpenAI",
+  "native_prompt": 11853,
+  "native_cached": 10332,
+  "native_completion": 374,
+  "native_reasoning": 249,
+  "cost_usd": 0.0085742,
+  "cache_discount": 0.0188718,
+  "pi_usage": {
+   "input": 3,
+   "output": 374,
+   "cacheRead": 10332,
+   "cacheWrite": 1518,
+   "reasoning": 249,
+   "totalTokens": 12227,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00374,
+    "cacheRead": 0.0010332000000000002,
+    "cacheWrite": 0.003795,
+    "total": 0.0085742,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677192-53YWfjBB7suXwNbsbtjj",
+  "provider": "OpenAI",
+  "native_prompt": 14146,
+  "native_cached": 11850,
+  "native_completion": 144,
+  "native_reasoning": 57,
+  "cost_usd": 0.0083635,
+  "cache_discount": 0.0213685,
+  "pi_usage": {
+   "input": 3,
+   "output": 144,
+   "cacheRead": 11850,
+   "cacheWrite": 2293,
+   "reasoning": 57,
+   "totalTokens": 14290,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00144,
+    "cacheRead": 0.001185,
+    "cacheWrite": 0.0057325,
+    "total": 0.0083635,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677196-VIcLg5bp4iRKiUJ2XsDo",
+  "provider": "OpenAI",
+  "native_prompt": 14545,
+  "native_cached": 14143,
+  "native_completion": 446,
+  "native_reasoning": 166,
+  "cost_usd": 0.0068778,
+  "cache_discount": 0.0266722,
+  "pi_usage": {
+   "input": 3,
+   "output": 446,
+   "cacheRead": 14143,
+   "cacheWrite": 399,
+   "reasoning": 166,
+   "totalTokens": 14991,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00446,
+    "cacheRead": 0.0014143,
+    "cacheWrite": 0.0009975,
+    "total": 0.0068778,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677205-A40YVkK3dGsZsfc88URx",
+  "provider": "OpenAI",
+  "native_prompt": 15019,
+  "native_cached": 14542,
+  "native_completion": 628,
+  "native_reasoning": 0,
+  "cost_usd": 0.0089252,
+  "cache_discount": 0.0273928,
+  "pi_usage": {
+   "input": 3,
+   "output": 628,
+   "cacheRead": 14542,
+   "cacheWrite": 474,
+   "reasoning": 0,
+   "totalTokens": 15647,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00628,
+    "cacheRead": 0.0014542000000000001,
+    "cacheWrite": 0.001185,
+    "total": 0.0089252,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677216-9gYHgdcIWl9tBLVIO2a1",
+  "provider": "OpenAI",
+  "native_prompt": 16279,
+  "native_cached": 15016,
+  "native_completion": 57,
+  "native_reasoning": 0,
+  "cost_usd": 0.0052276,
+  "cache_discount": 0.0279004,
+  "pi_usage": {
+   "input": 3,
+   "output": 57,
+   "cacheRead": 15016,
+   "cacheWrite": 1260,
+   "reasoning": 0,
+   "totalTokens": 16336,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00057,
+    "cacheRead": 0.0015016,
+    "cacheWrite": 0.00315,
+    "total": 0.0052276,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677219-fXLASFQJbR2CfuIttoko",
+  "provider": "OpenAI",
+  "native_prompt": 16367,
+  "native_cached": 16276,
+  "native_completion": 403,
+  "native_reasoning": 194,
+  "cost_usd": 0.0058836,
+  "cache_discount": 0.0308804,
+  "pi_usage": {
+   "input": 3,
+   "output": 403,
+   "cacheRead": 16276,
+   "cacheWrite": 88,
+   "reasoning": 194,
+   "totalTokens": 16770,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00403,
+    "cacheRead": 0.0016276,
+    "cacheWrite": 0.00022,
+    "total": 0.0058836,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677228-Mq12aap5bASRcmQ1EyGU",
+  "provider": "OpenAI",
+  "native_prompt": 16798,
+  "native_cached": 16364,
+  "native_completion": 56,
+  "native_reasoning": 0,
+  "cost_usd": 0.0032799,
+  "cache_discount": 0.0308761,
+  "pi_usage": {
+   "input": 3,
+   "output": 56,
+   "cacheRead": 16364,
+   "cacheWrite": 431,
+   "reasoning": 0,
+   "totalTokens": 16854,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00056,
+    "cacheRead": 0.0016364,
+    "cacheWrite": 0.0010775,
+    "total": 0.0032799,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677286-RuDJH2qiZWNGQDcF7rBF",
+  "provider": "OpenAI",
+  "native_prompt": 17861,
+  "native_cached": 16795,
+  "native_completion": 31,
+  "native_reasoning": 0,
+  "cost_usd": 0.004653,
+  "cache_discount": 0.031379,
+  "pi_usage": {
+   "input": 3,
+   "output": 31,
+   "cacheRead": 16795,
+   "cacheWrite": 1063,
+   "reasoning": 0,
+   "totalTokens": 17892,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00031,
+    "cacheRead": 0.0016795000000000002,
+    "cacheWrite": 0.0026575,
+    "total": 0.004653,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677287-tcnMJmDJifoQ7RFlpWdl",
+  "provider": "OpenAI",
+  "native_prompt": 18379,
+  "native_cached": 17858,
+  "native_completion": 67,
+  "native_reasoning": 0,
+  "cost_usd": 0.0037568,
+  "cache_discount": 0.0336712,
+  "pi_usage": {
+   "input": 3,
+   "output": 67,
+   "cacheRead": 17858,
+   "cacheWrite": 518,
+   "reasoning": 0,
+   "totalTokens": 18446,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00067,
+    "cacheRead": 0.0017858000000000001,
+    "cacheWrite": 0.001295,
+    "total": 0.0037568,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796677344-o0j919UK3kUNv56YfIaQ",
+  "provider": "OpenAI",
+  "native_prompt": 18514,
+  "native_cached": 18376,
+  "native_completion": 131,
+  "native_reasoning": 0,
+  "cost_usd": 0.0034911,
+  "cache_discount": 0.0348469,
+  "pi_usage": {
+   "input": 3,
+   "output": 131,
+   "cacheRead": 18376,
+   "cacheWrite": 135,
+   "reasoning": 0,
+   "totalTokens": 18645,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00131,
+    "cacheRead": 0.0018376000000000002,
+    "cacheWrite": 0.0003375,
+    "total": 0.0034911,
+    "totalFromProvider": true
+   }
+  }
+ }
+]

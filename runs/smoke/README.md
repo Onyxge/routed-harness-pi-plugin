@@ -35,3 +35,23 @@ Free check that `routed_eval.safe_pi:SafePi` passes the OpenRouter key into the 
 
 - Run in a throwaway `node:22-slim` container with Pi 1.8.0. Only the TypeSafe key was passed in, through an owner-only env file that was deleted afterwards. The image was removed afterwards too.
 - Result: `typesafe/jev-latest` answered `standard` (probability 1.0, confidence 1.0) in 211 ms, using 353 input and 33 output tokens. Pi records the cost as $0 because it has no catalog price for this model.
+
+## 2026-12-07 oracle checks of the tuning tasks (`*_oracle-*`)
+
+All 10 tasks in `eval/tuning_tasks.txt` passed with Harbor's oracle agent, which calls no model. Each check took 88 to 123 s, and disk returned to 30.9 GB after each. Results are in `eval/data/oracle_check.json`.
+
+## 2026-12-07 mid-run model-change test (`2026-12-07T20-45-00Z_midrun-switch`)
+
+Four short Pi sessions ran in a throwaway container (`eval/checks/midrun-switch.ts`). Per-call results are in `report.txt`; together they cost $0.014.
+
+## 2026-12-07 A (Sol) on the three smallest tuning tasks (`*_A-*`)
+
+Plain Pi on `openrouter/openai/gpt-6.2-sol`, with a 100-turn cap, run through the guard and SafePi. Billed costs come from OpenRouter's per-call records (`openrouter_generations.json`):
+
+| Task | Result | Calls | Cost | Cache hits | Longest prompt | Agent time |
+|---|---|---|---|---|---|---|
+| ASPP__pelita-875 | pass | 13 | $0.0487 | 87% | 11,779 tokens | 41 s |
+| tobymao__sqlglot-4569 | pass | 23 | $0.0843 | 93% | 15,142 tokens | 4 min 20 s |
+| reframe-hpc__reframe-3449 | fail | 18 | $0.0937 | 90% | 18,514 tokens | 3 min 3 s |
+
+All 54 calls were served by OpenAI.
