@@ -1,0 +1,27 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:12 0:00:00
+
+swe-rebench/swe-rebench-leaderboard • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 12s
+Results written to 
+/home/yonatan/Tenx-trp2/routed-harness/runs/smoke/2026-12-07T20-35-59Z_oracle-re
+frame-hpc__reframe-3449/jobs/2026-12-07__20-36-03/result.json
+Inspect results by running `harbor view 
+/home/yonatan/Tenx-trp2/routed-harness/runs/smoke/2026-12-07T20-35-59Z_oracle-re
+frame-hpc__reframe-3449/jobs`
+Share results by running `harbor upload 
+/home/yonatan/Tenx-trp2/routed-harness/runs/smoke/2026-12-07T20-35-59Z_oracle-re
+frame-hpc__reframe-3449/jobs/2026-12-07__20-36-03`
+

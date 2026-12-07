@@ -1,0 +1,74 @@
+# Machine-readable copy of POLICY.md. Every rule id here appears in POLICY.md and
+# the other way round (eval/tests/test_policy.py). Values marked guess there are guesses here.
+version: "0.2"
+status: draft-untuned
+prices_file: prices/prices.yaml
+
+models:
+  id: M1
+  A: {model: openrouter/openai/gpt-6.2-sol, effort: medium, allowed_efforts: [low, medium, high]}
+  B: {model: anthropic/claude-haiku-5-5, effort: medium, allowed_efforts: [low, medium]}
+
+engine_advice:
+  id: G1
+  min_confidence: 0.6
+
+start:
+  id: S1
+  model: A
+  routine_start: {model: B, min_confidence: 0.9}
+
+floors:
+  trigger: edit            # creating or editing a matching file; reads do not count
+  sticky: true             # once fired, holds for the rest of the task
+  hold_edit_on_b: true     # B's edit to a matching file is held back; A makes it
+  rules:
+    - {id: F1, min: A, path_globs: ["**/payments/**", "**/auth/**", "**/billing/**"]}
+    - {id: F2, min: A, path_contains: [security, crypto, secret, ssl, auth_token, access_token]}
+    - {id: F3, min: A, path_globs: ["**/migrations/**", "**/alembic/**"]}
+    - {id: F4, min: A, path_globs: [".github/workflows/**", "**/setup.py", "**/setup.cfg", "**/pyproject.toml"]}
+    - {id: F5, min: A, python_imports: [threading, asyncio, multiprocessing], keep_if_fires_on_fewer_than: 0.5}
+
+cost_ceiling:
+  id: C1
+  usd: null                         # unset until the tuning runs
+  median_a_task_multiplier: 1.5
+  projection_window_calls: 5
+  on_exceed: step_down_to_B
+
+latency_guard:
+  id: L1
+  min_b_calls: 3
+  max_ratio_to_a_median: 2.0
+
+step_down:
+  id: D1
+  clean_calls: 3
+  requires_payback: true
+  expected_remaining_calls: {median_calls_per_task: null, default_median: 30, minimum: 5}
+
+step_up:
+  id: U1
+  signals_required: 2
+  signals:
+    command_error: {excludes: [search_without_matches, first_run_of_reproducing_test]}
+    test_still_failing_after_fix_edit: {}
+    same_region_edits: 3
+    calls_without_progress: 4
+
+no_switch:
+  - {id: N1, when: target_context_window_smaller_than_conversation}
+  - {id: N2, when: switched_within_calls, calls: 5, unless: floor}
+
+effort:
+  id: E1
+  change_priced_as_switch: {A: true, B: false}   # measured 7 Dec: Sol's cache is lost, Haiku's kept
+
+subtasks:
+  id: T1
+  model: B
+  floors_apply: true
+
+off_switch:
+  id: O1
+  pins: A

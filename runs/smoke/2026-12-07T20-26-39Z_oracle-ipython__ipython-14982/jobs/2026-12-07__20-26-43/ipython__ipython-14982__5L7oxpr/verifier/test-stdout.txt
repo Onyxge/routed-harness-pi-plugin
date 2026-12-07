@@ -1,0 +1,372 @@
+Updated 1 path from e07bc6831
+============================= test session starts ==============================
+collecting ... collected 175 items
+
+tests/test_completer.py::test_unicode_range PASSED                       [  0%]
+tests/test_completer.py::test_protect_filename[abc-abc] PASSED           [  1%]
+tests/test_completer.py::test_protect_filename[ abc-\\ abc] PASSED       [  1%]
+tests/test_completer.py::test_protect_filename[a bc-a\\ bc] PASSED       [  2%]
+tests/test_completer.py::test_protect_filename[a  bc-a\\ \\ bc] PASSED   [  2%]
+tests/test_completer.py::test_protect_filename[  bc-\\ \\ bc] PASSED     [  3%]
+tests/test_completer.py::test_protect_filename[a(bc-a\\(bc] PASSED       [  4%]
+tests/test_completer.py::test_protect_filename[a)bc-a\\)bc] PASSED       [  4%]
+tests/test_completer.py::test_protect_filename[a( )bc-a\\(\\ \\)bc] PASSED [  5%]
+tests/test_completer.py::test_protect_filename[a[1]bc-a\\[1\\]bc] PASSED [  5%]
+tests/test_completer.py::test_protect_filename[a{1}bc-a\\{1\\}bc] PASSED [  6%]
+tests/test_completer.py::test_protect_filename[a#bc-a\\#bc] PASSED       [  6%]
+tests/test_completer.py::test_protect_filename[a?bc-a\\?bc] PASSED       [  7%]
+tests/test_completer.py::test_protect_filename[a=bc-a\\=bc] PASSED       [  8%]
+tests/test_completer.py::test_protect_filename[a\\bc-a\\\\bc] PASSED     [  8%]
+tests/test_completer.py::test_protect_filename[a|bc-a\\|bc] PASSED       [  9%]
+tests/test_completer.py::test_protect_filename[a;bc-a\\;bc] PASSED       [  9%]
+tests/test_completer.py::test_protect_filename[a:bc-a\\:bc] PASSED       [ 10%]
+tests/test_completer.py::test_protect_filename[a'bc-a\\'bc] PASSED       [ 10%]
+tests/test_completer.py::test_protect_filename[a*bc-a\\*bc] PASSED       [ 11%]
+tests/test_completer.py::test_protect_filename[a"bc-a\\"bc] PASSED       [ 12%]
+tests/test_completer.py::test_protect_filename[a^bc-a\\^bc] PASSED       [ 12%]
+tests/test_completer.py::test_protect_filename[a&bc-a\\&bc] PASSED       [ 13%]
+tests/test_completer.py::test_line_split PASSED                          [ 13%]
+tests/test_completer.py::TestCompleter::test_abspath_file_completions PASSED [ 14%]
+tests/test_completer.py::TestCompleter::test_aimport_module_completer PASSED [ 14%]
+tests/test_completer.py::TestCompleter::test_all_completions_dups PASSED [ 15%]
+tests/test_completer.py::TestCompleter::test_back_latex_completion PASSED [ 16%]
+tests/test_completer.py::TestCompleter::test_back_unicode_completion PASSED [ 16%]
+tests/test_completer.py::TestCompleter::test_cell_magics PASSED          [ 17%]
+tests/test_completer.py::TestCompleter::test_class_key_completion PASSED [ 17%]
+tests/test_completer.py::TestCompleter::test_completes_attributes_in_fstring_expressions PASSED [ 18%]
+tests/test_completer.py::TestCompleter::test_completes_globals_as_args_of_methods PASSED [ 18%]
+tests/test_completer.py::TestCompleter::test_completes_in_dict_expressions PASSED [ 19%]
+tests/test_completer.py::TestCompleter::test_completion_allow_custom_getattr_per_module PASSED [ 20%]
+tests/test_completer.py::TestCompleter::test_completion_autoimport PASSED [ 20%]
+tests/test_completer.py::TestCompleter::test_completion_have_signature PASSED [ 21%]
+tests/test_completer.py::TestCompleter::test_completion_no_autoimport PASSED [ 21%]
+tests/test_completer.py::TestCompleter::test_completions_have_type PASSED [ 22%]
+tests/test_completer.py::TestCompleter::test_custom_completion_error PASSED [ 22%]
+tests/test_completer.py::TestCompleter::test_custom_completion_ordering PASSED [ 23%]
+tests/test_completer.py::TestCompleter::test_dataframe_key_completion SKIPPED [ 24%]
+tests/test_completer.py::TestCompleter::test_deduplicate_completions PASSED [ 24%]
+tests/test_completer.py::TestCompleter::test_default_arguments_from_docstring PASSED [ 25%]
+tests/test_completer.py::TestCompleter::test_delim_setting PASSED        [ 25%]
+tests/test_completer.py::TestCompleter::test_dict_key_completion_bytes PASSED [ 26%]
+tests/test_completer.py::TestCompleter::test_dict_key_completion_closures PASSED [ 26%]
+tests/test_completer.py::TestCompleter::test_dict_key_completion_contexts PASSED [ 27%]
+tests/test_completer.py::TestCompleter::test_dict_key_completion_invalids PASSED [ 28%]
+tests/test_completer.py::TestCompleter::test_dict_key_completion_numbers PASSED [ 28%]
+tests/test_completer.py::TestCompleter::test_dict_key_completion_string PASSED [ 29%]
+tests/test_completer.py::TestCompleter::test_dict_key_completion_unicode_py3 PASSED [ 29%]
+tests/test_completer.py::TestCompleter::test_dict_key_restrict_to_dicts PASSED [ 30%]
+tests/test_completer.py::TestCompleter::test_forward_unicode_completion PASSED [ 30%]
+tests/test_completer.py::TestCompleter::test_from_module_completer PASSED [ 31%]
+tests/test_completer.py::TestCompleter::test_func_kw_completions PASSED  [ 32%]
+tests/test_completer.py::TestCompleter::test_fwd_unicode_restricts PASSED [ 32%]
+tests/test_completer.py::TestCompleter::test_get__all__entries_no__all__ok PASSED [ 33%]
+tests/test_completer.py::TestCompleter::test_get__all__entries_ok PASSED [ 33%]
+tests/test_completer.py::TestCompleter::test_greedy_completions PASSED   [ 34%]
+tests/test_completer.py::TestCompleter::test_has_open_quotes1 PASSED     [ 34%]
+tests/test_completer.py::TestCompleter::test_has_open_quotes2 PASSED     [ 35%]
+tests/test_completer.py::TestCompleter::test_has_open_quotes3 PASSED     [ 36%]
+tests/test_completer.py::TestCompleter::test_has_open_quotes4 PASSED     [ 36%]
+tests/test_completer.py::TestCompleter::test_import_module_completer PASSED [ 37%]
+tests/test_completer.py::TestCompleter::test_jedi PASSED                 [ 37%]
+tests/test_completer.py::TestCompleter::test_latex_completions PASSED    [ 38%]
+tests/test_completer.py::TestCompleter::test_latex_no_results PASSED     [ 38%]
+tests/test_completer.py::TestCompleter::test_limit_to__all__False_ok PASSED [ 39%]
+tests/test_completer.py::TestCompleter::test_line_cell_magics PASSED     [ 40%]
+tests/test_completer.py::TestCompleter::test_line_magics PASSED          [ 40%]
+tests/test_completer.py::TestCompleter::test_line_magics_with_code_argument PASSED [ 41%]
+tests/test_completer.py::TestCompleter::test_line_magics_with_code_argument_shadowing PASSED [ 41%]
+tests/test_completer.py::TestCompleter::test_local_file_completions PASSED [ 42%]
+tests/test_completer.py::TestCompleter::test_magic_color PASSED          [ 42%]
+tests/test_completer.py::TestCompleter::test_magic_completion_order PASSED [ 43%]
+tests/test_completer.py::TestCompleter::test_magic_completion_shadowing PASSED [ 44%]
+tests/test_completer.py::TestCompleter::test_magic_completion_shadowing_explicit PASSED [ 44%]
+tests/test_completer.py::TestCompleter::test_magic_config PASSED         [ 45%]
+tests/test_completer.py::TestCompleter::test_match_dict_keys PASSED      [ 45%]
+tests/test_completer.py::TestCompleter::test_match_dict_keys_tuple PASSED [ 46%]
+tests/test_completer.py::TestCompleter::test_matcher_disabling PASSED    [ 46%]
+tests/test_completer.py::TestCompleter::test_matcher_priority PASSED     [ 47%]
+tests/test_completer.py::TestCompleter::test_matcher_suppression PASSED  [ 48%]
+tests/test_completer.py::TestCompleter::test_matcher_suppression_with_iterator PASSED [ 48%]
+tests/test_completer.py::TestCompleter::test_matcher_suppression_with_jedi PASSED [ 49%]
+tests/test_completer.py::TestCompleter::test_mix_terms PASSED            [ 49%]
+tests/test_completer.py::TestCompleter::test_nested_import_module_completer PASSED [ 50%]
+tests/test_completer.py::TestCompleter::test_object_key_completion PASSED [ 50%]
+tests/test_completer.py::TestCompleter::test_omit__names PASSED          [ 51%]
+tests/test_completer.py::TestCompleter::test_percent_symbol_restrict_to_magic_completions PASSED [ 52%]
+tests/test_completer.py::TestCompleter::test_policy_warnings PASSED      [ 52%]
+tests/test_completer.py::TestCompleter::test_quoted_file_completions PASSED [ 53%]
+tests/test_completer.py::TestCompleter::test_snake_case_completion PASSED [ 53%]
+tests/test_completer.py::TestCompleter::test_spaces PASSED               [ 54%]
+tests/test_completer.py::TestCompleter::test_struct_array_key_completion SKIPPED [ 54%]
+tests/test_completer.py::TestCompleter::test_tryimport PASSED            [ 55%]
+tests/test_completer.py::TestCompleter::test_unicode_completions PASSED  [ 56%]
+tests/test_completer.py::test_completion_context[np.-attribute] PASSED   [ 56%]
+tests/test_completer.py::test_completion_context[np.ran-attribute] PASSED [ 57%]
+tests/test_completer.py::test_completion_context[np.random.rand(np.random.ran-attribute] PASSED [ 57%]
+tests/test_completer.py::test_completion_context[np.random.rand(n-global] PASSED [ 58%]
+tests/test_completer.py::test_completion_context[d['k.e.y.'](ran-global] PASSED [ 58%]
+tests/test_completer.py::test_completion_context[d[0].k-attribute] PASSED [ 59%]
+tests/test_completer.py::test_completion_context[a = { 'a': np.ran-attribute] PASSED [ 60%]
+tests/test_completer.py::test_completion_context[n-global] PASSED        [ 60%]
+tests/test_completer.py::test_completion_context[-global0] PASSED        [ 61%]
+tests/test_completer.py::test_completion_context[some_var = "this is a string with a dot.-global] PASSED [ 61%]
+tests/test_completer.py::test_completion_context[text = 'another string with a dot.-global] PASSED [ 62%]
+tests/test_completer.py::test_completion_context[f"greeting {user.na-attribute] PASSED [ 62%]
+tests/test_completer.py::test_completion_context[t"welcome {guest.na-attribute] PASSED [ 63%]
+tests/test_completer.py::test_completion_context[f"hello {name} worl-global] PASSED [ 64%]
+tests/test_completer.py::test_completion_context[f"hello {{a.-global] PASSED [ 64%]
+tests/test_completer.py::test_completion_context[f"hello {{{a.-attribute] PASSED [ 65%]
+tests/test_completer.py::test_completion_context[var = "string with \\"escaped quote and a dot.-global] PASSED [ 65%]
+tests/test_completer.py::test_completion_context[escaped = 'single \\'quote\\' with a dot.-global] PASSED [ 66%]
+tests/test_completer.py::test_completion_context[multi = """This is line one\nwith a dot.-global] PASSED [ 66%]
+tests/test_completer.py::test_completion_context[multi_single = '''Another\nmulti-line\nwith a dot.-global] PASSED [ 67%]
+tests/test_completer.py::test_completion_context[x = 5  # This is a comment-global] PASSED [ 68%]
+tests/test_completer.py::test_completion_context[y = obj.method()  # Comment after dot.method-global] PASSED [ 68%]
+tests/test_completer.py::test_completion_context[d['#'] = np.-attribute] PASSED [ 69%]
+tests/test_completer.py::test_completion_context[complex_expr = (func((obj.method(param.attr-attribute] PASSED [ 69%]
+tests/test_completer.py::test_completion_context[multiple_nesting = {key: [value.attr-attribute] PASSED [ 70%]
+tests/test_completer.py::test_completion_context[3.-global] PASSED       [ 70%]
+tests/test_completer.py::test_completion_context[3.14-global] PASSED     [ 71%]
+tests/test_completer.py::test_completion_context[-42.14-global] PASSED   [ 72%]
+tests/test_completer.py::test_completion_context[x = func(3.14-global] PASSED [ 72%]
+tests/test_completer.py::test_completion_context[x = func(a3.-attribute] PASSED [ 73%]
+tests/test_completer.py::test_completion_context[x = func(a3.12-global] PASSED [ 73%]
+tests/test_completer.py::test_completion_context[3.1.-attribute] PASSED  [ 74%]
+tests/test_completer.py::test_completion_context[-3.1.-attribute] PASSED [ 74%]
+tests/test_completer.py::test_completion_context[(3).-attribute] PASSED  [ 75%]
+tests/test_completer.py::test_completion_context[-global1] PASSED        [ 76%]
+tests/test_completer.py::test_completion_context[str_with_code = "x.attr-global] PASSED [ 76%]
+tests/test_completer.py::test_completion_context[f"formatted {obj.attr-attribute] PASSED [ 77%]
+tests/test_completer.py::test_completion_context[f"formatted {obj.attr}-global] PASSED [ 77%]
+tests/test_completer.py::test_completion_context[dict_with_dots = {'key.with.dots': value.attr-attribute] PASSED [ 78%]
+tests/test_completer.py::test_completion_context[d[f'{a}']['{a.-global] PASSED [ 78%]
+tests/test_completer.py::test_unsupported_completion_context[f'{f'a.-global] XFAIL [ 79%]
+tests/test_completer.py::test_unsupported_completion_context[3a.-global] XFAIL [ 80%]
+tests/test_completer.py::test_unsupported_completion_context[$).-global] XFAIL [ 80%]
+tests/test_completer.py::test_misc_no_jedi_completions[a="str"; b=1-(a, b.-expected0-not_expected0] PASSED [ 81%]
+tests/test_completer.py::test_misc_no_jedi_completions[a="str"; b=1-(a, b).-expected1-not_expected1] PASSED [ 81%]
+tests/test_completer.py::test_misc_no_jedi_completions[x="str"; y=1-x = {1, y.-expected2-not_expected2] PASSED [ 82%]
+tests/test_completer.py::test_misc_no_jedi_completions[x="str"; y=1-x = [1, y.-expected3-not_expected3] PASSED [ 82%]
+tests/test_completer.py::test_misc_no_jedi_completions[x="str"; y=1; fun=lambda x:x-x = fun(1, y.-expected4-not_expected4] PASSED [ 83%]
+tests/test_completer.py::test_trim_expr[ (a, b-b] PASSED                 [ 84%]
+tests/test_completer.py::test_trim_expr[(a, b-b] PASSED                  [ 84%]
+tests/test_completer.py::test_trim_expr[(a, b)-] PASSED                  [ 85%]
+tests/test_completer.py::test_trim_expr[ (a, b)-(a, b)] PASSED           [ 85%]
+tests/test_completer.py::test_trim_expr[ [a, b]-[a, b]] PASSED           [ 86%]
+tests/test_completer.py::test_trim_expr[ a, b-b] PASSED                  [ 86%]
+tests/test_completer.py::test_trim_expr[x = {1, y-y] PASSED              [ 87%]
+tests/test_completer.py::test_trim_expr[x = [1, y-y] PASSED              [ 88%]
+tests/test_completer.py::test_trim_expr[x = fun(1, y-y] PASSED           [ 88%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[1.234-1.234] PASSED [ 89%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[+1-+1] PASSED [ 89%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[-1--1] PASSED [ 90%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[-1.0--1.0] PASSED [ 90%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[-1.--1.] PASSED [ 91%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[+1.-+1.] PASSED [ 92%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[.1-.1] PASSED [ 92%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[1..-None] PASSED [ 93%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[..-None] PASSED [ 93%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[.1.-None] PASSED [ 94%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[,1-1] PASSED [ 94%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[, 1-1] PASSED [ 95%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[, .1-.1] PASSED [ 96%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[, +.1-+.1] PASSED [ 96%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[.1 -None] PASSED [ 97%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[0b_0011_1111_0100_1110-0b_0011_1111_0100_1110] PASSED [ 97%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[0xdeadbeef-0xdeadbeef] PASSED [ 98%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[0b_1110_0101-0b_1110_0101] PASSED [ 98%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[1 + 1-None] PASSED [ 99%]
+tests/test_completer.py::test_match_numeric_literal_for_dict_key[, 1 + 1-None] PASSED [100%]
+
+==================================== PASSES ====================================
+============================= slowest 10 durations =============================
+1.01s call     tests/test_completer.py::TestCompleter::test_greedy_completions
+0.46s call     tests/test_completer.py::test_unicode_range
+0.30s call     tests/test_completer.py::TestCompleter::test_dict_key_completion_string
+0.29s call     tests/test_completer.py::TestCompleter::test_abspath_file_completions
+0.16s call     tests/test_completer.py::TestCompleter::test_jedi
+0.12s call     tests/test_completer.py::TestCompleter::test_matcher_suppression_with_jedi
+0.12s call     tests/test_completer.py::TestCompleter::test_dict_key_completion_unicode_py3
+0.08s call     tests/test_completer.py::TestCompleter::test_func_kw_completions
+0.03s call     tests/test_completer.py::TestCompleter::test_all_completions_dups
+0.03s call     tests/test_completer.py::TestCompleter::test_from_module_completer
+=========================== short test summary info ============================
+PASSED tests/test_completer.py::test_unicode_range
+PASSED tests/test_completer.py::test_protect_filename[abc-abc]
+PASSED tests/test_completer.py::test_protect_filename[ abc-\\ abc]
+PASSED tests/test_completer.py::test_protect_filename[a bc-a\\ bc]
+PASSED tests/test_completer.py::test_protect_filename[a  bc-a\\ \\ bc]
+PASSED tests/test_completer.py::test_protect_filename[  bc-\\ \\ bc]
+PASSED tests/test_completer.py::test_protect_filename[a(bc-a\\(bc]
+PASSED tests/test_completer.py::test_protect_filename[a)bc-a\\)bc]
+PASSED tests/test_completer.py::test_protect_filename[a( )bc-a\\(\\ \\)bc]
+PASSED tests/test_completer.py::test_protect_filename[a[1]bc-a\\[1\\]bc]
+PASSED tests/test_completer.py::test_protect_filename[a{1}bc-a\\{1\\}bc]
+PASSED tests/test_completer.py::test_protect_filename[a#bc-a\\#bc]
+PASSED tests/test_completer.py::test_protect_filename[a?bc-a\\?bc]
+PASSED tests/test_completer.py::test_protect_filename[a=bc-a\\=bc]
+PASSED tests/test_completer.py::test_protect_filename[a\\bc-a\\\\bc]
+PASSED tests/test_completer.py::test_protect_filename[a|bc-a\\|bc]
+PASSED tests/test_completer.py::test_protect_filename[a;bc-a\\;bc]
+PASSED tests/test_completer.py::test_protect_filename[a:bc-a\\:bc]
+PASSED tests/test_completer.py::test_protect_filename[a'bc-a\\'bc]
+PASSED tests/test_completer.py::test_protect_filename[a*bc-a\\*bc]
+PASSED tests/test_completer.py::test_protect_filename[a"bc-a\\"bc]
+PASSED tests/test_completer.py::test_protect_filename[a^bc-a\\^bc]
+PASSED tests/test_completer.py::test_protect_filename[a&bc-a\\&bc]
+PASSED tests/test_completer.py::test_line_split
+PASSED tests/test_completer.py::TestCompleter::test_abspath_file_completions
+PASSED tests/test_completer.py::TestCompleter::test_aimport_module_completer
+PASSED tests/test_completer.py::TestCompleter::test_all_completions_dups
+PASSED tests/test_completer.py::TestCompleter::test_back_latex_completion
+PASSED tests/test_completer.py::TestCompleter::test_back_unicode_completion
+PASSED tests/test_completer.py::TestCompleter::test_cell_magics
+PASSED tests/test_completer.py::TestCompleter::test_class_key_completion
+PASSED tests/test_completer.py::TestCompleter::test_completes_attributes_in_fstring_expressions
+PASSED tests/test_completer.py::TestCompleter::test_completes_globals_as_args_of_methods
+PASSED tests/test_completer.py::TestCompleter::test_completes_in_dict_expressions
+PASSED tests/test_completer.py::TestCompleter::test_completion_allow_custom_getattr_per_module
+PASSED tests/test_completer.py::TestCompleter::test_completion_autoimport
+PASSED tests/test_completer.py::TestCompleter::test_completion_have_signature
+PASSED tests/test_completer.py::TestCompleter::test_completion_no_autoimport
+PASSED tests/test_completer.py::TestCompleter::test_completions_have_type
+PASSED tests/test_completer.py::TestCompleter::test_custom_completion_error
+PASSED tests/test_completer.py::TestCompleter::test_custom_completion_ordering
+PASSED tests/test_completer.py::TestCompleter::test_deduplicate_completions
+PASSED tests/test_completer.py::TestCompleter::test_default_arguments_from_docstring
+PASSED tests/test_completer.py::TestCompleter::test_delim_setting
+PASSED tests/test_completer.py::TestCompleter::test_dict_key_completion_bytes
+PASSED tests/test_completer.py::TestCompleter::test_dict_key_completion_closures
+PASSED tests/test_completer.py::TestCompleter::test_dict_key_completion_contexts
+PASSED tests/test_completer.py::TestCompleter::test_dict_key_completion_invalids
+PASSED tests/test_completer.py::TestCompleter::test_dict_key_completion_numbers
+PASSED tests/test_completer.py::TestCompleter::test_dict_key_completion_string
+PASSED tests/test_completer.py::TestCompleter::test_dict_key_completion_unicode_py3
+PASSED tests/test_completer.py::TestCompleter::test_dict_key_restrict_to_dicts
+PASSED tests/test_completer.py::TestCompleter::test_forward_unicode_completion
+PASSED tests/test_completer.py::TestCompleter::test_from_module_completer
+PASSED tests/test_completer.py::TestCompleter::test_func_kw_completions
+PASSED tests/test_completer.py::TestCompleter::test_fwd_unicode_restricts
+PASSED tests/test_completer.py::TestCompleter::test_get__all__entries_no__all__ok
+PASSED tests/test_completer.py::TestCompleter::test_get__all__entries_ok
+PASSED tests/test_completer.py::TestCompleter::test_greedy_completions
+PASSED tests/test_completer.py::TestCompleter::test_has_open_quotes1
+PASSED tests/test_completer.py::TestCompleter::test_has_open_quotes2
+PASSED tests/test_completer.py::TestCompleter::test_has_open_quotes3
+PASSED tests/test_completer.py::TestCompleter::test_has_open_quotes4
+PASSED tests/test_completer.py::TestCompleter::test_import_module_completer
+PASSED tests/test_completer.py::TestCompleter::test_jedi
+PASSED tests/test_completer.py::TestCompleter::test_latex_completions
+PASSED tests/test_completer.py::TestCompleter::test_latex_no_results
+PASSED tests/test_completer.py::TestCompleter::test_limit_to__all__False_ok
+PASSED tests/test_completer.py::TestCompleter::test_line_cell_magics
+PASSED tests/test_completer.py::TestCompleter::test_line_magics
+PASSED tests/test_completer.py::TestCompleter::test_line_magics_with_code_argument
+PASSED tests/test_completer.py::TestCompleter::test_line_magics_with_code_argument_shadowing
+PASSED tests/test_completer.py::TestCompleter::test_local_file_completions
+PASSED tests/test_completer.py::TestCompleter::test_magic_color
+PASSED tests/test_completer.py::TestCompleter::test_magic_completion_order
+PASSED tests/test_completer.py::TestCompleter::test_magic_completion_shadowing
+PASSED tests/test_completer.py::TestCompleter::test_magic_completion_shadowing_explicit
+PASSED tests/test_completer.py::TestCompleter::test_magic_config
+PASSED tests/test_completer.py::TestCompleter::test_match_dict_keys
+PASSED tests/test_completer.py::TestCompleter::test_match_dict_keys_tuple
+PASSED tests/test_completer.py::TestCompleter::test_matcher_disabling
+PASSED tests/test_completer.py::TestCompleter::test_matcher_priority
+PASSED tests/test_completer.py::TestCompleter::test_matcher_suppression
+PASSED tests/test_completer.py::TestCompleter::test_matcher_suppression_with_iterator
+PASSED tests/test_completer.py::TestCompleter::test_matcher_suppression_with_jedi
+PASSED tests/test_completer.py::TestCompleter::test_mix_terms
+PASSED tests/test_completer.py::TestCompleter::test_nested_import_module_completer
+PASSED tests/test_completer.py::TestCompleter::test_object_key_completion
+PASSED tests/test_completer.py::TestCompleter::test_omit__names
+PASSED tests/test_completer.py::TestCompleter::test_percent_symbol_restrict_to_magic_completions
+PASSED tests/test_completer.py::TestCompleter::test_policy_warnings
+PASSED tests/test_completer.py::TestCompleter::test_quoted_file_completions
+PASSED tests/test_completer.py::TestCompleter::test_snake_case_completion
+PASSED tests/test_completer.py::TestCompleter::test_spaces
+PASSED tests/test_completer.py::TestCompleter::test_tryimport
+PASSED tests/test_completer.py::TestCompleter::test_unicode_completions
+PASSED tests/test_completer.py::test_completion_context[np.-attribute]
+PASSED tests/test_completer.py::test_completion_context[np.ran-attribute]
+PASSED tests/test_completer.py::test_completion_context[np.random.rand(np.random.ran-attribute]
+PASSED tests/test_completer.py::test_completion_context[np.random.rand(n-global]
+PASSED tests/test_completer.py::test_completion_context[d['k.e.y.'](ran-global]
+PASSED tests/test_completer.py::test_completion_context[d[0].k-attribute]
+PASSED tests/test_completer.py::test_completion_context[a = { 'a': np.ran-attribute]
+PASSED tests/test_completer.py::test_completion_context[n-global]
+PASSED tests/test_completer.py::test_completion_context[-global0]
+PASSED tests/test_completer.py::test_completion_context[some_var = "this is a string with a dot.-global]
+PASSED tests/test_completer.py::test_completion_context[text = 'another string with a dot.-global]
+PASSED tests/test_completer.py::test_completion_context[f"greeting {user.na-attribute]
+PASSED tests/test_completer.py::test_completion_context[t"welcome {guest.na-attribute]
+PASSED tests/test_completer.py::test_completion_context[f"hello {name} worl-global]
+PASSED tests/test_completer.py::test_completion_context[f"hello {{a.-global]
+PASSED tests/test_completer.py::test_completion_context[f"hello {{{a.-attribute]
+PASSED tests/test_completer.py::test_completion_context[var = "string with \\"escaped quote and a dot.-global]
+PASSED tests/test_completer.py::test_completion_context[escaped = 'single \\'quote\\' with a dot.-global]
+PASSED tests/test_completer.py::test_completion_context[multi = """This is line one\nwith a dot.-global]
+PASSED tests/test_completer.py::test_completion_context[multi_single = '''Another\nmulti-line\nwith a dot.-global]
+PASSED tests/test_completer.py::test_completion_context[x = 5  # This is a comment-global]
+PASSED tests/test_completer.py::test_completion_context[y = obj.method()  # Comment after dot.method-global]
+PASSED tests/test_completer.py::test_completion_context[d['#'] = np.-attribute]
+PASSED tests/test_completer.py::test_completion_context[complex_expr = (func((obj.method(param.attr-attribute]
+PASSED tests/test_completer.py::test_completion_context[multiple_nesting = {key: [value.attr-attribute]
+PASSED tests/test_completer.py::test_completion_context[3.-global]
+PASSED tests/test_completer.py::test_completion_context[3.14-global]
+PASSED tests/test_completer.py::test_completion_context[-42.14-global]
+PASSED tests/test_completer.py::test_completion_context[x = func(3.14-global]
+PASSED tests/test_completer.py::test_completion_context[x = func(a3.-attribute]
+PASSED tests/test_completer.py::test_completion_context[x = func(a3.12-global]
+PASSED tests/test_completer.py::test_completion_context[3.1.-attribute]
+PASSED tests/test_completer.py::test_completion_context[-3.1.-attribute]
+PASSED tests/test_completer.py::test_completion_context[(3).-attribute]
+PASSED tests/test_completer.py::test_completion_context[-global1]
+PASSED tests/test_completer.py::test_completion_context[str_with_code = "x.attr-global]
+PASSED tests/test_completer.py::test_completion_context[f"formatted {obj.attr-attribute]
+PASSED tests/test_completer.py::test_completion_context[f"formatted {obj.attr}-global]
+PASSED tests/test_completer.py::test_completion_context[dict_with_dots = {'key.with.dots': value.attr-attribute]
+PASSED tests/test_completer.py::test_completion_context[d[f'{a}']['{a.-global]
+PASSED tests/test_completer.py::test_misc_no_jedi_completions[a="str"; b=1-(a, b.-expected0-not_expected0]
+PASSED tests/test_completer.py::test_misc_no_jedi_completions[a="str"; b=1-(a, b).-expected1-not_expected1]
+PASSED tests/test_completer.py::test_misc_no_jedi_completions[x="str"; y=1-x = {1, y.-expected2-not_expected2]
+PASSED tests/test_completer.py::test_misc_no_jedi_completions[x="str"; y=1-x = [1, y.-expected3-not_expected3]
+PASSED tests/test_completer.py::test_misc_no_jedi_completions[x="str"; y=1; fun=lambda x:x-x = fun(1, y.-expected4-not_expected4]
+PASSED tests/test_completer.py::test_trim_expr[ (a, b-b]
+PASSED tests/test_completer.py::test_trim_expr[(a, b-b]
+PASSED tests/test_completer.py::test_trim_expr[(a, b)-]
+PASSED tests/test_completer.py::test_trim_expr[ (a, b)-(a, b)]
+PASSED tests/test_completer.py::test_trim_expr[ [a, b]-[a, b]]
+PASSED tests/test_completer.py::test_trim_expr[ a, b-b]
+PASSED tests/test_completer.py::test_trim_expr[x = {1, y-y]
+PASSED tests/test_completer.py::test_trim_expr[x = [1, y-y]
+PASSED tests/test_completer.py::test_trim_expr[x = fun(1, y-y]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[1.234-1.234]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[+1-+1]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[-1--1]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[-1.0--1.0]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[-1.--1.]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[+1.-+1.]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[.1-.1]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[1..-None]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[..-None]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[.1.-None]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[,1-1]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[, 1-1]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[, .1-.1]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[, +.1-+.1]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[.1 -None]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[0b_0011_1111_0100_1110-0b_0011_1111_0100_1110]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[0xdeadbeef-0xdeadbeef]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[0b_1110_0101-0b_1110_0101]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[1 + 1-None]
+PASSED tests/test_completer.py::test_match_numeric_literal_for_dict_key[, 1 + 1-None]
+SKIPPED [1] tests/test_completer.py:1626: This test requires pandas
+SKIPPED [1] tests/test_completer.py:1588: This test requires numpy
+XFAIL tests/test_completer.py::test_unsupported_completion_context[f'{f'a.-global] - Completion context not yet supported
+XFAIL tests/test_completer.py::test_unsupported_completion_context[3a.-global] - Completion context not yet supported
+XFAIL tests/test_completer.py::test_unsupported_completion_context[$).-global] - Completion context not yet supported
+================== 170 passed, 2 skipped, 3 xfailed in 3.02s ===================
+Updated 1 path from e07bc6831
+SWE-rebench results:
+PASSED

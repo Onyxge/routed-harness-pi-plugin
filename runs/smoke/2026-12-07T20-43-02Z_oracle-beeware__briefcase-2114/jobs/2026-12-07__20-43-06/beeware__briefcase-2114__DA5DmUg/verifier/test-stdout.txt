@@ -1,0 +1,1050 @@
+Updated 1 path from cd9c126a
+/opt/conda/envs/testbed/lib/python3.9/site-packages/pytest_asyncio/plugin.py:252: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+collecting ... collected 12 items
+
+tests/commands/new/test_build_context.py::test_question_sequence_bootstrap_context PASSED [  8%]
+tests/commands/new/test_build_context.py::test_question_sequence_toga PASSED [ 16%]
+tests/commands/new/test_build_context.py::test_question_sequence_console PASSED [ 25%]
+tests/commands/new/test_build_context.py::test_question_sequence_pyside6 PASSED [ 33%]
+tests/commands/new/test_build_context.py::test_question_sequence_pygame PASSED [ 41%]
+tests/commands/new/test_build_context.py::test_question_sequence_none PASSED [ 50%]
+tests/commands/new/test_build_context.py::test_question_sequence_with_overrides PASSED [ 58%]
+tests/commands/new/test_build_context.py::test_question_sequence_with_bad_license_override PASSED [ 66%]
+tests/commands/new/test_build_context.py::test_question_sequence_with_bad_bootstrap_override PASSED [ 75%]
+tests/commands/new/test_build_context.py::test_question_sequence_with_no_user_input PASSED [ 83%]
+tests/commands/new/test_build_context.py::test_question_sequence_custom_bootstrap PASSED [ 91%]
+tests/commands/new/test_build_context.py::test_question_sequence_custom_bootstrap_without_additional_context PASSED [100%]
+
+==================================== PASSES ====================================
+_________________________ test_question_sequence_toga __________________________
+----------------------------- Captured stdout call -----------------------------
+
+
+-- Formal Name ---------------------------------------------------------------
+
+First, we need a formal name for your application.
+
+This is the name that will be displayed to humans whenever the name of the
+application is displayed. It can have spaces and punctuation if you like, and
+any capitalization will be used as you type it.
+
+
+
+-- App Name ------------------------------------------------------------------
+
+Next, we need a name that can serve as a machine-readable Python package name
+for your application.
+
+This name must be PEP508-compliant - that means the name may only contain
+letters, numbers, hyphens and underscores; it can't contain spaces or
+punctuation, and it can't start with a hyphen or underscore.
+
+Based on your formal name, we suggest an app name of 'myapplication', but you
+can use another name if you want.
+
+
+
+-- Bundle Identifier ---------------------------------------------------------
+
+Now we need a bundle identifier for your application.
+
+App stores need to protect against having multiple applications with the same
+name; the bundle identifier is the namespace they use to identify applications
+that come from you. The bundle identifier is usually the domain name of your
+company or project, in reverse order.
+
+For example, if you are writing an application for Example Corp, whose website
+is example.com, your bundle would be 'com.example'. The bundle will be
+combined with your application's machine readable name to form a complete
+application identifier (e.g., com.example.myapplication).
+
+
+
+-- Project Name --------------------------------------------------------------
+
+Briefcase can manage projects that contain multiple applications, so we need a
+Project name.
+
+If you're only planning to have one application in this project, you can use
+the formal name as the project name.
+
+
+
+-- Description ---------------------------------------------------------------
+
+Now, we need a one line description for your application.
+
+
+
+-- Author --------------------------------------------------------------------
+
+Who do you want to be credited as the author of this application?
+
+This could be your own name, or the name of your company you work for.
+
+
+
+-- Author's Email ------------------------------------------------------------
+
+What email address should people use to contact the developers of this
+application?
+
+This might be your own email address, or a generic contact address you set up
+specifically for this application.
+
+
+
+-- Application URL -----------------------------------------------------------
+
+What is the website URL for this application?
+
+If you don't have a website set up yet, you can put in a dummy URL.
+
+
+
+-- Project License -----------------------------------------------------------
+
+What license do you want to use for this project's code?
+
+  1) BSD license
+  2) MIT license
+  3) Apache Software License
+  4) GNU General Public License v2 (GPLv2)
+  5) GNU General Public License v2 or later (GPLv2+)
+  6) GNU General Public License v3 (GPLv3)
+  7) GNU General Public License v3 or later (GPLv3+)
+  8) Proprietary
+  9) Other
+
+
+
+-- GUI Framework -------------------------------------------------------------
+
+What GUI toolkit do you want to use for this project?
+
+Additional GUI bootstraps are available; visit
+https://beeware.org/bee/briefcase-bootstraps for a full list of known GUI
+bootstraps.
+
+  1) Toga
+  2) PySide6 (does not support iOS/Android/Web deployment)
+  3) Pygame  (does not support iOS/Android/Web deployment)
+  4) Console (does not support iOS/Android/Web deployment)
+  5) None
+
+________________________ test_question_sequence_console ________________________
+----------------------------- Captured stdout call -----------------------------
+
+
+-- Formal Name ---------------------------------------------------------------
+
+First, we need a formal name for your application.
+
+This is the name that will be displayed to humans whenever the name of the
+application is displayed. It can have spaces and punctuation if you like, and
+any capitalization will be used as you type it.
+
+
+
+-- App Name ------------------------------------------------------------------
+
+Next, we need a name that can serve as a machine-readable Python package name
+for your application.
+
+This name must be PEP508-compliant - that means the name may only contain
+letters, numbers, hyphens and underscores; it can't contain spaces or
+punctuation, and it can't start with a hyphen or underscore.
+
+Based on your formal name, we suggest an app name of 'myapplication', but you
+can use another name if you want.
+
+
+
+-- Bundle Identifier ---------------------------------------------------------
+
+Now we need a bundle identifier for your application.
+
+App stores need to protect against having multiple applications with the same
+name; the bundle identifier is the namespace they use to identify applications
+that come from you. The bundle identifier is usually the domain name of your
+company or project, in reverse order.
+
+For example, if you are writing an application for Example Corp, whose website
+is example.com, your bundle would be 'com.example'. The bundle will be
+combined with your application's machine readable name to form a complete
+application identifier (e.g., com.example.myapplication).
+
+
+
+-- Project Name --------------------------------------------------------------
+
+Briefcase can manage projects that contain multiple applications, so we need a
+Project name.
+
+If you're only planning to have one application in this project, you can use
+the formal name as the project name.
+
+
+
+-- Description ---------------------------------------------------------------
+
+Now, we need a one line description for your application.
+
+
+
+-- Author --------------------------------------------------------------------
+
+Who do you want to be credited as the author of this application?
+
+This could be your own name, or the name of your company you work for.
+
+
+
+-- Author's Email ------------------------------------------------------------
+
+What email address should people use to contact the developers of this
+application?
+
+This might be your own email address, or a generic contact address you set up
+specifically for this application.
+
+
+
+-- Application URL -----------------------------------------------------------
+
+What is the website URL for this application?
+
+If you don't have a website set up yet, you can put in a dummy URL.
+
+
+
+-- Project License -----------------------------------------------------------
+
+What license do you want to use for this project's code?
+
+  1) BSD license
+  2) MIT license
+  3) Apache Software License
+  4) GNU General Public License v2 (GPLv2)
+  5) GNU General Public License v2 or later (GPLv2+)
+  6) GNU General Public License v3 (GPLv3)
+  7) GNU General Public License v3 or later (GPLv3+)
+  8) Proprietary
+  9) Other
+
+
+
+-- GUI Framework -------------------------------------------------------------
+
+What GUI toolkit do you want to use for this project?
+
+Additional GUI bootstraps are available; visit
+https://beeware.org/bee/briefcase-bootstraps for a full list of known GUI
+bootstraps.
+
+  1) Toga
+  2) PySide6 (does not support iOS/Android/Web deployment)
+  3) Pygame  (does not support iOS/Android/Web deployment)
+  4) Console (does not support iOS/Android/Web deployment)
+  5) None
+
+________________________ test_question_sequence_pyside6 ________________________
+----------------------------- Captured stdout call -----------------------------
+
+
+-- Formal Name ---------------------------------------------------------------
+
+First, we need a formal name for your application.
+
+This is the name that will be displayed to humans whenever the name of the
+application is displayed. It can have spaces and punctuation if you like, and
+any capitalization will be used as you type it.
+
+
+
+-- App Name ------------------------------------------------------------------
+
+Next, we need a name that can serve as a machine-readable Python package name
+for your application.
+
+This name must be PEP508-compliant - that means the name may only contain
+letters, numbers, hyphens and underscores; it can't contain spaces or
+punctuation, and it can't start with a hyphen or underscore.
+
+Based on your formal name, we suggest an app name of 'myapplication', but you
+can use another name if you want.
+
+
+
+-- Bundle Identifier ---------------------------------------------------------
+
+Now we need a bundle identifier for your application.
+
+App stores need to protect against having multiple applications with the same
+name; the bundle identifier is the namespace they use to identify applications
+that come from you. The bundle identifier is usually the domain name of your
+company or project, in reverse order.
+
+For example, if you are writing an application for Example Corp, whose website
+is example.com, your bundle would be 'com.example'. The bundle will be
+combined with your application's machine readable name to form a complete
+application identifier (e.g., com.example.myapplication).
+
+
+
+-- Project Name --------------------------------------------------------------
+
+Briefcase can manage projects that contain multiple applications, so we need a
+Project name.
+
+If you're only planning to have one application in this project, you can use
+the formal name as the project name.
+
+
+
+-- Description ---------------------------------------------------------------
+
+Now, we need a one line description for your application.
+
+
+
+-- Author --------------------------------------------------------------------
+
+Who do you want to be credited as the author of this application?
+
+This could be your own name, or the name of your company you work for.
+
+
+
+-- Author's Email ------------------------------------------------------------
+
+What email address should people use to contact the developers of this
+application?
+
+This might be your own email address, or a generic contact address you set up
+specifically for this application.
+
+
+
+-- Application URL -----------------------------------------------------------
+
+What is the website URL for this application?
+
+If you don't have a website set up yet, you can put in a dummy URL.
+
+
+
+-- Project License -----------------------------------------------------------
+
+What license do you want to use for this project's code?
+
+  1) BSD license
+  2) MIT license
+  3) Apache Software License
+  4) GNU General Public License v2 (GPLv2)
+  5) GNU General Public License v2 or later (GPLv2+)
+  6) GNU General Public License v3 (GPLv3)
+  7) GNU General Public License v3 or later (GPLv3+)
+  8) Proprietary
+  9) Other
+
+
+
+-- GUI Framework -------------------------------------------------------------
+
+What GUI toolkit do you want to use for this project?
+
+Additional GUI bootstraps are available; visit
+https://beeware.org/bee/briefcase-bootstraps for a full list of known GUI
+bootstraps.
+
+  1) Toga
+  2) PySide6 (does not support iOS/Android/Web deployment)
+  3) Pygame  (does not support iOS/Android/Web deployment)
+  4) Console (does not support iOS/Android/Web deployment)
+  5) None
+
+________________________ test_question_sequence_pygame _________________________
+----------------------------- Captured stdout call -----------------------------
+
+
+-- Formal Name ---------------------------------------------------------------
+
+First, we need a formal name for your application.
+
+This is the name that will be displayed to humans whenever the name of the
+application is displayed. It can have spaces and punctuation if you like, and
+any capitalization will be used as you type it.
+
+
+
+-- App Name ------------------------------------------------------------------
+
+Next, we need a name that can serve as a machine-readable Python package name
+for your application.
+
+This name must be PEP508-compliant - that means the name may only contain
+letters, numbers, hyphens and underscores; it can't contain spaces or
+punctuation, and it can't start with a hyphen or underscore.
+
+Based on your formal name, we suggest an app name of 'myapplication', but you
+can use another name if you want.
+
+
+
+-- Bundle Identifier ---------------------------------------------------------
+
+Now we need a bundle identifier for your application.
+
+App stores need to protect against having multiple applications with the same
+name; the bundle identifier is the namespace they use to identify applications
+that come from you. The bundle identifier is usually the domain name of your
+company or project, in reverse order.
+
+For example, if you are writing an application for Example Corp, whose website
+is example.com, your bundle would be 'com.example'. The bundle will be
+combined with your application's machine readable name to form a complete
+application identifier (e.g., com.example.myapplication).
+
+
+
+-- Project Name --------------------------------------------------------------
+
+Briefcase can manage projects that contain multiple applications, so we need a
+Project name.
+
+If you're only planning to have one application in this project, you can use
+the formal name as the project name.
+
+
+
+-- Description ---------------------------------------------------------------
+
+Now, we need a one line description for your application.
+
+
+
+-- Author --------------------------------------------------------------------
+
+Who do you want to be credited as the author of this application?
+
+This could be your own name, or the name of your company you work for.
+
+
+
+-- Author's Email ------------------------------------------------------------
+
+What email address should people use to contact the developers of this
+application?
+
+This might be your own email address, or a generic contact address you set up
+specifically for this application.
+
+
+
+-- Application URL -----------------------------------------------------------
+
+What is the website URL for this application?
+
+If you don't have a website set up yet, you can put in a dummy URL.
+
+
+
+-- Project License -----------------------------------------------------------
+
+What license do you want to use for this project's code?
+
+  1) BSD license
+  2) MIT license
+  3) Apache Software License
+  4) GNU General Public License v2 (GPLv2)
+  5) GNU General Public License v2 or later (GPLv2+)
+  6) GNU General Public License v3 (GPLv3)
+  7) GNU General Public License v3 or later (GPLv3+)
+  8) Proprietary
+  9) Other
+
+
+
+-- GUI Framework -------------------------------------------------------------
+
+What GUI toolkit do you want to use for this project?
+
+Additional GUI bootstraps are available; visit
+https://beeware.org/bee/briefcase-bootstraps for a full list of known GUI
+bootstraps.
+
+  1) Toga
+  2) PySide6 (does not support iOS/Android/Web deployment)
+  3) Pygame  (does not support iOS/Android/Web deployment)
+  4) Console (does not support iOS/Android/Web deployment)
+  5) None
+
+_________________________ test_question_sequence_none __________________________
+----------------------------- Captured stdout call -----------------------------
+
+
+-- Formal Name ---------------------------------------------------------------
+
+First, we need a formal name for your application.
+
+This is the name that will be displayed to humans whenever the name of the
+application is displayed. It can have spaces and punctuation if you like, and
+any capitalization will be used as you type it.
+
+
+
+-- App Name ------------------------------------------------------------------
+
+Next, we need a name that can serve as a machine-readable Python package name
+for your application.
+
+This name must be PEP508-compliant - that means the name may only contain
+letters, numbers, hyphens and underscores; it can't contain spaces or
+punctuation, and it can't start with a hyphen or underscore.
+
+Based on your formal name, we suggest an app name of 'myapplication', but you
+can use another name if you want.
+
+
+
+-- Bundle Identifier ---------------------------------------------------------
+
+Now we need a bundle identifier for your application.
+
+App stores need to protect against having multiple applications with the same
+name; the bundle identifier is the namespace they use to identify applications
+that come from you. The bundle identifier is usually the domain name of your
+company or project, in reverse order.
+
+For example, if you are writing an application for Example Corp, whose website
+is example.com, your bundle would be 'com.example'. The bundle will be
+combined with your application's machine readable name to form a complete
+application identifier (e.g., com.example.myapplication).
+
+
+
+-- Project Name --------------------------------------------------------------
+
+Briefcase can manage projects that contain multiple applications, so we need a
+Project name.
+
+If you're only planning to have one application in this project, you can use
+the formal name as the project name.
+
+
+
+-- Description ---------------------------------------------------------------
+
+Now, we need a one line description for your application.
+
+
+
+-- Author --------------------------------------------------------------------
+
+Who do you want to be credited as the author of this application?
+
+This could be your own name, or the name of your company you work for.
+
+
+
+-- Author's Email ------------------------------------------------------------
+
+What email address should people use to contact the developers of this
+application?
+
+This might be your own email address, or a generic contact address you set up
+specifically for this application.
+
+
+
+-- Application URL -----------------------------------------------------------
+
+What is the website URL for this application?
+
+If you don't have a website set up yet, you can put in a dummy URL.
+
+
+
+-- Project License -----------------------------------------------------------
+
+What license do you want to use for this project's code?
+
+  1) BSD license
+  2) MIT license
+  3) Apache Software License
+  4) GNU General Public License v2 (GPLv2)
+  5) GNU General Public License v2 or later (GPLv2+)
+  6) GNU General Public License v3 (GPLv3)
+  7) GNU General Public License v3 or later (GPLv3+)
+  8) Proprietary
+  9) Other
+
+
+
+-- GUI Framework -------------------------------------------------------------
+
+What GUI toolkit do you want to use for this project?
+
+Additional GUI bootstraps are available; visit
+https://beeware.org/bee/briefcase-bootstraps for a full list of known GUI
+bootstraps.
+
+  1) Toga
+  2) PySide6 (does not support iOS/Android/Web deployment)
+  3) Pygame  (does not support iOS/Android/Web deployment)
+  4) Console (does not support iOS/Android/Web deployment)
+  5) None
+
+____________________ test_question_sequence_with_overrides _____________________
+----------------------------- Captured stdout call -----------------------------
+
+
+-- Formal Name ---------------------------------------------------------------
+
+Using override value 'My Override App'
+
+
+-- App Name ------------------------------------------------------------------
+
+Using override value 'myoverrideapp'
+
+
+-- Bundle Identifier ---------------------------------------------------------
+
+Using override value 'net.example'
+
+
+-- Project Name --------------------------------------------------------------
+
+Using override value 'My Override Project'
+
+
+-- Description ---------------------------------------------------------------
+
+Using override value 'My override description'
+
+
+-- Author --------------------------------------------------------------------
+
+Using override value 'override, author'
+
+
+-- Author's Email ------------------------------------------------------------
+
+Using override value 'author@override.tld'
+
+
+-- Application URL -----------------------------------------------------------
+
+Using override value 'https://override.example.com'
+
+
+-- Project License -----------------------------------------------------------
+
+Using override value 'MIT license'
+
+Using override value 'Custom GUI'
+
+
+-- GUI Framework -------------------------------------------------------------
+
+Using override value 'Custom GUI'
+_______________ test_question_sequence_with_bad_license_override _______________
+----------------------------- Captured stdout call -----------------------------
+
+
+-- Formal Name ---------------------------------------------------------------
+
+Using override value 'My Override App'
+
+
+-- App Name ------------------------------------------------------------------
+
+Using override value 'myoverrideapp'
+
+
+-- Bundle Identifier ---------------------------------------------------------
+
+Using override value 'net.example'
+
+
+-- Project Name --------------------------------------------------------------
+
+Using override value 'My Override Project'
+
+
+-- Description ---------------------------------------------------------------
+
+Using override value 'My override description'
+
+
+-- Author --------------------------------------------------------------------
+
+Using override value 'override, author'
+
+
+-- Author's Email ------------------------------------------------------------
+
+Using override value 'author@override.tld'
+
+
+-- Application URL -----------------------------------------------------------
+
+Using override value 'https://override.example.com'
+
+
+-- Project License -----------------------------------------------------------
+
+Using override value "BAD i don't exist license"
+
+Invalid value; BAD i don't exist license
+Invalid override value "BAD i don't exist license" for Project License, using user-provided value.
+
+What license do you want to use for this project's code?
+
+  1) BSD license
+  2) MIT license
+  3) Apache Software License
+  4) GNU General Public License v2 (GPLv2)
+  5) GNU General Public License v2 or later (GPLv2+)
+  6) GNU General Public License v3 (GPLv3)
+  7) GNU General Public License v3 or later (GPLv3+)
+  8) Proprietary
+  9) Other
+
+
+Using override value 'Custom GUI'
+
+
+-- GUI Framework -------------------------------------------------------------
+
+Using override value 'Custom GUI'
+______________ test_question_sequence_with_bad_bootstrap_override ______________
+----------------------------- Captured stdout call -----------------------------
+
+
+-- Formal Name ---------------------------------------------------------------
+
+Using override value 'My Override App'
+
+
+-- App Name ------------------------------------------------------------------
+
+Using override value 'myoverrideapp'
+
+
+-- Bundle Identifier ---------------------------------------------------------
+
+Using override value 'net.example'
+
+
+-- Project Name --------------------------------------------------------------
+
+Using override value 'My Override Project'
+
+
+-- Description ---------------------------------------------------------------
+
+Using override value 'My override description'
+
+
+-- Author --------------------------------------------------------------------
+
+Using override value 'override, author'
+
+
+-- Author's Email ------------------------------------------------------------
+
+Using override value 'author@override.tld'
+
+
+-- Application URL -----------------------------------------------------------
+
+Using override value 'https://override.example.com'
+
+
+-- Project License -----------------------------------------------------------
+
+Using override value 'MIT license'
+
+Using override value "BAD i don't exist GUI"
+
+Invalid value; BAD i don't exist GUI
+
+
+-- GUI Framework -------------------------------------------------------------
+
+Using override value "BAD i don't exist GUI"
+
+Invalid value; BAD i don't exist GUI
+Invalid override value "BAD i don't exist GUI" for GUI Framework, using user-provided value.
+
+What GUI toolkit do you want to use for this project?
+
+Additional GUI bootstraps are available; visit
+https://beeware.org/bee/briefcase-bootstraps for a full list of known GUI
+bootstraps.
+
+  1) Toga
+  2) PySide6    (does not support iOS/Android/Web deployment)
+  3) Pygame     (does not support iOS/Android/Web deployment)
+  4) Console    (does not support iOS/Android/Web deployment)
+  5) Custom GUI
+  6) None
+
+___________________ test_question_sequence_custom_bootstrap ____________________
+----------------------------- Captured stdout call -----------------------------
+
+
+-- Formal Name ---------------------------------------------------------------
+
+First, we need a formal name for your application.
+
+This is the name that will be displayed to humans whenever the name of the
+application is displayed. It can have spaces and punctuation if you like, and
+any capitalization will be used as you type it.
+
+
+
+-- App Name ------------------------------------------------------------------
+
+Next, we need a name that can serve as a machine-readable Python package name
+for your application.
+
+This name must be PEP508-compliant - that means the name may only contain
+letters, numbers, hyphens and underscores; it can't contain spaces or
+punctuation, and it can't start with a hyphen or underscore.
+
+Based on your formal name, we suggest an app name of 'myapplication', but you
+can use another name if you want.
+
+
+
+-- Bundle Identifier ---------------------------------------------------------
+
+Now we need a bundle identifier for your application.
+
+App stores need to protect against having multiple applications with the same
+name; the bundle identifier is the namespace they use to identify applications
+that come from you. The bundle identifier is usually the domain name of your
+company or project, in reverse order.
+
+For example, if you are writing an application for Example Corp, whose website
+is example.com, your bundle would be 'com.example'. The bundle will be
+combined with your application's machine readable name to form a complete
+application identifier (e.g., com.example.myapplication).
+
+
+
+-- Project Name --------------------------------------------------------------
+
+Briefcase can manage projects that contain multiple applications, so we need a
+Project name.
+
+If you're only planning to have one application in this project, you can use
+the formal name as the project name.
+
+
+
+-- Description ---------------------------------------------------------------
+
+Now, we need a one line description for your application.
+
+
+
+-- Author --------------------------------------------------------------------
+
+Who do you want to be credited as the author of this application?
+
+This could be your own name, or the name of your company you work for.
+
+
+
+-- Author's Email ------------------------------------------------------------
+
+What email address should people use to contact the developers of this
+application?
+
+This might be your own email address, or a generic contact address you set up
+specifically for this application.
+
+
+
+-- Application URL -----------------------------------------------------------
+
+What is the website URL for this application?
+
+If you don't have a website set up yet, you can put in a dummy URL.
+
+
+
+-- Project License -----------------------------------------------------------
+
+What license do you want to use for this project's code?
+
+  1) BSD license
+  2) MIT license
+  3) Apache Software License
+  4) GNU General Public License v2 (GPLv2)
+  5) GNU General Public License v2 or later (GPLv2+)
+  6) GNU General Public License v3 (GPLv3)
+  7) GNU General Public License v3 or later (GPLv3+)
+  8) Proprietary
+  9) Other
+
+
+
+-- GUI Framework -------------------------------------------------------------
+
+What GUI toolkit do you want to use for this project?
+
+Additional GUI bootstraps are available; visit
+https://beeware.org/bee/briefcase-bootstraps for a full list of known GUI
+bootstraps.
+
+  1) Toga
+  2) PySide6    (does not support iOS/Android/Web deployment)
+  3) Pygame     (does not support iOS/Android/Web deployment)
+  4) Console    (does not support iOS/Android/Web deployment)
+  5) Custom GUI
+  6) None
+
+______ test_question_sequence_custom_bootstrap_without_additional_context ______
+----------------------------- Captured stdout call -----------------------------
+
+
+-- Formal Name ---------------------------------------------------------------
+
+First, we need a formal name for your application.
+
+This is the name that will be displayed to humans whenever the name of the
+application is displayed. It can have spaces and punctuation if you like, and
+any capitalization will be used as you type it.
+
+
+
+-- App Name ------------------------------------------------------------------
+
+Next, we need a name that can serve as a machine-readable Python package name
+for your application.
+
+This name must be PEP508-compliant - that means the name may only contain
+letters, numbers, hyphens and underscores; it can't contain spaces or
+punctuation, and it can't start with a hyphen or underscore.
+
+Based on your formal name, we suggest an app name of 'myapplication', but you
+can use another name if you want.
+
+
+
+-- Bundle Identifier ---------------------------------------------------------
+
+Now we need a bundle identifier for your application.
+
+App stores need to protect against having multiple applications with the same
+name; the bundle identifier is the namespace they use to identify applications
+that come from you. The bundle identifier is usually the domain name of your
+company or project, in reverse order.
+
+For example, if you are writing an application for Example Corp, whose website
+is example.com, your bundle would be 'com.example'. The bundle will be
+combined with your application's machine readable name to form a complete
+application identifier (e.g., com.example.myapplication).
+
+
+
+-- Project Name --------------------------------------------------------------
+
+Briefcase can manage projects that contain multiple applications, so we need a
+Project name.
+
+If you're only planning to have one application in this project, you can use
+the formal name as the project name.
+
+
+
+-- Description ---------------------------------------------------------------
+
+Now, we need a one line description for your application.
+
+
+
+-- Author --------------------------------------------------------------------
+
+Who do you want to be credited as the author of this application?
+
+This could be your own name, or the name of your company you work for.
+
+
+
+-- Author's Email ------------------------------------------------------------
+
+What email address should people use to contact the developers of this
+application?
+
+This might be your own email address, or a generic contact address you set up
+specifically for this application.
+
+
+
+-- Application URL -----------------------------------------------------------
+
+What is the website URL for this application?
+
+If you don't have a website set up yet, you can put in a dummy URL.
+
+
+
+-- Project License -----------------------------------------------------------
+
+What license do you want to use for this project's code?
+
+  1) BSD license
+  2) MIT license
+  3) Apache Software License
+  4) GNU General Public License v2 (GPLv2)
+  5) GNU General Public License v2 or later (GPLv2+)
+  6) GNU General Public License v3 (GPLv3)
+  7) GNU General Public License v3 or later (GPLv3+)
+  8) Proprietary
+  9) Other
+
+
+
+-- GUI Framework -------------------------------------------------------------
+
+What GUI toolkit do you want to use for this project?
+
+Additional GUI bootstraps are available; visit
+https://beeware.org/bee/briefcase-bootstraps for a full list of known GUI
+bootstraps.
+
+  1) Toga
+  2) PySide6    (does not support iOS/Android/Web deployment)
+  3) Pygame     (does not support iOS/Android/Web deployment)
+  4) Console    (does not support iOS/Android/Web deployment)
+  5) Custom GUI
+  6) None
+
+=========================== short test summary info ============================
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_bootstrap_context
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_toga
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_console
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_pyside6
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_pygame
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_none
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_with_overrides
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_with_bad_license_override
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_with_bad_bootstrap_override
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_with_no_user_input
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_custom_bootstrap
+PASSED tests/commands/new/test_build_context.py::test_question_sequence_custom_bootstrap_without_additional_context
+============================== 12 passed in 0.54s ==============================
+Updated 1 path from cd9c126a
+SWE-rebench results:
+PASSED

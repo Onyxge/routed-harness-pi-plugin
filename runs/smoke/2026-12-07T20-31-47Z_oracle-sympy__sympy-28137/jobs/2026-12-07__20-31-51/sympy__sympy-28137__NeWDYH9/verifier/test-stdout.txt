@@ -1,0 +1,347 @@
+Updated 2 paths from 943ccc09a3
+============================= test session starts ==============================
+collecting ... collected 169 items / 1 deselected / 168 selected
+
+sympy/core/tests/test_arit.py::test_bug1 PASSED                          [  0%]
+sympy/core/tests/test_arit.py::test_Symbol PASSED                        [  1%]
+sympy/core/tests/test_arit.py::test_arit0 PASSED                         [  1%]
+sympy/core/tests/test_arit.py::test_div PASSED                           [  2%]
+sympy/core/tests/test_arit.py::test_pow_arit PASSED                      [  2%]
+sympy/core/tests/test_arit.py::test_pow2 PASSED                          [  3%]
+sympy/core/tests/test_arit.py::test_pow3 PASSED                          [  4%]
+sympy/core/tests/test_arit.py::test_mod_pow PASSED                       [  4%]
+sympy/core/tests/test_arit.py::test_pow_E PASSED                         [  5%]
+sympy/core/tests/test_arit.py::test_pow_issue_3516 PASSED                [  5%]
+sympy/core/tests/test_arit.py::test_pow_im PASSED                        [  6%]
+sympy/core/tests/test_arit.py::test_real_mul PASSED                      [  7%]
+sympy/core/tests/test_arit.py::test_ncmul PASSED                         [  7%]
+sympy/core/tests/test_arit.py::test_mul_add_identity PASSED              [  8%]
+sympy/core/tests/test_arit.py::test_ncpow PASSED                         [  8%]
+sympy/core/tests/test_arit.py::test_powerbug PASSED                      [  9%]
+sympy/core/tests/test_arit.py::test_Mul_doesnt_expand_exp PASSED         [ 10%]
+sympy/core/tests/test_arit.py::test_Mul_is_integer PASSED                [ 10%]
+sympy/core/tests/test_arit.py::test_Add_Mul_is_integer PASSED            [ 11%]
+sympy/core/tests/test_arit.py::test_Add_Mul_is_finite PASSED             [ 11%]
+sympy/core/tests/test_arit.py::test_Mul_is_even_odd PASSED               [ 12%]
+sympy/core/tests/test_arit.py::test_evenness_in_ternary_integer_product_with_odd XFAIL [ 13%]
+sympy/core/tests/test_arit.py::test_evenness_in_ternary_integer_product_with_even PASSED [ 13%]
+sympy/core/tests/test_arit.py::test_oddness_in_ternary_integer_product_with_odd XFAIL [ 14%]
+sympy/core/tests/test_arit.py::test_oddness_in_ternary_integer_product_with_even PASSED [ 14%]
+sympy/core/tests/test_arit.py::test_Mul_is_rational PASSED               [ 15%]
+sympy/core/tests/test_arit.py::test_Add_is_rational PASSED               [ 16%]
+sympy/core/tests/test_arit.py::test_Add_is_even_odd PASSED               [ 16%]
+sympy/core/tests/test_arit.py::test_Mul_is_negative_positive PASSED      [ 17%]
+sympy/core/tests/test_arit.py::test_Mul_is_negative_positive_2 PASSED    [ 17%]
+sympy/core/tests/test_arit.py::test_Mul_is_nonpositive_nonnegative PASSED [ 18%]
+sympy/core/tests/test_arit.py::test_Add_is_negative_positive PASSED      [ 19%]
+sympy/core/tests/test_arit.py::test_Add_is_nonpositive_nonnegative PASSED [ 19%]
+sympy/core/tests/test_arit.py::test_Pow_is_integer PASSED                [ 20%]
+sympy/core/tests/test_arit.py::test_Pow_is_real PASSED                   [ 20%]
+sympy/core/tests/test_arit.py::test_real_Pow PASSED                      [ 21%]
+sympy/core/tests/test_arit.py::test_Pow_is_finite PASSED                 [ 22%]
+sympy/core/tests/test_arit.py::test_Pow_is_even_odd PASSED               [ 22%]
+sympy/core/tests/test_arit.py::test_Pow_is_negative_positive PASSED      [ 23%]
+sympy/core/tests/test_arit.py::test_Pow_is_zero PASSED                   [ 23%]
+sympy/core/tests/test_arit.py::test_Pow_is_nonpositive_nonnegative PASSED [ 24%]
+sympy/core/tests/test_arit.py::test_Mul_is_imaginary_real PASSED         [ 25%]
+sympy/core/tests/test_arit.py::test_Mul_hermitian_antihermitian PASSED   [ 25%]
+sympy/core/tests/test_arit.py::test_Add_is_comparable PASSED             [ 26%]
+sympy/core/tests/test_arit.py::test_Mul_is_comparable PASSED             [ 26%]
+sympy/core/tests/test_arit.py::test_Pow_is_comparable PASSED             [ 27%]
+sympy/core/tests/test_arit.py::test_Add_is_positive_2 PASSED             [ 27%]
+sympy/core/tests/test_arit.py::test_Add_is_irrational PASSED             [ 28%]
+sympy/core/tests/test_arit.py::test_Mul_is_irrational PASSED             [ 29%]
+sympy/core/tests/test_arit.py::test_issue_3531 PASSED                    [ 29%]
+sympy/core/tests/test_arit.py::test_issue_3531b PASSED                   [ 30%]
+sympy/core/tests/test_arit.py::test_bug3 PASSED                          [ 30%]
+sympy/core/tests/test_arit.py::test_suppressed_evaluation PASSED         [ 31%]
+sympy/core/tests/test_arit.py::test_AssocOp_doit PASSED                  [ 32%]
+sympy/core/tests/test_arit.py::test_Add_Mul_Expr_args PASSED             [ 32%]
+sympy/core/tests/test_arit.py::test_Add_as_coeff_mul PASSED              [ 33%]
+sympy/core/tests/test_arit.py::test_Pow_as_coeff_mul_doesnt_expand PASSED [ 33%]
+sympy/core/tests/test_arit.py::test_issue_24751 PASSED                   [ 34%]
+sympy/core/tests/test_arit.py::test_issue_3514_18626 PASSED              [ 35%]
+sympy/core/tests/test_arit.py::test_make_args PASSED                     [ 35%]
+sympy/core/tests/test_arit.py::test_issue_5126 PASSED                    [ 36%]
+sympy/core/tests/test_arit.py::test_Rational_as_content_primitive PASSED [ 36%]
+sympy/core/tests/test_arit.py::test_Add_as_content_primitive PASSED      [ 37%]
+sympy/core/tests/test_arit.py::test_Mul_as_content_primitive PASSED      [ 38%]
+sympy/core/tests/test_arit.py::test_Pow_as_content_primitive PASSED      [ 38%]
+sympy/core/tests/test_arit.py::test_issue_5460 PASSED                    [ 39%]
+sympy/core/tests/test_arit.py::test_product_irrational PASSED            [ 39%]
+sympy/core/tests/test_arit.py::test_issue_5919 PASSED                    [ 40%]
+sympy/core/tests/test_arit.py::test_Mod PASSED                           [ 41%]
+sympy/core/tests/test_arit.py::test_Mod_Pow PASSED                       [ 41%]
+sympy/core/tests/test_arit.py::test_Mod_is_integer PASSED                [ 42%]
+sympy/core/tests/test_arit.py::test_Mod_is_nonposneg PASSED              [ 42%]
+sympy/core/tests/test_arit.py::test_issue_6001 PASSED                    [ 43%]
+sympy/core/tests/test_arit.py::test_polar PASSED                         [ 44%]
+sympy/core/tests/test_arit.py::test_issue_6040 PASSED                    [ 44%]
+sympy/core/tests/test_arit.py::test_issue_6082 PASSED                    [ 45%]
+sympy/core/tests/test_arit.py::test_issue_6077 PASSED                    [ 45%]
+sympy/core/tests/test_arit.py::test_mul_flatten_oo PASSED                [ 46%]
+sympy/core/tests/test_arit.py::test_add_flatten PASSED                   [ 47%]
+sympy/core/tests/test_arit.py::test_issue_5160_6087_6089_6090 PASSED     [ 47%]
+sympy/core/tests/test_arit.py::test_float_int_round PASSED               [ 48%]
+sympy/core/tests/test_arit.py::test_issue_6611a PASSED                   [ 48%]
+sympy/core/tests/test_arit.py::test_denest_add_mul PASSED                [ 49%]
+sympy/core/tests/test_arit.py::test_mul_coeff PASSED                     [ 50%]
+sympy/core/tests/test_arit.py::test_mul_zero_detection PASSED            [ 50%]
+sympy/core/tests/test_arit.py::test_Mul_with_zero_infinite PASSED        [ 51%]
+sympy/core/tests/test_arit.py::test_Mul_does_not_cancel_infinities PASSED [ 51%]
+sympy/core/tests/test_arit.py::test_Mul_does_not_distribute_infinity PASSED [ 52%]
+sympy/core/tests/test_arit.py::test_Mul_does_not_let_0_trump_inf PASSED  [ 52%]
+sympy/core/tests/test_arit.py::test_issue_8247_8354 PASSED               [ 53%]
+sympy/core/tests/test_arit.py::test_Add_is_zero PASSED                   [ 54%]
+sympy/core/tests/test_arit.py::test_issue_14392 PASSED                   [ 54%]
+sympy/core/tests/test_arit.py::test_divmod PASSED                        [ 55%]
+sympy/core/tests/test_arit.py::test__neg__ PASSED                        [ 55%]
+sympy/core/tests/test_arit.py::test_issue_18507 PASSED                   [ 56%]
+sympy/core/tests/test_arit.py::test_issue_17130 PASSED                   [ 57%]
+sympy/core/tests/test_arit.py::test_issue_21034 PASSED                   [ 57%]
+sympy/core/tests/test_arit.py::test_issue_22021 PASSED                   [ 58%]
+sympy/core/tests/test_arit.py::test_issue_22244 PASSED                   [ 58%]
+sympy/core/tests/test_arit.py::test_issue_22453 PASSED                   [ 59%]
+sympy/core/tests/test_arit.py::test_issue_22613 PASSED                   [ 60%]
+sympy/core/tests/test_arit.py::test_issue_25176 PASSED                   [ 60%]
+sympy/simplify/tests/test_simplify.py::test_issue_7263 PASSED            [ 61%]
+sympy/simplify/tests/test_simplify.py::test_factorial_simplify PASSED    [ 61%]
+sympy/simplify/tests/test_simplify.py::test_simplify_expr PASSED         [ 62%]
+sympy/simplify/tests/test_simplify.py::test_issue_3557 PASSED            [ 63%]
+sympy/simplify/tests/test_simplify.py::test_simplify_other PASSED        [ 63%]
+sympy/simplify/tests/test_simplify.py::test_simplify_complex PASSED      [ 64%]
+sympy/simplify/tests/test_simplify.py::test_simplify_ratio PASSED        [ 64%]
+sympy/simplify/tests/test_simplify.py::test_simplify_measure PASSED      [ 65%]
+sympy/simplify/tests/test_simplify.py::test_simplify_rational PASSED     [ 66%]
+sympy/simplify/tests/test_simplify.py::test_simplify_issue_1308 PASSED   [ 66%]
+sympy/simplify/tests/test_simplify.py::test_issue_5652 PASSED            [ 67%]
+sympy/simplify/tests/test_simplify.py::test_issue_27380 PASSED           [ 67%]
+sympy/simplify/tests/test_simplify.py::test_simplify_fail1 PASSED        [ 68%]
+sympy/simplify/tests/test_simplify.py::test_nthroot PASSED               [ 69%]
+sympy/simplify/tests/test_simplify.py::test_nthroot1 PASSED              [ 69%]
+sympy/simplify/tests/test_simplify.py::test_separatevars PASSED          [ 70%]
+sympy/simplify/tests/test_simplify.py::test_separatevars_advanced_factor PASSED [ 70%]
+sympy/simplify/tests/test_simplify.py::test_hypersimp PASSED             [ 71%]
+sympy/simplify/tests/test_simplify.py::test_nsimplify PASSED             [ 72%]
+sympy/simplify/tests/test_simplify.py::test_issue_9448 PASSED            [ 72%]
+sympy/simplify/tests/test_simplify.py::test_extract_minus_sign PASSED    [ 73%]
+sympy/simplify/tests/test_simplify.py::test_diff PASSED                  [ 73%]
+sympy/simplify/tests/test_simplify.py::test_logcombine_1 PASSED          [ 74%]
+sympy/simplify/tests/test_simplify.py::test_logcombine_complex_coeff PASSED [ 75%]
+sympy/simplify/tests/test_simplify.py::test_issue_5950 PASSED            [ 75%]
+sympy/simplify/tests/test_simplify.py::test_posify PASSED                [ 76%]
+sympy/simplify/tests/test_simplify.py::test_issue_4194 PASSED            [ 76%]
+sympy/simplify/tests/test_simplify.py::test_simplify_float_vs_integer XFAIL [ 77%]
+sympy/simplify/tests/test_simplify.py::test_as_content_primitive PASSED  [ 77%]
+sympy/simplify/tests/test_simplify.py::test_signsimp PASSED              [ 78%]
+sympy/simplify/tests/test_simplify.py::test_besselsimp PASSED            [ 79%]
+sympy/simplify/tests/test_simplify.py::test_Piecewise PASSED             [ 79%]
+sympy/simplify/tests/test_simplify.py::test_polymorphism PASSED          [ 80%]
+sympy/simplify/tests/test_simplify.py::test_issue_from_PR1599 PASSED     [ 80%]
+sympy/simplify/tests/test_simplify.py::test_issue_6811 PASSED            [ 81%]
+sympy/simplify/tests/test_simplify.py::test_issue_6920 PASSED            [ 82%]
+sympy/simplify/tests/test_simplify.py::test_issue_7001 PASSED            [ 82%]
+sympy/simplify/tests/test_simplify.py::test_inequality_no_auto_simplify PASSED [ 83%]
+sympy/simplify/tests/test_simplify.py::test_issue_9398 PASSED            [ 83%]
+sympy/simplify/tests/test_simplify.py::test_issue_9324_simplify PASSED   [ 84%]
+sympy/simplify/tests/test_simplify.py::test_issue_9817_simplify PASSED   [ 85%]
+sympy/simplify/tests/test_simplify.py::test_issue_13474 PASSED           [ 85%]
+sympy/simplify/tests/test_simplify.py::test_simplify_function_inverse PASSED [ 86%]
+sympy/simplify/tests/test_simplify.py::test_clear_coefficients PASSED    [ 86%]
+sympy/simplify/tests/test_simplify.py::test_nc_simplify PASSED           [ 87%]
+sympy/simplify/tests/test_simplify.py::test_issue_15965 PASSED           [ 88%]
+sympy/simplify/tests/test_simplify.py::test_issue_17137 PASSED           [ 88%]
+sympy/simplify/tests/test_simplify.py::test_issue_21869 PASSED           [ 89%]
+sympy/simplify/tests/test_simplify.py::test_issue_7971_21740 PASSED      [ 89%]
+sympy/simplify/tests/test_simplify.py::test_issue_17141 PASSED           [ 90%]
+sympy/simplify/tests/test_simplify.py::test_simplify_kroneckerdelta PASSED [ 91%]
+sympy/simplify/tests/test_simplify.py::test_issue_17292 PASSED           [ 91%]
+sympy/simplify/tests/test_simplify.py::test_issue_19822 PASSED           [ 92%]
+sympy/simplify/tests/test_simplify.py::test_issue_18645 PASSED           [ 92%]
+sympy/simplify/tests/test_simplify.py::test_issue_18642 XFAIL            [ 93%]
+sympy/simplify/tests/test_simplify.py::test_issue_18389 XFAIL            [ 94%]
+sympy/simplify/tests/test_simplify.py::test_issue_8373 PASSED            [ 94%]
+sympy/simplify/tests/test_simplify.py::test_issue_7950 PASSED            [ 95%]
+sympy/simplify/tests/test_simplify.py::test_issue_22020 PASSED           [ 95%]
+sympy/simplify/tests/test_simplify.py::test_issue_19484 PASSED           [ 96%]
+sympy/simplify/tests/test_simplify.py::test_issue_23543 PASSED           [ 97%]
+sympy/simplify/tests/test_simplify.py::test_issue_11004 PASSED           [ 97%]
+sympy/simplify/tests/test_simplify.py::test_issue_19161 PASSED           [ 98%]
+sympy/simplify/tests/test_simplify.py::test_issue_22210 PASSED           [ 98%]
+sympy/simplify/tests/test_simplify.py::test_reduce_inverses_nc_pow PASSED [ 99%]
+sympy/simplify/tests/test_simplify.py::test_nc_recursion_coeff PASSED    [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED sympy/core/tests/test_arit.py::test_bug1
+PASSED sympy/core/tests/test_arit.py::test_Symbol
+PASSED sympy/core/tests/test_arit.py::test_arit0
+PASSED sympy/core/tests/test_arit.py::test_div
+PASSED sympy/core/tests/test_arit.py::test_pow_arit
+PASSED sympy/core/tests/test_arit.py::test_pow2
+PASSED sympy/core/tests/test_arit.py::test_pow3
+PASSED sympy/core/tests/test_arit.py::test_mod_pow
+PASSED sympy/core/tests/test_arit.py::test_pow_E
+PASSED sympy/core/tests/test_arit.py::test_pow_issue_3516
+PASSED sympy/core/tests/test_arit.py::test_pow_im
+PASSED sympy/core/tests/test_arit.py::test_real_mul
+PASSED sympy/core/tests/test_arit.py::test_ncmul
+PASSED sympy/core/tests/test_arit.py::test_mul_add_identity
+PASSED sympy/core/tests/test_arit.py::test_ncpow
+PASSED sympy/core/tests/test_arit.py::test_powerbug
+PASSED sympy/core/tests/test_arit.py::test_Mul_doesnt_expand_exp
+PASSED sympy/core/tests/test_arit.py::test_Mul_is_integer
+PASSED sympy/core/tests/test_arit.py::test_Add_Mul_is_integer
+PASSED sympy/core/tests/test_arit.py::test_Add_Mul_is_finite
+PASSED sympy/core/tests/test_arit.py::test_Mul_is_even_odd
+PASSED sympy/core/tests/test_arit.py::test_evenness_in_ternary_integer_product_with_even
+PASSED sympy/core/tests/test_arit.py::test_oddness_in_ternary_integer_product_with_even
+PASSED sympy/core/tests/test_arit.py::test_Mul_is_rational
+PASSED sympy/core/tests/test_arit.py::test_Add_is_rational
+PASSED sympy/core/tests/test_arit.py::test_Add_is_even_odd
+PASSED sympy/core/tests/test_arit.py::test_Mul_is_negative_positive
+PASSED sympy/core/tests/test_arit.py::test_Mul_is_negative_positive_2
+PASSED sympy/core/tests/test_arit.py::test_Mul_is_nonpositive_nonnegative
+PASSED sympy/core/tests/test_arit.py::test_Add_is_negative_positive
+PASSED sympy/core/tests/test_arit.py::test_Add_is_nonpositive_nonnegative
+PASSED sympy/core/tests/test_arit.py::test_Pow_is_integer
+PASSED sympy/core/tests/test_arit.py::test_Pow_is_real
+PASSED sympy/core/tests/test_arit.py::test_real_Pow
+PASSED sympy/core/tests/test_arit.py::test_Pow_is_finite
+PASSED sympy/core/tests/test_arit.py::test_Pow_is_even_odd
+PASSED sympy/core/tests/test_arit.py::test_Pow_is_negative_positive
+PASSED sympy/core/tests/test_arit.py::test_Pow_is_zero
+PASSED sympy/core/tests/test_arit.py::test_Pow_is_nonpositive_nonnegative
+PASSED sympy/core/tests/test_arit.py::test_Mul_is_imaginary_real
+PASSED sympy/core/tests/test_arit.py::test_Mul_hermitian_antihermitian
+PASSED sympy/core/tests/test_arit.py::test_Add_is_comparable
+PASSED sympy/core/tests/test_arit.py::test_Mul_is_comparable
+PASSED sympy/core/tests/test_arit.py::test_Pow_is_comparable
+PASSED sympy/core/tests/test_arit.py::test_Add_is_positive_2
+PASSED sympy/core/tests/test_arit.py::test_Add_is_irrational
+PASSED sympy/core/tests/test_arit.py::test_Mul_is_irrational
+PASSED sympy/core/tests/test_arit.py::test_issue_3531
+PASSED sympy/core/tests/test_arit.py::test_issue_3531b
+PASSED sympy/core/tests/test_arit.py::test_bug3
+PASSED sympy/core/tests/test_arit.py::test_suppressed_evaluation
+PASSED sympy/core/tests/test_arit.py::test_AssocOp_doit
+PASSED sympy/core/tests/test_arit.py::test_Add_Mul_Expr_args
+PASSED sympy/core/tests/test_arit.py::test_Add_as_coeff_mul
+PASSED sympy/core/tests/test_arit.py::test_Pow_as_coeff_mul_doesnt_expand
+PASSED sympy/core/tests/test_arit.py::test_issue_24751
+PASSED sympy/core/tests/test_arit.py::test_issue_3514_18626
+PASSED sympy/core/tests/test_arit.py::test_make_args
+PASSED sympy/core/tests/test_arit.py::test_issue_5126
+PASSED sympy/core/tests/test_arit.py::test_Rational_as_content_primitive
+PASSED sympy/core/tests/test_arit.py::test_Add_as_content_primitive
+PASSED sympy/core/tests/test_arit.py::test_Mul_as_content_primitive
+PASSED sympy/core/tests/test_arit.py::test_Pow_as_content_primitive
+PASSED sympy/core/tests/test_arit.py::test_issue_5460
+PASSED sympy/core/tests/test_arit.py::test_product_irrational
+PASSED sympy/core/tests/test_arit.py::test_issue_5919
+PASSED sympy/core/tests/test_arit.py::test_Mod
+PASSED sympy/core/tests/test_arit.py::test_Mod_Pow
+PASSED sympy/core/tests/test_arit.py::test_Mod_is_integer
+PASSED sympy/core/tests/test_arit.py::test_Mod_is_nonposneg
+PASSED sympy/core/tests/test_arit.py::test_issue_6001
+PASSED sympy/core/tests/test_arit.py::test_polar
+PASSED sympy/core/tests/test_arit.py::test_issue_6040
+PASSED sympy/core/tests/test_arit.py::test_issue_6082
+PASSED sympy/core/tests/test_arit.py::test_issue_6077
+PASSED sympy/core/tests/test_arit.py::test_mul_flatten_oo
+PASSED sympy/core/tests/test_arit.py::test_add_flatten
+PASSED sympy/core/tests/test_arit.py::test_issue_5160_6087_6089_6090
+PASSED sympy/core/tests/test_arit.py::test_float_int_round
+PASSED sympy/core/tests/test_arit.py::test_issue_6611a
+PASSED sympy/core/tests/test_arit.py::test_denest_add_mul
+PASSED sympy/core/tests/test_arit.py::test_mul_coeff
+PASSED sympy/core/tests/test_arit.py::test_mul_zero_detection
+PASSED sympy/core/tests/test_arit.py::test_Mul_with_zero_infinite
+PASSED sympy/core/tests/test_arit.py::test_Mul_does_not_cancel_infinities
+PASSED sympy/core/tests/test_arit.py::test_Mul_does_not_distribute_infinity
+PASSED sympy/core/tests/test_arit.py::test_Mul_does_not_let_0_trump_inf
+PASSED sympy/core/tests/test_arit.py::test_issue_8247_8354
+PASSED sympy/core/tests/test_arit.py::test_Add_is_zero
+PASSED sympy/core/tests/test_arit.py::test_issue_14392
+PASSED sympy/core/tests/test_arit.py::test_divmod
+PASSED sympy/core/tests/test_arit.py::test__neg__
+PASSED sympy/core/tests/test_arit.py::test_issue_18507
+PASSED sympy/core/tests/test_arit.py::test_issue_17130
+PASSED sympy/core/tests/test_arit.py::test_issue_21034
+PASSED sympy/core/tests/test_arit.py::test_issue_22021
+PASSED sympy/core/tests/test_arit.py::test_issue_22244
+PASSED sympy/core/tests/test_arit.py::test_issue_22453
+PASSED sympy/core/tests/test_arit.py::test_issue_22613
+PASSED sympy/core/tests/test_arit.py::test_issue_25176
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_7263
+PASSED sympy/simplify/tests/test_simplify.py::test_factorial_simplify
+PASSED sympy/simplify/tests/test_simplify.py::test_simplify_expr
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_3557
+PASSED sympy/simplify/tests/test_simplify.py::test_simplify_other
+PASSED sympy/simplify/tests/test_simplify.py::test_simplify_complex
+PASSED sympy/simplify/tests/test_simplify.py::test_simplify_ratio
+PASSED sympy/simplify/tests/test_simplify.py::test_simplify_measure
+PASSED sympy/simplify/tests/test_simplify.py::test_simplify_rational
+PASSED sympy/simplify/tests/test_simplify.py::test_simplify_issue_1308
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_5652
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_27380
+PASSED sympy/simplify/tests/test_simplify.py::test_simplify_fail1
+PASSED sympy/simplify/tests/test_simplify.py::test_nthroot
+PASSED sympy/simplify/tests/test_simplify.py::test_nthroot1
+PASSED sympy/simplify/tests/test_simplify.py::test_separatevars
+PASSED sympy/simplify/tests/test_simplify.py::test_separatevars_advanced_factor
+PASSED sympy/simplify/tests/test_simplify.py::test_hypersimp
+PASSED sympy/simplify/tests/test_simplify.py::test_nsimplify
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_9448
+PASSED sympy/simplify/tests/test_simplify.py::test_extract_minus_sign
+PASSED sympy/simplify/tests/test_simplify.py::test_diff
+PASSED sympy/simplify/tests/test_simplify.py::test_logcombine_1
+PASSED sympy/simplify/tests/test_simplify.py::test_logcombine_complex_coeff
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_5950
+PASSED sympy/simplify/tests/test_simplify.py::test_posify
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_4194
+PASSED sympy/simplify/tests/test_simplify.py::test_as_content_primitive
+PASSED sympy/simplify/tests/test_simplify.py::test_signsimp
+PASSED sympy/simplify/tests/test_simplify.py::test_besselsimp
+PASSED sympy/simplify/tests/test_simplify.py::test_Piecewise
+PASSED sympy/simplify/tests/test_simplify.py::test_polymorphism
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_from_PR1599
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_6811
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_6920
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_7001
+PASSED sympy/simplify/tests/test_simplify.py::test_inequality_no_auto_simplify
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_9398
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_9324_simplify
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_9817_simplify
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_13474
+PASSED sympy/simplify/tests/test_simplify.py::test_simplify_function_inverse
+PASSED sympy/simplify/tests/test_simplify.py::test_clear_coefficients
+PASSED sympy/simplify/tests/test_simplify.py::test_nc_simplify
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_15965
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_17137
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_21869
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_7971_21740
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_17141
+PASSED sympy/simplify/tests/test_simplify.py::test_simplify_kroneckerdelta
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_17292
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_19822
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_18645
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_8373
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_7950
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_22020
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_19484
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_23543
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_11004
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_19161
+PASSED sympy/simplify/tests/test_simplify.py::test_issue_22210
+PASSED sympy/simplify/tests/test_simplify.py::test_reduce_inverses_nc_pow
+PASSED sympy/simplify/tests/test_simplify.py::test_nc_recursion_coeff
+XFAIL sympy/core/tests/test_arit.py::test_evenness_in_ternary_integer_product_with_odd
+XFAIL sympy/core/tests/test_arit.py::test_oddness_in_ternary_integer_product_with_odd
+XFAIL sympy/simplify/tests/test_simplify.py::test_simplify_float_vs_integer
+XFAIL sympy/simplify/tests/test_simplify.py::test_issue_18642
+XFAIL sympy/simplify/tests/test_simplify.py::test_issue_18389
+================ 163 passed, 1 deselected, 5 xfailed in 26.08s =================
+Updated 2 paths from 943ccc09a3
+SWE-rebench results:
+PASSED

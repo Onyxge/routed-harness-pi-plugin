@@ -1,0 +1,82 @@
+{
+ "ipython__ipython-14982": {
+  "guard_exit": 0,
+  "run": "runs/smoke/2026-12-07T20-26-39Z_oracle-ipython__ipython-14982",
+  "reward": 1.0,
+  "stopped": null,
+  "elapsed_s": 105,
+  "disk_after_gb": 30.9
+ },
+ "google__secops-wrapper-119": {
+  "guard_exit": 0,
+  "run": "runs/smoke/2026-12-07T20-28-27Z_oracle-google__secops-wrapper-119",
+  "reward": 1.0,
+  "stopped": null,
+  "elapsed_s": 89,
+  "disk_after_gb": 30.9
+ },
+ "Spenhouet__confluence-markdown-exporter-92": {
+  "guard_exit": 0,
+  "run": "runs/smoke/2026-12-07T20-29-59Z_oracle-Spenhouet__confluence-markdown-exporter-92",
+  "reward": 1.0,
+  "stopped": null,
+  "elapsed_s": 105,
+  "disk_after_gb": 30.9
+ },
+ "sympy__sympy-28137": {
+  "guard_exit": 0,
+  "run": "runs/smoke/2026-12-07T20-31-47Z_oracle-sympy__sympy-28137",
+  "reward": 1.0,
+  "stopped": null,
+  "elapsed_s": 122,
+  "disk_after_gb": 30.9
+ },
+ "vyperlang__vyper-4677": {
+  "guard_exit": 0,
+  "run": "runs/smoke/2026-12-07T20-33-53Z_oracle-vyperlang__vyper-4677",
+  "reward": 1.0,
+  "stopped": null,
+  "elapsed_s": 123,
+  "disk_after_gb": 30.9
+ },
+ "reframe-hpc__reframe-3449": {
+  "guard_exit": 0,
+  "run": "runs/smoke/2026-12-07T20-35-59Z_oracle-reframe-hpc__reframe-3449",
+  "reward": 1.0,
+  "stopped": null,
+  "elapsed_s": 106,
+  "disk_after_gb": 30.9
+ },
+ "Delgan__loguru-1297": {
+  "guard_exit": 0,
+  "run": "runs/smoke/2026-12-07T20-37-49Z_oracle-Delgan__loguru-1297",
+  "reward": 1.0,
+  "stopped": null,
+  "elapsed_s": 91,
+  "disk_after_gb": 30.9
+ },
+ "ASPP__pelita-875": {
+  "guard_exit": 0,
+  "run": "runs/smoke/2026-12-07T20-39-23Z_oracle-ASPP__pelita-875",
+  "reward": 1.0,
+  "stopped": null,
+  "elapsed_s": 105,
+  "disk_after_gb": 30.9
+ },
+ "tobymao__sqlglot-4569": {
+  "guard_exit": 0,
+  "run": "runs/smoke/2026-12-07T20-41-12Z_oracle-tobymao__sqlglot-4569",
+  "reward": 1.0,
+  "stopped": null,
+  "elapsed_s": 107,
+  "disk_after_gb": 30.9
+ },
+ "beeware__briefcase-2114": {
+  "guard_exit": 0,
+  "run": "runs/smoke/2026-12-07T20-43-02Z_oracle-beeware__briefcase-2114",
+  "reward": 1.0,
+  "stopped": null,
+  "elapsed_s": 88,
+  "disk_after_gb": 30.9
+ }
+}

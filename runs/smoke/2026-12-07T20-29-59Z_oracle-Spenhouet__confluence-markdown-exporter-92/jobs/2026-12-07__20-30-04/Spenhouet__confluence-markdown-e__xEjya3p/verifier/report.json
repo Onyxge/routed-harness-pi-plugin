@@ -1,0 +1,17 @@
+{
+  "fail_to_pass": {
+    "tests/unit/test_main.py::TestAppConfiguration::test_config_show_command": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/unit/test_main.py::TestOverrideOutputPathConfig::test_with_path_value": "PASSED",
+    "tests/unit/test_main.py::TestOverrideOutputPathConfig::test_with_none_value": "PASSED",
+    "tests/unit/test_main.py::TestVersionCommand::test_version_output": "PASSED",
+    "tests/unit/test_main.py::TestAppConfiguration::test_app_is_typer_instance": "PASSED",
+    "tests/unit/test_main.py::TestAppConfiguration::test_app_has_commands": "PASSED",
+    "tests/unit/test_main.py::TestAppConfiguration::test_config_interactive_command": "PASSED",
+    "tests/unit/test_main.py::TestAppConfiguration::test_config_jump_to_option": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

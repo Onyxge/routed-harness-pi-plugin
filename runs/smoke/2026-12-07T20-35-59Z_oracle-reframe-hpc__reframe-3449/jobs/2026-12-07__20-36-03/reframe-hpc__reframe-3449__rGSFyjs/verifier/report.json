@@ -1,0 +1,21 @@
+{
+  "fail_to_pass": {
+    "unittests/test_typecheck.py::test_list_type": "PASSED"
+  },
+  "pass_to_pass": {
+    "unittests/test_typecheck.py::test_bool_type": "PASSED",
+    "unittests/test_typecheck.py::test_duration_type": "PASSED",
+    "unittests/test_typecheck.py::test_set_type": "PASSED",
+    "unittests/test_typecheck.py::test_uniform_tuple_type": "PASSED",
+    "unittests/test_typecheck.py::test_non_uniform_tuple_type": "PASSED",
+    "unittests/test_typecheck.py::test_mapping_type": "PASSED",
+    "unittests/test_typecheck.py::test_str_type": "PASSED",
+    "unittests/test_typecheck.py::test_type_names": "PASSED",
+    "unittests/test_typecheck.py::test_custom_types": "PASSED",
+    "unittests/test_typecheck.py::test_custom_types_conversion": "PASSED",
+    "unittests/test_typecheck.py::test_composition_of_types": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

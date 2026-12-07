@@ -1,0 +1,19 @@
+{
+  "fail_to_pass": {
+    "tests/chronicle/test_data_export.py::test_create_data_export_with_all_logs": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/chronicle/test_data_export.py::test_get_data_export": "PASSED",
+    "tests/chronicle/test_data_export.py::test_get_data_export_error": "PASSED",
+    "tests/chronicle/test_data_export.py::test_create_data_export": "PASSED",
+    "tests/chronicle/test_data_export.py::test_create_data_export_validation": "PASSED",
+    "tests/chronicle/test_data_export.py::test_cancel_data_export": "PASSED",
+    "tests/chronicle/test_data_export.py::test_cancel_data_export_error": "PASSED",
+    "tests/chronicle/test_data_export.py::test_fetch_available_log_types": "PASSED",
+    "tests/chronicle/test_data_export.py::test_fetch_available_log_types_validation": "PASSED",
+    "tests/chronicle/test_data_export.py::test_fetch_available_log_types_error": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

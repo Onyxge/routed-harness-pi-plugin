@@ -1,0 +1,33 @@
+
+== alternate: 4 requests, 4 responses, 4 route() calls
+   call 1: route=openrouter/openai/gpt-6.2-sol  sent=openai/gpt-6.2-sol       answered=openrouter/openai/gpt-6.2-sol thinking=medium in=3 cacheRead=0 cacheWrite=1095 out=25 cost=$0.00299 effort_field={'effort': 'medium'} config_update=False
+   call 2: route=anthropic/claude-haiku-5-5     sent=claude-haiku-5-5         answered=anthropic/claude-haiku-5-5 thinking=medium in=2 cacheRead=0 cacheWrite=2445 out=73 cost=$0.00034 effort_field={'effort': 'low'} config_update=False
+   call 3: route=openrouter/openai/gpt-6.2-sol  sent=openai/gpt-6.2-sol       answered=openrouter/openai/gpt-6.2-sol thinking=medium in=3 cacheRead=1095 cacheWrite=80 out=25 cost=$0.00057 effort_field={'effort': 'medium'} config_update=False
+   call 4: route=anthropic/claude-haiku-5-5     sent=claude-haiku-5-5         answered=anthropic/claude-haiku-5-5 thinking=medium in=2 cacheRead=2445 cacheWrite=164 out=5 cost=$5e-05 effort_field={'effort': 'low'} config_update=False
+   total $0.00395
+
+== effort: 4 requests, 4 responses, 0 route() calls
+   set_thinking_level after turn 1 -> high
+   call 1: route=-                              sent=openai/gpt-6.2-sol       answered=openrouter/openai/gpt-6.2-sol thinking=medium in=3 cacheRead=0 cacheWrite=1095 out=25 cost=$0.00299 effort_field={'effort': 'medium'} config_update=False
+   call 2: route=-                              sent=openai/gpt-6.2-sol       answered=openrouter/openai/gpt-6.2-sol thinking=high in=3 cacheRead=0 cacheWrite=1135 out=25 cost=$0.00309 effort_field={'effort': 'high'} config_update=False
+   call 3: route=-                              sent=openai/gpt-6.2-sol       answered=openrouter/openai/gpt-6.2-sol thinking=high in=3 cacheRead=1135 cacheWrite=40 out=25 cost=$0.00047 effort_field={'effort': 'high'} config_update=False
+   call 4: route=-                              sent=openai/gpt-6.2-sol       answered=openrouter/openai/gpt-6.2-sol thinking=high in=3 cacheRead=1175 cacheWrite=40 out=5 cost=$0.00027 effort_field={'effort': 'high'} config_update=False
+   total $0.00683
+
+== effort-haiku: 4 requests, 4 responses, 0 route() calls
+   set_thinking_level after turn 1 -> high
+   call 1: route=-                              sent=claude-haiku-5-5         answered=anthropic/claude-haiku-5-5 thinking=medium in=4 cacheRead=2230 cacheWrite=131 out=73 cost=$8e-05 effort_field={'effort': 'low'} config_update=False
+   call 2: route=-                              sent=claude-haiku-5-5         answered=anthropic/claude-haiku-5-5 thinking=high in=2 cacheRead=2361 cacheWrite=84 out=73 cost=$7e-05 effort_field={'effort': 'low'} config_update=False
+   call 3: route=-                              sent=claude-haiku-5-5         answered=anthropic/claude-haiku-5-5 thinking=high in=2 cacheRead=2445 cacheWrite=82 out=73 cost=$7e-05 effort_field={'effort': 'low'} config_update=False
+   call 4: route=-                              sent=claude-haiku-5-5         answered=anthropic/claude-haiku-5-5 thinking=high in=2 cacheRead=2527 cacheWrite=82 out=5 cost=$4e-05 effort_field={'effort': 'low'} config_update=False
+   total $0.00026
+
+== setmodel: 4 requests, 4 responses, 0 route() calls
+   set_model after turn 1 -> anthropic/claude-haiku-5-5
+   call 1: route=-                              sent=openai/gpt-6.2-sol       answered=openrouter/openai/gpt-6.2-sol thinking=medium in=3 cacheRead=0 cacheWrite=1095 out=25 cost=$0.00299 effort_field={'effort': 'medium'} config_update=False
+   call 2: route=-                              sent=claude-haiku-5-5         answered=anthropic/claude-haiku-5-5 thinking=medium in=2 cacheRead=2445 cacheWrite=0 out=73 cost=$6e-05 effort_field={'effort': 'low'} config_update=False
+   call 3: route=-                              sent=claude-haiku-5-5         answered=anthropic/claude-haiku-5-5 thinking=medium in=2 cacheRead=2445 cacheWrite=82 out=73 cost=$7e-05 effort_field={'effort': 'low'} config_update=False
+   call 4: route=-                              sent=claude-haiku-5-5         answered=anthropic/claude-haiku-5-5 thinking=medium in=2 cacheRead=2609 cacheWrite=0 out=5 cost=$3e-05 effort_field={'effort': 'low'} config_update=False
+   total $0.00315
+
+[{"mode": "alternate", "calls": 4, "route_calls": 4, "cost_usd": 0.003949}, {"mode": "effort", "calls": 4, "route_calls": 0, "cost_usd": 0.00683}, {"mode": "effort-haiku", "calls": 4, "route_calls": 0, "cost_usd": 0.000256}, {"mode": "setmodel", "calls": 4, "route_calls": 0, "cost_usd": 0.003155}]

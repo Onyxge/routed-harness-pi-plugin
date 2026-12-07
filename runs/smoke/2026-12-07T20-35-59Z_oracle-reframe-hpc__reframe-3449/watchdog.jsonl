@@ -1,0 +1,5 @@
+{"at": "2026-12-07T20:36:19Z", "elapsed_s": 17, "mem_available_mb": 17803, "disk_free_gb": 30.5, "load_1m": 1.74, "ours": [], "ours_stats": [], "staging_cpu_max_pct": 0.51, "staging_problems": [], "key_on_command_line": false}
+{"at": "2026-12-07T20:36:36Z", "elapsed_s": 34, "mem_available_mb": 17816, "disk_free_gb": 28.4, "load_1m": 2.2, "ours": [], "ours_stats": [], "staging_cpu_max_pct": 0.38, "staging_problems": [], "key_on_command_line": false}
+{"at": "2026-12-07T20:36:54Z", "elapsed_s": 51, "mem_available_mb": 17736, "disk_free_gb": 27.3, "load_1m": 2.36, "ours": [], "ours_stats": [], "staging_cpu_max_pct": 0.92, "staging_problems": [], "key_on_command_line": false}
+{"at": "2026-12-07T20:37:11Z", "elapsed_s": 68, "mem_available_mb": 17731, "disk_free_gb": 26.4, "load_1m": 2.14, "ours": [], "ours_stats": [], "staging_cpu_max_pct": 0.24, "staging_problems": [], "key_on_command_line": false}
+{"at": "2026-12-07T20:37:28Z", "elapsed_s": 85, "mem_available_mb": 18011, "disk_free_gb": 27.5, "load_1m": 1.61, "ours": [], "ours_stats": [], "staging_cpu_max_pct": 0.69, "staging_problems": [], "key_on_command_line": false}

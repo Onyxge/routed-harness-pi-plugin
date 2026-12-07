@@ -1,0 +1,33 @@
+Updated 1 path from ae10513
+   Building confluence-markdown-exporter @ file:///testbed
+      Built confluence-markdown-exporter @ file:///testbed
+Uninstalled 1 package in 2ms
+Installed 1 package in 4ms
+Cannot read termcap database;
+using dumb terminal settings.
+============================= test session starts ==============================
+collecting ... collected 8 items
+
+tests/unit/test_main.py::TestOverrideOutputPathConfig::test_with_path_value PASSED [ 12%]
+tests/unit/test_main.py::TestOverrideOutputPathConfig::test_with_none_value PASSED [ 25%]
+tests/unit/test_main.py::TestVersionCommand::test_version_output PASSED  [ 37%]
+tests/unit/test_main.py::TestAppConfiguration::test_app_is_typer_instance PASSED [ 50%]
+tests/unit/test_main.py::TestAppConfiguration::test_app_has_commands PASSED [ 62%]
+tests/unit/test_main.py::TestAppConfiguration::test_config_show_command PASSED [ 75%]
+tests/unit/test_main.py::TestAppConfiguration::test_config_interactive_command PASSED [ 87%]
+tests/unit/test_main.py::TestAppConfiguration::test_config_jump_to_option PASSED [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/unit/test_main.py::TestOverrideOutputPathConfig::test_with_path_value
+PASSED tests/unit/test_main.py::TestOverrideOutputPathConfig::test_with_none_value
+PASSED tests/unit/test_main.py::TestVersionCommand::test_version_output
+PASSED tests/unit/test_main.py::TestAppConfiguration::test_app_is_typer_instance
+PASSED tests/unit/test_main.py::TestAppConfiguration::test_app_has_commands
+PASSED tests/unit/test_main.py::TestAppConfiguration::test_config_show_command
+PASSED tests/unit/test_main.py::TestAppConfiguration::test_config_interactive_command
+PASSED tests/unit/test_main.py::TestAppConfiguration::test_config_jump_to_option
+============================== 8 passed in 0.33s ===============================
+Updated 1 path from ae10513
+SWE-rebench results:
+PASSED

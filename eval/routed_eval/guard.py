@@ -314,6 +314,8 @@ def main() -> int:
     ap.add_argument("--preflight-only", action="store_true")
     ap.add_argument("--keep-build-cache", action="store_true",
                     help="keep this task's base image cached (iterating on one task); clean up when switching")
+    ap.add_argument("--max-turns", type=int,
+                    help="Harbor's Pi turn cap (--ak max_turns); use the same value for every configuration")
     args = ap.parse_args()
     task_slug = args.task.strip("*")
 
@@ -359,6 +361,8 @@ def main() -> int:
         cmd += ["-m", args.model]
     if "pi" in args.agent.lower():
         cmd += ["--ak", f"version={PI_VERSION}"]
+        if args.max_turns:
+            cmd += ["--ak", f"max_turns={args.max_turns}"]
     record["command"] = cmd  # holds no secrets by construction
 
     before = containers()

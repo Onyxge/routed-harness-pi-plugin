@@ -1,0 +1,33 @@
+{
+  "fail_to_pass": {
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[*]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[^]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[/]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[+]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[-]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[>>]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[**]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[|]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_comparison_operators[==]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[%]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_comparison_operators[<=]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_unary_operators[-]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_unary_operators[not]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_unary_operators[~]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_comparison_operators[<]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[&]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[<<]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_comparison_operators[>]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_binop_operators[//]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_comparison_operators[not": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_boolean_operators[or]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_comparison_operators[>=]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_comparison_operators[in]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_boolean_operators[and]": "PASSED",
+    "tests/unit/ast/nodes/test_singletons.py::test_comparison_operators[!=]": "PASSED"
+  },
+  "pass_to_pass": {},
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}

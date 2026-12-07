@@ -1,0 +1,21 @@
+{
+  "fail_to_pass": {
+    "tests/commands/new/test_build_context.py::test_question_sequence_bootstrap_context": "PASSED",
+    "tests/commands/new/test_build_context.py::test_question_sequence_with_overrides": "PASSED",
+    "tests/commands/new/test_build_context.py::test_question_sequence_with_bad_license_override": "PASSED",
+    "tests/commands/new/test_build_context.py::test_question_sequence_custom_bootstrap": "PASSED",
+    "tests/commands/new/test_build_context.py::test_question_sequence_custom_bootstrap_without_additional_context": "PASSED"
+  },
+  "pass_to_pass": {
+    "tests/commands/new/test_build_context.py::test_question_sequence_toga": "PASSED",
+    "tests/commands/new/test_build_context.py::test_question_sequence_console": "PASSED",
+    "tests/commands/new/test_build_context.py::test_question_sequence_pyside6": "PASSED",
+    "tests/commands/new/test_build_context.py::test_question_sequence_pygame": "PASSED",
+    "tests/commands/new/test_build_context.py::test_question_sequence_none": "PASSED",
+    "tests/commands/new/test_build_context.py::test_question_sequence_with_bad_bootstrap_override": "PASSED",
+    "tests/commands/new/test_build_context.py::test_question_sequence_with_no_user_input": "PASSED"
+  },
+  "fail_to_pass_ok": true,
+  "pass_to_pass_ok": true,
+  "resolved": true
+}
