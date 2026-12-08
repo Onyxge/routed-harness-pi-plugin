@@ -48,9 +48,9 @@ def session_response_ids(run_dir: Path) -> list[dict]:
             entry = json.loads(line)
             msg = entry.get("message") or {}
             if entry.get("type") == "message" and msg.get("role") == "assistant":
-                calls.append({"responseId": msg.get("responseId"), "model": msg.get("model"),
-                              "usage": msg.get("usage"), "timestamp": msg.get("timestamp"),
-                              "stopReason": msg.get("stopReason")})
+                calls.append({"responseId": msg.get("responseId"), "provider": msg.get("provider"),
+                              "model": msg.get("model"), "usage": msg.get("usage"),
+                              "timestamp": msg.get("timestamp"), "stopReason": msg.get("stopReason")})
     return calls
 
 
@@ -63,8 +63,14 @@ def main() -> int:
         rows = []
         for call in session_response_ids(run_dir):
             gid = call["responseId"]
+            if call["provider"] not in (None, "openrouter"):
+                # Routed runs mix providers; other providers' calls are billed elsewhere.
+                rows.append({"responseId": gid, "pi_provider": call["provider"], "model": call["model"],
+                             "cost_usd": None, "pi_usage": call["usage"]})
+                continue
             g = generation(gid) if gid else {}
-            rows.append({"responseId": gid, "provider": g.get("provider_name"),
+            rows.append({"responseId": gid, "pi_provider": "openrouter", "model": call["model"],
+                         "provider": g.get("provider_name"),
                          "native_prompt": g.get("native_tokens_prompt"),
                          "native_cached": g.get("native_tokens_cached"),
                          "native_completion": g.get("native_tokens_completion"),

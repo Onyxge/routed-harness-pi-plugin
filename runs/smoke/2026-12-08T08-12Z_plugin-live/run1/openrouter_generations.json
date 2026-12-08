@@ -1,0 +1,183 @@
+[
+ {
+  "responseId": "gen-1796717541-H2meTe9NYLspE17qmYe0",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 1162,
+  "native_cached": 0,
+  "native_completion": 22,
+  "native_reasoning": 0,
+  "cost_usd": 0.0031235,
+  "cache_discount": -0.0005795,
+  "pi_usage": {
+   "input": 3,
+   "output": 22,
+   "cacheRead": 0,
+   "cacheWrite": 1159,
+   "reasoning": 0,
+   "totalTokens": 1184,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00022,
+    "cacheRead": 0,
+    "cacheWrite": 0.0028975,
+    "total": 0.0031235,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796717542-EyQBYnD1eHBwDDO1zLDv",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 1199,
+  "native_cached": 1159,
+  "native_completion": 73,
+  "native_reasoning": 45,
+  "cost_usd": 0.0009444,
+  "cache_discount": 0.0021836,
+  "pi_usage": {
+   "input": 3,
+   "output": 73,
+   "cacheRead": 1159,
+   "cacheWrite": 37,
+   "reasoning": 45,
+   "totalTokens": 1272,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00073,
+    "cacheRead": 0.00011590000000000001,
+    "cacheWrite": 9.25e-05,
+    "total": 0.0009444,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796717544-MF8nEgaP8fsrVuTQXkKA",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 1283,
+  "native_cached": 1196,
+  "native_completion": 26,
+  "native_reasoning": 0,
+  "cost_usd": 0.0005956,
+  "cache_discount": 0.0022304,
+  "pi_usage": {
+   "input": 3,
+   "output": 26,
+   "cacheRead": 1196,
+   "cacheWrite": 84,
+   "reasoning": 0,
+   "totalTokens": 1309,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00026,
+    "cacheRead": 0.00011960000000000001,
+    "cacheWrite": 0.00021,
+    "total": 0.0005956,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "msg_011ChovSNUgKvCpKqWSEwndJ",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 253,
+   "cacheRead": 0,
+   "cacheWrite": 2728,
+   "totalTokens": 2983,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 0.0001265,
+    "cacheRead": 0,
+    "cacheWrite": 0.000341,
+    "total": 0.00046770000000000004,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 182
+  }
+ },
+ {
+  "responseId": "msg_011ChovSfuBJGeDQwwedzRey",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 72,
+   "cacheRead": 2728,
+   "cacheWrite": 264,
+   "totalTokens": 3066,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 3.6e-05,
+    "cacheRead": 2.728e-05,
+    "cacheWrite": 3.3e-05,
+    "total": 9.648e-05,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 0
+  }
+ },
+ {
+  "responseId": "msg_011ChovSoNtB29TjASSpiwT3",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 75,
+   "cacheRead": 2992,
+   "cacheWrite": 80,
+   "totalTokens": 3149,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 3.75e-05,
+    "cacheRead": 2.992e-05,
+    "cacheWrite": 1e-05,
+    "total": 7.761999999999999e-05,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 0
+  }
+ },
+ {
+  "responseId": "gen-1796717553-p1iNKhhR4hDU9KwMAgit",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 1463,
+  "native_cached": 1280,
+  "native_completion": 176,
+  "native_reasoning": 131,
+  "cost_usd": 0.002344,
+  "cache_discount": 0.002342,
+  "pi_usage": {
+   "input": 3,
+   "output": 176,
+   "cacheRead": 1280,
+   "cacheWrite": 180,
+   "reasoning": 131,
+   "totalTokens": 1639,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00176,
+    "cacheRead": 0.00012800000000000002,
+    "cacheWrite": 0.00045,
+    "total": 0.002344,
+    "totalFromProvider": true
+   }
+  }
+ }
+]

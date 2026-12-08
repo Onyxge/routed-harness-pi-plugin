@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["version", "status", "prices_file", "models", "engine_advice", "start", "floors",
                "cost_ceiling", "latency_guard", "step_down", "step_up", "no_switch", "effort",
-               "subtasks", "off_switch"],
+               "subtasks", "outside_loop", "off_switch"],
   "$defs": {
     "tier": {"enum": ["A", "B"]},
     "effort": {"enum": ["off", "minimal", "low", "medium", "high", "xhigh", "max"]},
@@ -88,12 +88,13 @@
     "cost_ceiling": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "usd", "median_a_task_multiplier", "projection_window_calls", "on_exceed"],
+      "required": ["id", "usd", "median_a_task_multiplier", "projection_window_calls", "projection_min_calls", "on_exceed"],
       "properties": {
         "id": {"$ref": "#/$defs/ruleId"},
         "usd": {"oneOf": [{"type": "null"}, {"type": "number", "exclusiveMinimum": 0}]},
         "median_a_task_multiplier": {"type": "number", "exclusiveMinimum": 0},
         "projection_window_calls": {"$ref": "#/$defs/positiveInt"},
+        "projection_min_calls": {"$ref": "#/$defs/positiveInt"},
         "on_exceed": {"enum": ["step_down_to_B"]}
       }
     },
@@ -185,6 +186,12 @@
       "additionalProperties": false,
       "required": ["id", "model", "floors_apply"],
       "properties": {"id": {"$ref": "#/$defs/ruleId"}, "model": {"$ref": "#/$defs/tier"}, "floors_apply": {"type": "boolean"}}
+    },
+    "outside_loop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "model"],
+      "properties": {"id": {"$ref": "#/$defs/ruleId"}, "model": {"const": "last"}}
     },
     "off_switch": {
       "type": "object",

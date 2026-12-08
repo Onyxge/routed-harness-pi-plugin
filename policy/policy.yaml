@@ -1,6 +1,6 @@
 # Machine-readable copy of POLICY.md. Every rule id here appears in POLICY.md and
 # the other way round (eval/tests/test_policy.py). Values marked guess there are guesses here.
-version: "0.2"
+version: "0.3"
 status: draft-untuned
 prices_file: prices/prices.yaml
 
@@ -31,9 +31,10 @@ floors:
 
 cost_ceiling:
   id: C1
-  usd: null                         # unset until the tuning runs
+  usd: 0.13                         # 1.5 x $0.084, median A cost of 3 small tuning tasks (7 Dec)
   median_a_task_multiplier: 1.5
   projection_window_calls: 5
+  projection_min_calls: 3           # call 1 writes the whole prompt to the cache; a projection from it overstates the task
   on_exceed: step_down_to_B
 
 latency_guard:
@@ -45,13 +46,13 @@ step_down:
   id: D1
   clean_calls: 3
   requires_payback: true
-  expected_remaining_calls: {median_calls_per_task: null, default_median: 30, minimum: 5}
+  expected_remaining_calls: {median_calls_per_task: 18, default_median: 30, minimum: 5}  # 18 measured on 3 small tasks
 
 step_up:
   id: U1
   signals_required: 2
   signals:
-    command_error: {excludes: [search_without_matches, first_run_of_reproducing_test]}
+    command_error: {excludes: [search_without_matches, missing_search_tool, first_run_of_reproducing_test]}
     test_still_failing_after_fix_edit: {}
     same_region_edits: 3
     calls_without_progress: 4
@@ -68,6 +69,10 @@ subtasks:
   id: T1
   model: B
   floors_apply: true
+
+outside_loop:
+  id: X1
+  model: last          # the model that answered last; its cache already holds the conversation
 
 off_switch:
   id: O1

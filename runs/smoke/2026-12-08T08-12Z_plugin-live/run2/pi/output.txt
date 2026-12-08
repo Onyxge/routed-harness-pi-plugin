@@ -1,0 +1,1 @@
+`notes.txt` was created and verified. The tool refused to write `pyproject.toml`, so step 6 did not complete.

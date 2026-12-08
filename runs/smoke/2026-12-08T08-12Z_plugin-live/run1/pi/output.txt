@@ -1,0 +1,1 @@
+`notes.txt` was created and verified. The write to `pyproject.toml` was refused because it requires a stronger model, and I can’t verify that a retry would use one.

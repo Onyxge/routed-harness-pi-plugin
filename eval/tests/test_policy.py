@@ -13,7 +13,7 @@ POLICY = yaml.safe_load((REPO / "policy" / "policy.yaml").read_text())
 SCHEMA = json.loads((REPO / "policy" / "policy.schema.json").read_text())
 PRICES = yaml.safe_load((REPO / "prices" / "prices.yaml").read_text())
 VALIDATOR = Draft202012Validator(SCHEMA)
-RULE_ID = re.compile(r"\b([MGSFCLDUNETO][0-9]+)\b")
+RULE_ID = re.compile(r"\b([MGSFCLDUNETOX][0-9]+)\b")
 
 
 def errors(policy):
