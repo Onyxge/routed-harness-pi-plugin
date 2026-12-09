@@ -1,0 +1,72 @@
+[
+  {
+    "model": "gemini-3.8-flash",
+    "input": "short",
+    "count_tokens": {
+      "http": 200,
+      "elapsed_s": 0.286,
+      "synthetic_prompt_tokens": 36966
+    },
+    "calls": [
+      {
+        "http": null,
+        "error_type": "TimeoutError",
+        "elapsed_s": 30.049,
+        "model": null,
+        "usage": null,
+        "finish_reason": null,
+        "response_id": null,
+        "tool_calls": []
+      }
+    ],
+    "passed": false
+  },
+  {
+    "model": "gemini-4-hydrogen",
+    "input": "short",
+    "count_tokens": {
+      "http": 200,
+      "elapsed_s": 0.181,
+      "synthetic_prompt_tokens": 36999
+    },
+    "calls": [
+      {
+        "http": 503,
+        "error_status": "UNAVAILABLE",
+        "error_reason": "provider overload",
+        "elapsed_s": 4.229,
+        "model": null,
+        "usage": null,
+        "finish_reason": null,
+        "response_id": null,
+        "tool_calls": []
+      }
+    ],
+    "passed": false
+  },
+  {
+    "model": "gemini-2.5-flash-lite",
+    "input": "long",
+    "count_tokens": {
+      "http": 404,
+      "error_status": "NOT_FOUND",
+      "error_reason": "unspecified",
+      "elapsed_s": 0.186,
+      "synthetic_prompt_tokens": null
+    },
+    "calls": [
+      {
+        "http": 404,
+        "error_status": "NOT_FOUND",
+        "error_reason": "unspecified",
+        "elapsed_s": 0.08,
+        "model": null,
+        "usage": null,
+        "finish_reason": null,
+        "response_id": null,
+        "tool_calls": []
+      }
+    ],
+    "passed": false
+  }
+]

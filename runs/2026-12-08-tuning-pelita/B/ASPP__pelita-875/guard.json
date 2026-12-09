@@ -1,0 +1,100 @@
+{
+ "label": "B-ASPP__pelita-875",
+ "task": "swe-rebench/ASPP__pelita-875",
+ "agent": "routed_eval.safe_pi:SafePi",
+ "model": "anthropic/claude-haiku-5-5",
+ "preflight": {
+  "ok": true,
+  "reasons": [],
+  "memory_cap_mb": 8192,
+  "at": "2026-12-08T10:47:05Z",
+  "disk_free_gb": 28.7,
+  "task_image_estimate_gb": 3.0,
+  "mem_available_mb": 13679,
+  "load_1m": 2.83,
+  "staging": {
+   "ttms-platform-dev-app-1": {
+    "status": "Up 2 weeks (healthy)",
+    "restarts": 0
+   },
+   "tenx-compass-fresh-20260917-worker-1": {
+    "status": "Up 2 weeks (healthy)",
+    "restarts": 0
+   },
+   "tenx-compass-fresh-20260917-api-1": {
+    "status": "Up 2 weeks (healthy)",
+    "restarts": 0
+   },
+   "eagle_v4_staging-eagle-mcp-dev-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   },
+   "eagle_v4_staging-backend-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   },
+   "tenai-webapp-1": {
+    "status": "Up 5 weeks (healthy)",
+    "restarts": 0
+   },
+   "career-scenario-simulator-app-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   },
+   "tenx_content_extractor-app-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   }
+  }
+ },
+ "command": [
+  "uv",
+  "run",
+  "-q",
+  "harbor",
+  "run",
+  "-d",
+  "swe-rebench/swe-rebench-leaderboard",
+  "-a",
+  "routed_eval.safe_pi:SafePi",
+  "-i",
+  "swe-rebench/ASPP__pelita-875",
+  "-n",
+  "1",
+  "-o",
+  "/home/yonatan/Tenx-trp2/routed-harness/runs/2026-12-08-tuning-pelita/B/ASPP__pelita-875/jobs",
+  "--quiet",
+  "--override-memory-mb",
+  "8192",
+  "--memory",
+  "limit",
+  "--agent-timeout-multiplier",
+  "0.9",
+  "--verifier-timeout-multiplier",
+  "0.2",
+  "--environment-build-timeout-multiplier",
+  "0.34",
+  "-m",
+  "anthropic/claude-haiku-5-5",
+  "--ak",
+  "version=1.8.0",
+  "--ak",
+  "max_turns=100"
+ ],
+ "started_at": "2026-12-08T10:47:06Z",
+ "finished_at": "2026-12-08T10:51:29Z",
+ "elapsed_s": 263,
+ "harbor_exit": 0,
+ "stopped": null,
+ "actions": [
+  "pruned 2 build-cache records",
+  "pruned 2 build-cache records",
+  "pruned 3 build-cache records",
+  "pruned 2 build-cache records"
+ ],
+ "disk_free_gb_before": 28.7,
+ "after": {
+  "disk_free_gb": 28.7,
+  "mem_available_mb": 12659
+ }
+}

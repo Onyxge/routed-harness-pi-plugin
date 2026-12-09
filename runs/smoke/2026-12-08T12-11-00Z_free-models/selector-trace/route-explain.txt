@@ -1,0 +1,7 @@
+Call 1: started on A (openrouter/nvidia/nemotron-3-ultra-550b-a55b:free, effort medium). Rules: S1. start on A. Estimated next call: stay $0.0106, switch $0.0025. Reported cost $0.0096.
+Call 2: stayed on A (openrouter/nvidia/nemotron-3-ultra-550b-a55b:free, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0097, switch $0.0023. Reported cost $0.0044.
+Call 3: stayed on A (openrouter/nvidia/nemotron-3-ultra-550b-a55b:free, effort medium). Rules: G1, D1. engine advice (B) not taken: D1 2 clean calls, need 3. Estimated next call: stay $0.0044, switch $0.0023. Reported cost $0.0044.
+Call 4: switched A -> B (openrouter/nvidia/nemotron-3.5-lightning:free, effort medium). Rules: G1, D1. engine advice taken: 3 clean calls after edits: routine work; switch A -> B. Estimated next call: stay $0.0045, switch $0.0023. Reported cost $0.0023.
+Call 5: stayed on B (openrouter/nvidia/nemotron-3.5-lightning:free, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0023, switch $0.0045. Reported cost $0.0012.
+Call 6: stayed on B (openrouter/nvidia/nemotron-3.5-lightning:free, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0012, switch $0.0045. Reported cost $0.0012.
+Call 7: stayed on B (openrouter/nvidia/nemotron-3.5-lightning:free, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0012, switch $0.0045. Reported cost $0.0012.

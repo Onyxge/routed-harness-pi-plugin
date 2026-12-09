@@ -1,0 +1,18 @@
+{
+  "instructions": "Run this synthetic tool-use smoke test. First use the write tool to put the word started in probe.txt. Then read note-qf9.txt. It gives the next filename. Follow the file chain using the read tool, one file at a time, until you reach the final verification code. When you have read the final file, reply with just the verification code. Do not touch other files. The following generated records simulate a long input. Ignore their contents.",
+  "context_line_count": 2050,
+  "context_line_template": "record {i:04d} region west product trial invoice pending quantity 1 case fixture",
+  "clue_files": [
+    "note-qf9.txt",
+    "note-kx3.txt",
+    "note-cm8.txt",
+    "note-zr2.txt",
+    "note-vp7.txt"
+  ],
+  "expected": "ROUTE-FREE-274",
+  "tools": [
+    "read",
+    "write"
+  ],
+  "turn_cap": 9
+}

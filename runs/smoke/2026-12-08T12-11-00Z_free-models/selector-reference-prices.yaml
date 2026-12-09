@@ -1,0 +1,16 @@
+version: 1
+models:
+  openrouter/nvidia/nemotron-3-ultra-550b-a55b:free:
+    tiers:
+    - up_to_prompt_tokens: null
+      input: 0.25
+      output: 2.0
+      cache_read: 0.1
+      cache_write: 0.25
+  openrouter/nvidia/nemotron-3.5-lightning:free:
+    tiers:
+    - up_to_prompt_tokens: null
+      input: 0.06
+      output: 0.16
+      cache_read: 0.03
+      cache_write: 0.06

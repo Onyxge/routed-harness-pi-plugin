@@ -1,0 +1,29 @@
+LiteLLM could not resolve model 'routed/auto'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'routed/auto'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:31 0:00:00
+
+swe-rebench/swe-rebench-leaderboard • pi • auto
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 31s
+Results written to 
+/home/yonatan/Tenx-trp2/routed-harness/runs/2026-12-08-tuning-reframe/Best/refra
+me-hpc__reframe-3449/jobs/2026-12-08__13-44-46/result.json
+Inspect results by running `harbor view 
+/home/yonatan/Tenx-trp2/routed-harness/runs/2026-12-08-tuning-reframe/Best/refra
+me-hpc__reframe-3449/jobs`
+Share results by running `harbor upload 
+/home/yonatan/Tenx-trp2/routed-harness/runs/2026-12-08-tuning-reframe/Best/refra
+me-hpc__reframe-3449/jobs/2026-12-08__13-44-46`
+

@@ -17,7 +17,7 @@ export const rulesEngine: Engine = {
 		}
 		const trouble = f.activeSignals.length ? f.activeSignals.join(", ") : "last call failed";
 		if (f.activeSignals.length >= 2) {
-			return { tier: "A", confidence: 0.9, reason: `trouble signals: ${trouble}` };
+			return { tier: "A", effort: "high", confidence: 0.9, reason: `trouble signals: ${trouble}` };
 		}
 		if (f.activeSignals.length === 1 || f.lastCallFailed) {
 			return { tier: f.current ?? "A", confidence: 0.7, reason: `one trouble signal (${trouble}): hold the current model` };
@@ -25,6 +25,7 @@ export const rulesEngine: Engine = {
 		if (f.editsSoFar > 0 && f.cleanStreak >= 2) {
 			return {
 				tier: "B",
+				effort: "low",
 				confidence: Math.min(0.9, 0.5 + 0.1 * f.cleanStreak),
 				reason: `${f.cleanStreak} clean calls after edits: routine work`,
 			};

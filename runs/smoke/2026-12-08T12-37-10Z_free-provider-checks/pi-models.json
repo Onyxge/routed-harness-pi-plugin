@@ -1,0 +1,44 @@
+{
+  "providers": {
+    "google": {
+      "modelOverrides": {
+        "gemini-4-hydrogen": {
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      }
+    },
+    "requesty": {
+      "baseUrl": "https://router.requesty.ai/v1",
+      "apiKey": "$REQUESTY_API_KEY",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "name": "Nemotron 3 Ultra (Requesty free)",
+          "input": [
+            "text"
+          ],
+          "reasoning": true,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 2048,
+          "compat": {
+            "supportsStore": false,
+            "supportsDeveloperRole": false,
+            "supportsReasoningEffort": false
+          }
+        }
+      ]
+    }
+  }
+}

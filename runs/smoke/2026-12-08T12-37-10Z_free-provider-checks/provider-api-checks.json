@@ -1,0 +1,196 @@
+{
+  "invoice_fixture": {
+    "unit_cents": 375,
+    "quantity": 4,
+    "discount_percent": 15
+  },
+  "expected": "1275",
+  "task": "Call lookup_invoice for invoice_id smoke-42. Use the actual tool result, then compute unit_cents times quantity with the percent discount applied. After the tool call, reply with the total number of cents as digits only.",
+  "tool_schema": {
+    "type": "function",
+    "function": {
+      "name": "lookup_invoice",
+      "description": "Retrieve the test invoice by its exact ID.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "invoice_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "synthetic_context_lines": 2050,
+  "input_bytes": 160204,
+  "google_free_tier_confirmed_by_owner": true,
+  "results": [
+    {
+      "provider": "Google",
+      "model": "gemini-3.8-flash",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+      "request_settings": {
+        "maxOutputTokens": 768,
+        "thinkingConfig": {
+          "thinkingLevel": "LOW"
+        }
+      },
+      "calls": [
+        {
+          "http": 503,
+          "error_status": "UNAVAILABLE",
+          "error_code": 503,
+          "elapsed_s": 1.508,
+          "model": null,
+          "usage": null,
+          "finish_reason": null,
+          "response_id": null,
+          "tool_calls": []
+        }
+      ],
+      "passed": false
+    },
+    {
+      "provider": "Google",
+      "model": "gemini-4-hydrogen",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent",
+      "request_settings": {
+        "maxOutputTokens": 768,
+        "thinkingConfig": {
+          "thinkingLevel": "LOW"
+        }
+      },
+      "calls": [
+        {
+          "http": 503,
+          "error_status": "UNAVAILABLE",
+          "error_code": 503,
+          "elapsed_s": 5.46,
+          "model": null,
+          "usage": null,
+          "finish_reason": null,
+          "response_id": null,
+          "tool_calls": []
+        }
+      ],
+      "passed": false
+    },
+    {
+      "provider": "Requesty",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "endpoint": "https://router.requesty.ai/v1/chat/completions",
+      "request_settings": {
+        "max_tokens": 768
+      },
+      "catalog_check": {
+        "http": 200,
+        "elapsed_s": 0.168,
+        "input_price": 0,
+        "output_price": 0,
+        "context_window": 1048576,
+        "supports_tool_calling": true
+      },
+      "calls": [
+        {
+          "http": 200,
+          "elapsed_s": 3.631,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "usage": {
+            "completion_tokens": 102,
+            "completion_tokens_details": {
+              "reasoning_tokens": 70
+            },
+            "prompt_tokens": 37244,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 37346,
+            "cost": 0
+          },
+          "finish_reason": "tool_calls",
+          "response_id": "rqsty-cmpl-3d873c0e-3a7f-439b-a42b-8946f59bf9a2",
+          "tool_calls": [
+            {
+              "name": "lookup_invoice",
+              "arguments": "{\"invoice_id\": \"smoke-42\"}"
+            }
+          ]
+        },
+        {
+          "http": 200,
+          "elapsed_s": 13.61,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "usage": {
+            "completion_tokens": 186,
+            "completion_tokens_details": {
+              "reasoning_tokens": 180
+            },
+            "prompt_tokens": 37315,
+            "prompt_tokens_details": {
+              "cached_tokens": 35072
+            },
+            "total_tokens": 37501,
+            "cost": 0
+          },
+          "finish_reason": "stop",
+          "response_id": "rqsty-cmpl-c824a595-b67f-4ed7-99ab-3a5ce9441aad",
+          "answer": "1275"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "provider": "Requesty",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "endpoint": "https://router.requesty.ai/v1/chat/completions",
+      "request_settings": {
+        "max_tokens": 768
+      },
+      "catalog_check": {
+        "http": 200,
+        "elapsed_s": 0.201,
+        "input_price": 0,
+        "output_price": 0,
+        "context_window": 1048576,
+        "supports_tool_calling": true
+      },
+      "calls": [
+        {
+          "http": 429,
+          "elapsed_s": 0.019,
+          "model": null,
+          "usage": null,
+          "finish_reason": null,
+          "response_id": null,
+          "tool_calls": []
+        }
+      ],
+      "passed": false
+    },
+    {
+      "provider": "OpenCode Console",
+      "model": "deepseek-v4.1-flash-free",
+      "endpoint": "https://opencode.ai/inference/openai/v1/chat/completions",
+      "authenticated": false,
+      "catalog_check": {
+        "http": 403,
+        "elapsed_s": 0.109
+      },
+      "catalog_candidates": [],
+      "calls": [
+        {
+          "http": 403,
+          "elapsed_s": 0.022,
+          "model": null,
+          "usage": null,
+          "answer": ""
+        }
+      ],
+      "passed": false
+    }
+  ]
+}

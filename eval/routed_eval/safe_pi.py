@@ -102,16 +102,21 @@ class SafePi(Pi):
         # keeps the exec alive so the host can scan process command lines.
         if os.environ.get("ROUTED_KEYCHECK") != "1":
             return await super().run(instruction, environment, context)
+        await self._run_keycheck(environment)
+
+    async def _run_keycheck(self, environment: BaseEnvironment) -> None:
         env = dict(self.model_connection.env)
         names = sorted(name for name in env if SECRET_NAME.search(name))
         present = " && ".join(f'test -n "${{{name}}}"' for name in names) or "false"
         out = shlex.quote((self.environment_logs_dir / "keycheck.txt").as_posix())
         listed = shlex.quote(" ".join(names))
         command = (
-            f"mkdir -p {shlex.quote(self.environment_logs_dir.as_posix())}; "
+            f"mkdir -p {shlex.quote(self.environment_logs_dir.as_posix())} || exit; "
+            "status=0; "
             f"if {present}; then echo present: {listed} > {out}; "
-            f"else echo missing: {listed} > {out}; fi; "
-            f"test ! -e {shlex.quote(KEYS_PATH)} && echo keys_file_deleted >> {out}; "
-            "sleep 30"
+            f"else echo missing: {listed} > {out}; status=1; fi; "
+            f"if test ! -e {shlex.quote(KEYS_PATH)}; then echo keys_file_deleted >> {out}; "
+            "else status=1; fi; "
+            'sleep 30; exit "$status"'
         )
         await self.exec_as_agent(environment, command, env=env)

@@ -1,0 +1,3 @@
+Call 1: started on A (fixture/frontier, effort medium). Rules: S1. start on A. Estimated next call: stay $0.0030, switch $0.0002. Reported cost $0.0002.
+Call 2: stayed on A (fixture/frontier, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0003, switch $0.0000. Reported cost $0.0002.
+Call 3: stayed on A (fixture/frontier, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0003, switch $0.0000. Reported cost $0.0002.

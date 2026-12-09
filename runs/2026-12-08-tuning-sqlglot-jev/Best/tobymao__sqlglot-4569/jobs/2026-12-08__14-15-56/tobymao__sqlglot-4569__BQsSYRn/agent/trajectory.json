@@ -1,0 +1,494 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a25604-bbd3-77e3-9c81-d149fd80b50b",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "routed/auto"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-08T14:18:02.109Z",
+      "source": "user",
+      "message": "Parser error for DuckDB FROM-first syntax if subquery is in brackets\nParsing DuckDB statements where a subquery is wrapped in brackets and uses `FROM`-first syntax with `SELECT` can raise the error `sqlglot.errors.ParseError: Expecting ).` For example for subqueries in `SELECT` or `CREATE TABLE AS` statements, **but not** in CTEs. This needs some examples, so statements like these **do raise an error**:\n```sql\nCREATE TABLE bar AS (\n    FROM foo\n    SELECT a, b\n)\n```\n```sql\nFROM (\n    FROM foo\n    SELECT a, b\n)\n```\n```sql\nWITH\n    bar AS (\n        FROM (\n            FROM foo\n            SELECT a, b\n        )\n    )\n\nFROM bar\n```\n\nWhile these **do not** raise an error.\n\nNot using `FROM`-first:\n```sql\nFROM (\n    SELECT a, b\n    FROM foo\n)\n```\n```sql\nCREATE TABLE bar AS (\n    SELECT a, b\n    FROM foo\n)\n```\n\nNot surrounded in brackets:\n```sql\nCREATE TABLE bar AS\n    FROM foo\n    SELECT a, b\n```\n\n\"Top-level\" CTE statement:\n```sql\nWITH\n    bar AS (\n        FROM (\n            FROM foo\n            SELECT a, b\n        )\n    )\n\nFROM bar\n```\n\n**Fully reproducible code snippet**\n\n```python\nfrom sqlglot import parse_one\n\nparse_one(\"\"\"\n    FROM (\n        FROM foo\n        SELECT a, b\n    )\n\"\"\", dialect=\"duckdb\")\n```\n\nTraceback:\n```\nTraceback (most recent call last):\n  File \"/some/path/example.py\", line 3, in <module>\n    parse_one(\"\"\"\n  File \"/some/path/.venv/lib/python3.12/site-packages/sqlglot/__init__.py\", line 139, in parse_one\n    result = dialect.parse(sql, **opts)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/some/path/.venv/lib/python3.12/site-packages/sqlglot/dialects/dialect.py\", line 937, in parse\n    return self.parser(**opts).parse(self.tokenize(sql), sql)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/some/path/.venv/lib/python3.12/site-packages/sqlglot/parser.py\", line 1439, in parse\n    return self._parse(\n           ^^^^^^^^^^^^\n  File \"/some/path/.venv/lib/python3.12/site-packages/sqlglot/parser.py\", line 1508, in _parse\n    expressions.append(parse_method(self))\n                       ^^^^^^^^^^^^^^^^^^\n  File \"/some/path/.venv/lib/python3.12/site-packages/sqlglot/parser.py\", line 1749, in _parse_statement\n    expression = self._parse_set_operations(expression) if expression else self._parse_select()\n                                                                           ^^^^^^^^^^^^^^^^^^^^\n  File \"/some/path/.venv/lib/python3.12/site-packages/sqlglot/parser.py\", line 3001, in _parse_select\n    from_ = self._parse_from() if self._match(TokenType.FROM, advance=False) else None\n            ^^^^^^^^^^^^^^^^^^\n  File \"/some/path/.venv/lib/python3.12/site-packages/sqlglot/parser.py\", line 3314, in _parse_from\n    exp.From, comments=self._prev_comments, this=self._parse_table(joins=joins)\n                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/some/path/.venv/lib/python3.12/site-packages/sqlglot/parser.py\", line 3744, in _parse_table\n    subquery = self._parse_select(table=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/some/path/.venv/lib/python3.12/site-packages/sqlglot/parser.py\", line 3080, in _parse_select\n    self._match_r_paren()\n  File \"/some/path/.venv/lib/python3.12/site-packages/sqlglot/parser.py\", line 7328, in _match_r_paren\n    self.raise_error(\"Expecting )\")\n  File \"/some/path/.venv/lib/python3.12/site-packages/sqlglot/parser.py\", line 1552, in raise_error\n    raise error\nsqlglot.errors.ParseError: Expecting ). Line 4, Col: 7.\n  \n    FROM (\n        FROM foo\n        SELECT a, b\n    )\n```\n\n**Official Documentation**\n- https://duckdb.org/docs/sql/query_syntax/from#from-first-syntax",
+      "extra": {
+        "pi_event_id": "4719f8ed",
+        "pi_parent_id": "f031b3f4"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-08T14:18:05.519Z",
+      "source": "agent",
+      "model_name": "routed/auto",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_75cfacf471c14e1fa46ef799b3ad62fe",
+          "function_name": "bash",
+          "arguments": {
+            "command": "git status --short; rg -n 'def _parse_select|def _parse_query_modifiers|from_first|FROM foo' sqlglot/parser.py sqlglot/dialects/duckdb.py tests/dialects/test_duckdb.py; ls -a | head -30",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_75cfacf471c14e1fa46ef799b3ad62fe",
+            "content": "/bin/bash: line 1: rg: command not found\n.\n..\n.git\n.github\n.gitignore\n.gitpod.yml\n.pre-commit-config.yaml\nCHANGELOG.md\nCONTRIBUTING.md\nLICENSE\nMakefile\nREADME.md\nbenchmarks\npdoc\nposts\nsetup.cfg\nsetup.py\nsqlglot\nsqlglot.png\nsqlglotrs\ntests",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2199,
+        "completion_tokens": 80,
+        "cached_tokens": 0,
+        "cost_usd": 0.006296,
+        "extra": {
+          "cache_write_tokens": 2196,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 2279
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b146e1af",
+        "pi_parent_id": "9628a6ab",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1796739482-NWjImEhlMmC8VVxagjfM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls.completed"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-08T14:18:08.207Z",
+      "source": "agent",
+      "model_name": "routed/auto",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6b654566dbc24eddaf6ce2246f9577b9",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -nE 'def _parse_select|def _parse_query_modifiers|from_first|FROM foo|def _parse_from' sqlglot/parser.py sqlglot/dialects/duckdb.py tests/dialects/test_duckdb.py; grep -n '_parse_select(' sqlglot/parser.py",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6b654566dbc24eddaf6ce2246f9577b9",
+            "content": "sqlglot/parser.py:2983:    def _parse_select(\nsqlglot/parser.py:3236:    def _parse_query_modifiers(\nsqlglot/parser.py:3321:    def _parse_from(\nsqlglot/parser.py:6789:    def _parse_select_or_expression(self, alias: bool = False) -> t.Optional[exp.Expression]:\ntests/dialects/test_duckdb.py:278:        self.validate_identity(\"SELECT * FROM foo ASOF LEFT JOIN bar ON a = b\")\ntests/dialects/test_duckdb.py:291:        self.validate_identity(\"SELECT * FROM foo WHERE bar > $baz AND bla = $bob\")\ntests/dialects/test_duckdb.py:325:            \"SELECT a, LOGICAL_OR(b) FROM foo GROUP BY a\",\ntests/dialects/test_duckdb.py:326:            \"SELECT a, BOOL_OR(b) FROM foo GROUP BY a\",\n776:        exp.Select: lambda self: self._parse_select(),\n1078:        \"AS\": lambda self: self._parse_select(),\n1753:        expression = self._parse_set_operations(expression) if expression else self._parse_select()\n2952:            expression=self._parse_select(nested=True),\n2983:    def _parse_select(\n3078:                    else self._parse_select(nested=True, parse_set_operation=False)\n3100:            this = self._parse_select() or self._parse_string() or self._parse_table()\n3432:            this = self._parse_select(table=True)\n3436:            this = self._parse_select(table=True)\n3758:        subquery = self._parse_select(table=True)\n4476:            expression = self._parse_select(nested=True, parse_set_operation=False)\n5270:            query = self._parse_select()\n5390:                    subquery_predicate, comments=comments, this=self._parse_select()\n6790:        return self._parse_select() or self._parse_set_operations(\n6798:            self._parse_set_operations(self._parse_select(nested=True, parse_subquery_alias=False))\n7582:            self._parse_select(nested=True, parse_subquery_alias=False)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2370,
+        "completion_tokens": 86,
+        "cached_tokens": 2196,
+        "cost_usd": 0.0015131,
+        "extra": {
+          "cache_write_tokens": 171,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 2456
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9e58d493",
+        "pi_parent_id": "9ce2b4b1",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1796739485-Vdt4B3ssXPKjReqhKnXH",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls.completed"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-08T14:18:09.936Z",
+      "source": "agent",
+      "model_name": "routed/auto",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_856674d90d554e5580ef89891445ff88",
+          "function_name": "read",
+          "arguments": {
+            "path": "sqlglot/parser.py",
+            "offset": 2920,
+            "limit": 250
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_856674d90d554e5580ef89891445ff88",
+            "content": "\"limit\": self._parse_limit(),\n            },\n        )\n\n    def _parse_uncache(self) -> exp.Uncache:\n        if not self._match(TokenType.TABLE):\n            self.raise_error(\"Expecting TABLE after UNCACHE\")\n\n        return self.expression(\n            exp.Uncache, exists=self._parse_exists(), this=self._parse_table(schema=True)\n        )\n\n    def _parse_cache(self) -> exp.Cache:\n        lazy = self._match_text_seq(\"LAZY\")\n        self._match(TokenType.TABLE)\n        table = self._parse_table(schema=True)\n\n        options = []\n        if self._match_text_seq(\"OPTIONS\"):\n            self._match_l_paren()\n            k = self._parse_string()\n            self._match(TokenType.EQ)\n            v = self._parse_string()\n            options = [k, v]\n            self._match_r_paren()\n\n        self._match(TokenType.ALIAS)\n        return self.expression(\n            exp.Cache,\n            this=table,\n            lazy=lazy,\n            options=options,\n            expression=self._parse_select(nested=True),\n        )\n\n    def _parse_partition(self) -> t.Optional[exp.Partition]:\n        if not self._match(TokenType.PARTITION):\n            return None\n\n        return self.expression(\n            exp.Partition, expressions=self._parse_wrapped_csv(self._parse_assignment)\n        )\n\n    def _parse_value(self) -> t.Optional[exp.Tuple]:\n        def _parse_value_expression() -> t.Optional[exp.Expression]:\n            if self.dialect.SUPPORTS_VALUES_DEFAULT and self._match(TokenType.DEFAULT):\n                return exp.var(self._prev.text.upper())\n            return self._parse_expression()\n\n        if self._match(TokenType.L_PAREN):\n            expressions = self._parse_csv(_parse_value_expression)\n            self._match_r_paren()\n            return self.expression(exp.Tuple, expressions=expressions)\n\n        # In some dialects we can have VALUES 1, 2 which results in 1 column & 2 rows.\n        expression = self._parse_expression()\n        if expression:\n            return self.expression(exp.Tuple, expressions=[expression])\n        return None\n\n    def _parse_projections(self) -> t.List[exp.Expression]:\n        return self._parse_expressions()\n\n    def _parse_select(\n        self,\n        nested: bool = False,\n        table: bool = False,\n        parse_subquery_alias: bool = True,\n        parse_set_operation: bool = True,\n    ) -> t.Optional[exp.Expression]:\n        cte = self._parse_with()\n\n        if cte:\n            this = self._parse_statement()\n\n            if not this:\n                self.raise_error(\"Failed to parse any statement following CTE\")\n                return cte\n\n            if \"with\" in this.arg_types:\n                this.set(\"with\", cte)\n            else:\n                self.raise_error(f\"{this.key} does not support CTE\")\n                this = cte\n\n            return this\n\n        # duckdb supports leading with FROM x\n        from_ = self._parse_from() if self._match(TokenType.FROM, advance=False) else None\n\n        if self._match(TokenType.SELECT):\n            comments = self._prev_comments\n\n            hint = self._parse_hint()\n\n            if self._next and not self._next.token_type == TokenType.DOT:\n                all_ = self._match(TokenType.ALL)\n                distinct = self._match_set(self.DISTINCT_TOKENS)\n            else:\n                all_, distinct = None, None\n\n            kind = (\n                self._match(TokenType.ALIAS)\n                and self._match_texts((\"STRUCT\", \"VALUE\"))\n                and self._prev.text.upper()\n            )\n\n            if distinct:\n                distinct = self.expression(\n                    exp.Distinct,\n                    on=self._parse_value() if self._match(TokenType.ON) else None,\n                )\n\n            if all_ and distinct:\n                self.raise_error(\"Cannot specify both ALL and DISTINCT after SELECT\")\n\n            operation_modifiers = []\n            while self._curr and self._match_texts(self.OPERATION_MODIFIERS):\n                operation_modifiers.append(exp.var(self._prev.text.upper()))\n\n            limit = self._parse_limit(top=True)\n            projections = self._parse_projections()\n\n            this = self.expression(\n                exp.Select,\n                kind=kind,\n                hint=hint,\n                distinct=distinct,\n                expressions=projections,\n                limit=limit,\n                operation_modifiers=operation_modifiers or None,\n            )\n            this.comments = comments\n\n            into = self._parse_into()\n            if into:\n                this.set(\"into\", into)\n\n            if not from_:\n                from_ = self._parse_from()\n\n            if from_:\n                this.set(\"from\", from_)\n\n            this = self._parse_query_modifiers(this)\n        elif (table or nested) and self._match(TokenType.L_PAREN):\n            if self._match_set((TokenType.PIVOT, TokenType.UNPIVOT)):\n                this = self._parse_simplified_pivot(\n                    is_unpivot=self._prev.token_type == TokenType.UNPIVOT\n                )\n            elif self._match(TokenType.FROM):\n                this = exp.select(\"*\").from_(\n                    t.cast(exp.From, self._parse_from(skip_from_token=True))\n                )\n            else:\n                this = (\n                    self._parse_table()\n                    if table\n                    else self._parse_select(nested=True, parse_set_operation=False)\n                )\n\n                # Transform exp.Values into a exp.Table to pass through parse_query_modifiers\n                # in case a modifier (e.g. join) is following\n                if table and isinstance(this, exp.Values) and this.alias:\n                    alias = this.args[\"alias\"].pop()\n                    this = exp.Table(this=this, alias=alias)\n\n                this = self._parse_query_modifiers(self._parse_set_operations(this))\n\n            self._match_r_paren()\n\n            # We return early here so that the UNION isn't attached to the subquery by the\n            # following call to _parse_set_operations, but instead becomes the parent node\n            return self._parse_subquery(this, parse_alias=parse_subquery_alias)\n        elif self._match(TokenType.VALUES, advance=False):\n            this = self._parse_derived_table_values()\n        elif from_:\n            this = exp.select(\"*\").from_(from_.this, copy=False)\n        elif self._match(TokenType.SUMMARIZE):\n            table = self._match(TokenType.TABLE)\n            this = self._parse_select() or self._parse_string() or self._parse_table()\n            return self.expression(exp.Summarize, this=this, table=table)\n        elif self._match(TokenType.DESCRIBE):\n            this = self._parse_describe()\n        elif self._match_text_seq(\"STREAM\"):\n            this = self._parse_function()\n            if this:\n                this = self.expression(exp.Stream, this=this)\n            else:\n                self._retreat(self._index - 1)\n        else:\n            this = None\n\n        return self._parse_set_operations(this) if parse_set_operation else this\n\n    def _parse_with(self, skip_with_token: bool = False) -> t.Optional[exp.With]:\n        if not skip_with_token and not self._match(TokenType.WITH):\n            return None\n\n        comments = self._prev_comments\n        recursive = self._match(TokenType.RECURSIVE)\n\n        last_comments = None\n        expressions = []\n        while True:\n            expressions.append(self._parse_cte())\n            if last_comments:\n                expressions[-1].add_comments(last_comments)\n\n            if not self._match(TokenType.COMMA) and not self._match(TokenType.WITH):\n                break\n            else:\n                self._match(TokenType.WITH)\n\n            last_comments = self._prev_comments\n\n        return self.expression(\n            exp.With, comments=comments, expressions=expressions, recursive=recursive\n        )\n\n    def _parse_cte(self) -> t.Optional[exp.CTE]:\n        index = self._index\n\n        alias = self._parse_table_alias(self.ID_VAR_TOKENS)\n        if not alias or not alias.this:\n            self.raise_error(\"Expected CTE to have alias\")\n\n        if not self._match(TokenType.ALIAS) and not self.OPTIONAL_ALIAS_TOKEN_CTE:\n            self._retreat(index)\n            return None\n\n        comments = self._prev_comments\n\n        if self._match_text_seq(\"NOT\", \"MATERIALIZED\"):\n            materialized = False\n        elif self._match_text_seq(\"MATERIALIZED\"):\n            materialized = True\n        else:\n            materialized = None\n\n        return self.expression(\n            exp.CTE,\n            this=self._parse_wrapped(self._parse_statement),\n            alias=alias,\n            materialized=materialized,\n            comments=comments,\n        )\n\n    def _parse_table_alias(\n        self, alias_tokens: t.Optional[t.Collection[TokenType]] = None\n\n[4531 more lines in file. Use offset=3170 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2923,
+        "completion_tokens": 30,
+        "cached_tokens": 2367,
+        "cost_usd": 0.0019252,
+        "extra": {
+          "cache_write_tokens": 553,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 2953
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "8c96e5bd",
+        "pi_parent_id": "6d8edd42",
+        "provider": "openrouter",
+        "api": "openai-completions",
+        "response_id": "gen-1796739488-x2fzegNKSt9gNttT92iN",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls.completed"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-08T14:18:19.402Z",
+      "source": "agent",
+      "model_name": "routed/auto",
+      "message": "The bug is in the `(FROM ...)` branch of `_parse_select`: it parses only the FROM clause and never looks for a following `SELECT`, so the `SELECT a, b` is left unconsumed and `_match_r_paren` fails. I'll route that case through the normal `_parse_select` path, which already handles leading FROM followed by SELECT.",
+      "reasoning_content": "I've found the bug: the FROM branch in the L_PAREN handling parses \"(FROM foo)\" but never accepts a SELECT that follows, so the closing paren check fails on the leftover SELECT. I'm weighing how to have that branch parse the select along with the FROM.\n\nI'm weighing whether to retreat and hand the FROM case to the full select parser, which would pick up the FROM and any SELECT after it in one pass.\n\nI'm settling on replacing the FROM branch so it hands off to the full select parser with `nested=True` and `parse_set_operation=False`. That way the FROM and any SELECT after it get consumed in one pass, and the closing paren check then sees a clean end.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01FfpdbYUbjYgALejqK5Tyta",
+          "function_name": "edit",
+          "arguments": {
+            "path": "/testbed/sqlglot/parser.py",
+            "edits": [
+              {
+                "oldText": "            elif self._match(TokenType.FROM):\n                this = exp.select(\"*\").from_(\n                    t.cast(exp.From, self._parse_from(skip_from_token=True))\n                )\n            else:",
+                "newText": "            elif self._match(TokenType.FROM, advance=False):\n                # DuckDB leading FROM, e.g. (FROM foo SELECT a) or (FROM foo)\n                this = self._parse_select(nested=True, parse_set_operation=False)\n            else:"
+              }
+            ]
+          }
+        },
+        {
+          "tool_call_id": "toolu_01SeoR26qV8q8sa2oT6ikDRR",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -c \"\nfrom sqlglot import parse_one\nfor s in ['FROM (FROM foo SELECT a, b)','FROM (FROM foo)','CREATE TABLE bar AS (FROM foo SELECT a, b)','WITH bar AS (FROM (FROM foo SELECT a, b)) FROM bar','SELECT * FROM (FROM foo WHERE x > 1 SELECT a) AS t']:\n    print(parse_one(s, dialect='duckdb').sql('duckdb'))\n\" && python -m pytest -q tests 2>&1 | tail -3",
+            "timeout": 300
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01FfpdbYUbjYgALejqK5Tyta",
+            "content": "Successfully replaced 1 block(s) in /testbed/sqlglot/parser.py.",
+            "extra": {
+              "tool_name": "edit",
+              "is_error": false
+            }
+          },
+          {
+            "source_call_id": "toolu_01SeoR26qV8q8sa2oT6ikDRR",
+            "content": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"/testbed/sqlglot/__init__.py\", line 139, in parse_one\n    result = dialect.parse(sql, **opts)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/sqlglot/dialects/dialect.py\", line 940, in parse\n    return self.parser(**opts).parse(self.tokenize(sql), sql)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/sqlglot/parser.py\", line 1443, in parse\n    return self._parse(\n           ^^^^^^^^^^^^\n  File \"/testbed/sqlglot/parser.py\", line 1512, in _parse\n    expressions.append(parse_method(self))\n                       ^^^^^^^^^^^^^^^^^^\n  File \"/testbed/sqlglot/parser.py\", line 1753, in _parse_statement\n    expression = self._parse_set_operations(expression) if expression else self._parse_select()\n                                                                           ^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/sqlglot/parser.py\", line 3059, in _parse_select\n    from_ = self._parse_from()\n            ^^^^^^^^^^^^^^^^^^\n  File \"/testbed/sqlglot/parser.py\", line 3327, in _parse_from\n    exp.From, comments=self._prev_comments, this=self._parse_table(joins=joins)\n                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/sqlglot/parser.py\", line 3757, in _parse_table\n    subquery = self._parse_select(table=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/testbed/sqlglot/parser.py\", line 3088, in _parse_select\n    self._match_r_paren()\n  File \"/testbed/sqlglot/parser.py\", line 7377, in _match_r_paren\n    self.raise_error(\"Expecting )\")\n  File \"/testbed/sqlglot/parser.py\", line 1556, in raise_error\n    raise error\nsqlglot.errors.ParseError: Expecting ). Line 1, Col: 29.\n  SELECT * FROM (FROM foo \u001b[4mWHERE\u001b[0m x > 1 SELECT a) AS t\nSELECT * FROM (SELECT a, b FROM foo)\nSELECT * FROM (SELECT * FROM foo)\nCREATE TABLE bar AS (SELECT a, b FROM foo)\nWITH bar AS (SELECT * FROM (SELECT a, b FROM foo)) SELECT * FROM bar\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8696,
+        "completion_tokens": 1545,
+        "cached_tokens": 2575,
+        "cost_usd": 0.001563325,
+        "extra": {
+          "cache_write_tokens": 6119,
+          "reasoning_tokens": 896,
+          "pi_total_tokens": 10241
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "1b2f2082",
+        "pi_parent_id": "0c7d579e",
+        "provider": "anthropic",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChpQKxyuRVY1SMfirZFox",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-08T14:18:22.153Z",
+      "source": "agent",
+      "model_name": "routed/auto",
+      "message": "The main cases now parse. The last failure was my own bad test input: `FROM foo WHERE ... SELECT` isn't valid DuckDB, since WHERE must follow SELECT. Running the full test suite now.",
+      "reasoning_content": "The WHERE clause I wrote is invalid in DuckDB anyway, since WHERE has to come after SELECT, so my test was wrong and not the code. I'll run the test suite now.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01X5Qr3X8sqQ9viqTJGQRohU",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -m pytest -q tests 2>&1 | tail -3",
+            "timeout": 600
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01X5Qr3X8sqQ9viqTJGQRohU",
+            "content": "/opt/conda/bin/python: No module named pytest",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11314,
+        "completion_tokens": 242,
+        "cached_tokens": 8694,
+        "cost_usd": 0.00053539,
+        "extra": {
+          "cache_write_tokens": 2618,
+          "reasoning_tokens": 75,
+          "pi_total_tokens": 11556
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "9fba1f4c",
+        "pi_parent_id": "58e95b9a",
+        "provider": "anthropic",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChpQLguJP4zfnAkVC52cT",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-08T14:18:23.375Z",
+      "source": "agent",
+      "model_name": "routed/auto",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01CXRgfDW6FzcjC3JwJbSEek",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -m unittest discover -s tests -t . 2>&1 | tail -4",
+            "timeout": 900
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01CXRgfDW6FzcjC3JwJbSEek",
+            "content": "----------------------------------------------------------------------\nRan 662 tests in 3.664s\n\nFAILED (errors=4)",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11580,
+        "completion_tokens": 101,
+        "cached_tokens": 11312,
+        "cost_usd": 0.00019707,
+        "extra": {
+          "cache_write_tokens": 266,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 11681
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "404cf9fe",
+        "pi_parent_id": "642beca1",
+        "provider": "anthropic",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChpQLrrLZCNcxRHdqUEJM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-08T14:18:29.828Z",
+      "source": "agent",
+      "model_name": "routed/auto",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01H7ajMhyNGMG9gjuRgsPgxe",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python -m unittest discover -s tests -t . 2>&1 | grep -E '^(ERROR|FAIL):|Error:' | head -20; git stash -q && python -m unittest discover -s tests -t . 2>&1 | tail -1; git stash pop -q && git status --short",
+            "timeout": 900
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01H7ajMhyNGMG9gjuRgsPgxe",
+            "content": "ERROR: tests.dialects.test_bigquery (unittest.loader._FailedTest.tests.dialects.test_bigquery)\nImportError: Failed to import test module: tests.dialects.test_bigquery\nModuleNotFoundError: No module named 'pytz'\nERROR: tests.test_executor (unittest.loader._FailedTest.tests.test_executor)\nImportError: Failed to import test module: tests.test_executor\nModuleNotFoundError: No module named 'duckdb'\nERROR: test_convert (tests.test_expressions.TestExpressions.test_convert)\nModuleNotFoundError: No module named 'pytz'\nERROR: tests.test_optimizer (unittest.loader._FailedTest.tests.test_optimizer)\nImportError: Failed to import test module: tests.test_optimizer\nModuleNotFoundError: No module named 'duckdb'\nFAILED (errors=4)\n M sqlglot/parser.py",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 11725,
+        "completion_tokens": 169,
+        "cached_tokens": 11578,
+        "cost_usd": 0.000218605,
+        "extra": {
+          "cache_write_tokens": 145,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 11894
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "3f0ae4ee",
+        "pi_parent_id": "20e39a47",
+        "provider": "anthropic",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChpQMHsjSWFjaDAnBUhSn",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-08T14:18:41.946Z",
+      "source": "agent",
+      "model_name": "routed/auto",
+      "message": "The four remaining errors come from missing modules (`pytz`, `duckdb`) in this environment and also occur without my change, so they're unrelated. Next I'll add a regression test.",
+      "tool_calls": [
+        {
+          "tool_call_id": "toolu_01HrzcB6b8Upq4AkVwRLD23D",
+          "function_name": "bash",
+          "arguments": {
+            "command": "cd /testbed && python - <<'EOF'\nimport re\np='tests/dialects/test_duckdb.py'\ns=open(p).read()\nanchor='    def test_duckdb(self):\\n'\nadd='''    def test_from_first_in_brackets(self):\n        self.validate_identity(\"FROM (FROM foo SELECT a, b)\", \"SELECT * FROM (SELECT a, b FROM foo)\")\n        self.validate_identity(\"FROM (FROM foo)\", \"SELECT * FROM (SELECT * FROM foo)\")\n        self.validate_identity(\n            \"CREATE TABLE bar AS (FROM foo SELECT a, b)\",\n            \"CREATE TABLE bar AS (SELECT a, b FROM foo)\",\n        )\n\n'''\nassert s.count(anchor)==1\nopen(p,'w').write(s.replace(anchor,add+anchor))\nEOF\npython -m unittest tests.dialects.test_duckdb 2>&1 | tail -2",
+            "timeout": 300
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "toolu_01HrzcB6b8Upq4AkVwRLD23D",
+            "content": "OK",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 12233,
+        "completion_tokens": 457,
+        "cached_tokens": 11723,
+        "cost_usd": 0.00040943,
+        "extra": {
+          "cache_write_tokens": 508,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 12690
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "aff1e7cb",
+        "pi_parent_id": "d78f699c",
+        "provider": "anthropic",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChpQN64MiavWbXFc4WRKn",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_use"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-08T14:18:44.856Z",
+      "source": "agent",
+      "model_name": "routed/auto",
+      "message": "Fixed. DuckDB FROM-first subqueries in brackets now parse, including `FROM (FROM foo SELECT a, b)`, `CREATE TABLE bar AS (FROM foo SELECT a, b)`, and the CTE case.\n\n**Cause:** In `_parse_select` (`sqlglot/parser.py`), the bracketed branch handled `(FROM ...)` by parsing only the FROM clause. It never looked for a following `SELECT`, so `_match_r_paren` failed on the `SELECT` token.\n\n**Fix:** That branch now hands `(FROM ...)` to the normal `_parse_select(nested=True, parse_set_operation=False)`, which already handles leading FROM followed by SELECT. A bare `(FROM foo)` still yields `SELECT * FROM foo`.\n\n**Verification:**\n- Added `test_from_first_in_brackets` to `tests/dialects/test_duckdb.py`; it passes.\n- The full suite has 4 errors, all from missing `pytz` and `duckdb` modules. They occur without my change too.",
+      "metrics": {
+        "prompt_tokens": 12699,
+        "completion_tokens": 363,
+        "cached_tokens": 12231,
+        "cost_usd": 0.00036226,
+        "extra": {
+          "cache_write_tokens": 466,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 13062
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ac11f619",
+        "pi_parent_id": "31a989ee",
+        "provider": "anthropic",
+        "api": "anthropic-messages",
+        "response_id": "msg_011ChpQNMJPLMnZJvGb85hvY",
+        "response_model": null,
+        "stop_reason": "stop",
+        "raw_stop_reason": "end_turn"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 75739,
+    "total_completion_tokens": 3073,
+    "total_cached_tokens": 62676,
+    "total_cost_usd": 0.01302038,
+    "total_steps": 10,
+    "extra": {
+      "cache_write_tokens": 13042,
+      "reasoning_tokens": 971,
+      "pi_total_tokens": 78812
+    }
+  }
+}

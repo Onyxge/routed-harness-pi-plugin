@@ -1,0 +1,14 @@
+{
+  "openrouter": {
+    "response_id": "gen-1796741876-iMLLhKgqIBZ7YKncxA04",
+    "provider": "OpenAI",
+    "prompt_tokens": 436,
+    "output_tokens": 8,
+    "cost_usd": "0.000952"
+  },
+  "anthropic_at_recorded_rates": {
+    "model": "anthropic/claude-haiku-5-5",
+    "cost_usd": "0.000094525"
+  },
+  "total_usd": "0.001046525"
+}

@@ -30,9 +30,12 @@ export interface CacheState {
 	warm: boolean;
 }
 
-export function cacheByModel(calls: Call[], prices: Prices, now: number, compactedAt: number | null): Record<string, CacheState> {
+type CacheObservation = Pick<Call, "modelKey" | "usage" | "timestamp">;
+
+export function cacheByModel(calls: CacheObservation[], prices: Prices, now: number, compactedAt: number | null): Record<string, CacheState> {
 	const out: Record<string, CacheState> = {};
 	for (const call of calls) {
+		if (out[call.modelKey]?.at > call.timestamp) continue;
 		const mp = prices.models[call.modelKey];
 		const cached = (call.usage.cacheRead ?? 0) + (call.usage.cacheWrite ?? 0);
 		const lifetime = (mp?.cache?.lifetime_s ?? 300) * 1000;
@@ -94,9 +97,11 @@ export function stayVsSwitch(args: {
 	remainingCalls: number;
 	now: number;
 	compactedAt: number | null;
+	targetCacheReset?: boolean;
+	cacheWarming?: CacheObservation[];
 }): SwitchEstimate {
 	const { calls, prices, current, target, newTextTokens, remainingCalls, now, compactedAt } = args;
-	const cache = cacheByModel(calls, prices, now, compactedAt);
+	const cache = cacheByModel([...calls, ...(args.cacheWarming ?? [])], prices, now, compactedAt);
 	const recent = calls.slice(-5);
 	const avgOut = recent.length ? recent.reduce((s, c) => s + (c.usage.output ?? 0), 0) / recent.length : 300;
 	const growthInA = recent.length > 1
@@ -107,7 +112,7 @@ export function stayVsSwitch(args: {
 	const sizeCur = nextPromptTokens(calls, prices, current, newTextTokens);
 	const sizeTgt = nextPromptTokens(calls, prices, target, newTextTokens);
 	const cachedCur = cache[current]?.warm ? cache[current].cachedTokens : 0;
-	const cachedTgt = cache[target]?.warm ? cache[target].cachedTokens : 0;
+	const cachedTgt = !args.targetCacheReset && cache[target]?.warm ? cache[target].cachedTokens : 0;
 	const mpCur = prices.models[current];
 	const mpTgt = prices.models[target];
 	const stay = nextCallCost(mpCur, sizeCur, cachedCur, avgOut);

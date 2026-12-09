@@ -27,6 +27,7 @@ function harness() {
 			virtual = def;
 		},
 		registerCommand: (name: string, def: any) => commands.set(name, def),
+		registerTool: () => {},
 		setModel: async (m: any) => {
 			pinned.push(m);
 			return true;
@@ -133,7 +134,8 @@ test("a task starts on A, steps down to B after clean calls, and a floor brings 
 	assert.deepEqual(decisions[2].rules, ["G1", "D1"]);
 	assert.match(decisions[2].reasons[0], /D1 2 clean calls, need 3/);
 	assert.equal(decisions[2].to, "A");
-	assert.deepEqual(decisions[3].rules, ["G1", "D1"]);
+	assert.deepEqual(decisions[3].rules, ["G1", "D1", "E1"]);
+	assert.equal(decisions[3].effort, "low");
 	assert.equal(decisions[3].to, "B");
 	assert.equal(decisions[3].response.estimated_usd, decisions[3].estimate.switch_usd, "a switch is compared with its switch estimate");
 	assert.equal(decisions[1].response.estimated_usd, decisions[1].estimate.stay_usd);
@@ -211,4 +213,20 @@ test("the hold protocol is added to the system prompt once, and only for the rou
 test("an unknown engine name fails loudly at load", () => {
 	assert.throws(() => chooseEngine("magic"), /ROUTED_ENGINE=magic is not a known engine/);
 	assert.equal(chooseEngine("rules").name, "rules");
+	assert.equal(chooseEngine("jev").name, "jev");
+});
+
+test("the outgoing request observer records an Anthropic effort marker without modifying the payload", async () => {
+	const h = harness();
+	await h.emit("session_start");
+	await h.route({ reason: "user", messages: [] });
+	const payload = Object.freeze({
+		output_config: Object.freeze({ effort: "low" }),
+		messages: Object.freeze([{ role: "system", output_config: { effort: "medium" } }]),
+	});
+	assert.equal(await h.emit("before_provider_request", { payload }), undefined);
+	await h.emit("message_end", { message: modelCall(SOL, { input: 20, output: 1 })[0] });
+	const decision = h.records().find((row) => row.type === "decision");
+	assert.equal(decision.provider_top_level_effort, "low");
+	assert.equal(decision.provider_effort, "medium");
 });

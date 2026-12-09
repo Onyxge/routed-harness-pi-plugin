@@ -1,0 +1,101 @@
+{
+ "label": "Best-tobymao__sqlglot-4569",
+ "task": "swe-rebench/tobymao__sqlglot-4569",
+ "agent": "routed_eval.routed_pi:RoutedPi",
+ "model": "routed/auto",
+ "preflight": {
+  "ok": true,
+  "reasons": [],
+  "memory_cap_mb": 6969,
+  "at": "2026-12-08T14:12:21Z",
+  "disk_free_gb": 25.1,
+  "task_image_estimate_gb": 3.2,
+  "mem_available_mb": 10553,
+  "load_1m": 0.94,
+  "staging": {
+   "ttms-platform-dev-app-1": {
+    "status": "Up 2 weeks (healthy)",
+    "restarts": 0
+   },
+   "tenx-compass-fresh-20260917-worker-1": {
+    "status": "Up 2 weeks (healthy)",
+    "restarts": 0
+   },
+   "tenx-compass-fresh-20260917-api-1": {
+    "status": "Up 2 weeks (healthy)",
+    "restarts": 0
+   },
+   "eagle_v4_staging-eagle-mcp-dev-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   },
+   "eagle_v4_staging-backend-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   },
+   "tenai-webapp-1": {
+    "status": "Up 5 weeks (healthy)",
+    "restarts": 0
+   },
+   "career-scenario-simulator-app-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   },
+   "tenx_content_extractor-app-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   }
+  }
+ },
+ "engine": "rules",
+ "command": [
+  "uv",
+  "run",
+  "-q",
+  "harbor",
+  "run",
+  "-d",
+  "swe-rebench/swe-rebench-leaderboard",
+  "-a",
+  "routed_eval.routed_pi:RoutedPi",
+  "-i",
+  "swe-rebench/tobymao__sqlglot-4569",
+  "-n",
+  "1",
+  "-o",
+  "/home/yonatan/Tenx-trp2/routed-harness/runs/2026-12-08-tuning-sqlglot-rules/Best/tobymao__sqlglot-4569/jobs",
+  "--quiet",
+  "--override-memory-mb",
+  "6969",
+  "--memory",
+  "limit",
+  "--agent-timeout-multiplier",
+  "0.9",
+  "--verifier-timeout-multiplier",
+  "0.2",
+  "--environment-build-timeout-multiplier",
+  "0.34",
+  "-m",
+  "routed/auto",
+  "--ak",
+  "version=1.8.0",
+  "--ak",
+  "max_turns=100"
+ ],
+ "started_at": "2026-12-08T14:12:21Z",
+ "finished_at": "2026-12-08T14:15:51Z",
+ "elapsed_s": 210,
+ "harbor_exit": 0,
+ "stopped": null,
+ "actions": [
+  "pruned 4 build-cache records",
+  "pruned 1 build-cache records",
+  "pruned 2 build-cache records",
+  "pruned 3 build-cache records"
+ ],
+ "disk_free_gb_before": 25.1,
+ "after": {
+  "disk_free_gb": 25.1,
+  "mem_available_mb": 10596
+ }
+}

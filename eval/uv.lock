@@ -2409,23 +2409,25 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "harbor" },
+    { name = "pyyaml" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "jsonschema" },
     { name = "pytest" },
-    { name = "pyyaml" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "harbor", specifier = "==0.28.0" }]
+requires-dist = [
+    { name = "harbor", specifier = "==0.28.0" },
+    { name = "pyyaml", specifier = ">=6.0.4" },
+]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "jsonschema", specifier = ">=4.26.0" },
     { name = "pytest", specifier = ">=9.2.0" },
-    { name = "pyyaml", specifier = ">=6.0.4" },
 ]
 
 [[package]]

@@ -1,0 +1,31 @@
+Updated 1 path from 48d5bb18
+============================= test session starts ==============================
+collecting ... collected 10 items
+
+[2026-12-08 13:59:35] test/test_utils.py::test_default_rng PASSED        [ 10%]
+[2026-12-08 13:59:35] test/test_utils.py::test_default_rng_init_self PASSED [ 20%]
+[2026-12-08 13:59:35] test/test_utils.py::test_default_rng_init_none PASSED [ 30%]
+[2026-12-08 13:59:35] test/test_utils.py::test_setup_test_game[True] PASSED [ 40%]
+[2026-12-08 13:59:35] test/test_utils.py::test_setup_test_game[False] PASSED [ 50%]
+[2026-12-08 13:59:35] test/test_utils.py::test_setup_test_game_incomplete_noisy_dict[True] PASSED [ 60%]
+[2026-12-08 13:59:35] test/test_utils.py::test_setup_test_game_incomplete_noisy_dict[False] PASSED [ 70%]
+[2026-12-08 13:59:35] test/test_utils.py::test_run_background_game PASSED [ 80%]
+[2026-12-08 13:59:36] test/test_utils.py::test_run_background_game_with_layout PASSED [ 90%]
+[2026-12-08 13:59:36] test/test_utils.py::test_walls_to_graph PASSED     [100%]
+
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test/test_utils.py::test_default_rng
+PASSED test/test_utils.py::test_default_rng_init_self
+PASSED test/test_utils.py::test_default_rng_init_none
+PASSED test/test_utils.py::test_setup_test_game[True]
+PASSED test/test_utils.py::test_setup_test_game[False]
+PASSED test/test_utils.py::test_setup_test_game_incomplete_noisy_dict[True]
+PASSED test/test_utils.py::test_setup_test_game_incomplete_noisy_dict[False]
+PASSED test/test_utils.py::test_run_background_game
+PASSED test/test_utils.py::test_run_background_game_with_layout
+PASSED test/test_utils.py::test_walls_to_graph
+============================== 10 passed in 1.11s ==============================
+Updated 1 path from 48d5bb18
+SWE-rebench results:
+PASSED

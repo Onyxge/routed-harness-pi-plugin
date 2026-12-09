@@ -1,0 +1,224 @@
+[
+ {
+  "responseId": "gen-1796739482-NWjImEhlMmC8VVxagjfM",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 2199,
+  "native_cached": 0,
+  "native_completion": 80,
+  "native_reasoning": 0,
+  "cost_usd": 0.006296,
+  "cache_discount": -0.001098,
+  "pi_usage": {
+   "input": 3,
+   "output": 80,
+   "cacheRead": 0,
+   "cacheWrite": 2196,
+   "reasoning": 0,
+   "totalTokens": 2279,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.0008,
+    "cacheRead": 0,
+    "cacheWrite": 0.00549,
+    "total": 0.006296,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796739485-Vdt4B3ssXPKjReqhKnXH",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 2370,
+  "native_cached": 2196,
+  "native_completion": 86,
+  "native_reasoning": 0,
+  "cost_usd": 0.0015131,
+  "cache_discount": 0.0040869,
+  "pi_usage": {
+   "input": 3,
+   "output": 86,
+   "cacheRead": 2196,
+   "cacheWrite": 171,
+   "reasoning": 0,
+   "totalTokens": 2456,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00086,
+    "cacheRead": 0.00021960000000000003,
+    "cacheWrite": 0.0004275,
+    "total": 0.0015131,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796739488-x2fzegNKSt9gNttT92iN",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 2923,
+  "native_cached": 2367,
+  "native_completion": 30,
+  "native_reasoning": 0,
+  "cost_usd": 0.0019252,
+  "cache_discount": 0.0042208,
+  "pi_usage": {
+   "input": 3,
+   "output": 30,
+   "cacheRead": 2367,
+   "cacheWrite": 553,
+   "reasoning": 0,
+   "totalTokens": 2953,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.0003,
+    "cacheRead": 0.0002367,
+    "cacheWrite": 0.0013825,
+    "total": 0.0019252,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "msg_011ChpQKxyuRVY1SMfirZFox",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 1545,
+   "cacheRead": 2575,
+   "cacheWrite": 6119,
+   "totalTokens": 10241,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 0.0007725,
+    "cacheRead": 2.575e-05,
+    "cacheWrite": 0.000764875,
+    "total": 0.001563325,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 896
+  }
+ },
+ {
+  "responseId": "msg_011ChpQLguJP4zfnAkVC52cT",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 242,
+   "cacheRead": 8694,
+   "cacheWrite": 2618,
+   "totalTokens": 11556,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 0.000121,
+    "cacheRead": 8.694e-05,
+    "cacheWrite": 0.00032725,
+    "total": 0.00053539,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 75
+  }
+ },
+ {
+  "responseId": "msg_011ChpQLrrLZCNcxRHdqUEJM",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 101,
+   "cacheRead": 11312,
+   "cacheWrite": 266,
+   "totalTokens": 11681,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 5.05e-05,
+    "cacheRead": 0.00011312,
+    "cacheWrite": 3.325e-05,
+    "total": 0.00019707,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 0
+  }
+ },
+ {
+  "responseId": "msg_011ChpQMHsjSWFjaDAnBUhSn",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 169,
+   "cacheRead": 11578,
+   "cacheWrite": 145,
+   "totalTokens": 11894,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 8.45e-05,
+    "cacheRead": 0.00011578,
+    "cacheWrite": 1.8125e-05,
+    "total": 0.000218605,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 0
+  }
+ },
+ {
+  "responseId": "msg_011ChpQN64MiavWbXFc4WRKn",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 457,
+   "cacheRead": 11723,
+   "cacheWrite": 508,
+   "totalTokens": 12690,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 0.0002285,
+    "cacheRead": 0.00011723,
+    "cacheWrite": 6.35e-05,
+    "total": 0.00040943,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 0
+  }
+ },
+ {
+  "responseId": "msg_011ChpQNMJPLMnZJvGb85hvY",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 363,
+   "cacheRead": 12231,
+   "cacheWrite": 466,
+   "totalTokens": 13062,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 0.0001815,
+    "cacheRead": 0.00012231,
+    "cacheWrite": 5.825e-05,
+    "total": 0.00036226,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 0
+  }
+ }
+]

@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!plugin/
+!plugin/package.json
+!plugin/package-lock.json
+!plugin/src/
+!plugin/src/**
+!policy/
+!policy/**
+!prices/
+!prices/**

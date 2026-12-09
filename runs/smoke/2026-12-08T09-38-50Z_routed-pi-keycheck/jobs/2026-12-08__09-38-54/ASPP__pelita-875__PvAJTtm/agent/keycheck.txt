@@ -1,0 +1,4 @@
+present: ANTHROPIC_API_KEY OPENROUTER_API_KEY
+keys_file_deleted
+plugin_files_present
+plugin_started

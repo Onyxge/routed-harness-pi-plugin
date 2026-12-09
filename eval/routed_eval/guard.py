@@ -20,17 +20,21 @@ Usage, from eval/:
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import urlopen
+
+from . import ROUTED_PROVIDER_KEYS, routed_provider_keys
 
 REPO = Path(__file__).resolve().parents[2]
 EVAL_DIR = REPO / "eval"
@@ -47,14 +51,16 @@ MAX_LOAD_1M = 4.0  # half of this server's 8 CPUs
 MAX_STAGING_CPU_PCT = 150.0
 RUN_HARD_LIMIT_S = 70 * 60
 SAMPLE_EVERY_S = 15
+LOCK_PATH = Path(tempfile.gettempdir()) / f"routed-harbor-{os.getuid()}.lock"
 
-# Model provider prefix -> the only key that run needs.
+# Model provider prefix -> the keys that run needs.
 PROVIDER_KEYS = {
-    "anthropic": "ANTHROPIC_API_KEY",
-    "openrouter": "OPENROUTER_API_KEY",
-    "groq": "GROQ_API_KEY",
-    "nvidia": "NVIDIA_API_KEY",
-    "typesafe": "TYPESAFE_API_KEY",
+    "anthropic": ("ANTHROPIC_API_KEY",),
+    "openrouter": ("OPENROUTER_API_KEY",),
+    "groq": ("GROQ_API_KEY",),
+    "nvidia": ("NVIDIA_API_KEY",),
+    "typesafe": ("TYPESAFE_API_KEY",),
+    "routed": ROUTED_PROVIDER_KEYS,
 }
 
 
@@ -290,10 +296,9 @@ def cleanup(task_slug: str, before_ids: set[str], log: list[str]) -> None:
 
 
 def stop(proc: subprocess.Popen, log: list[str]) -> None:
-    pgid = os.getpgid(proc.pid)
     for sig, wait in ((signal.SIGINT, 90), (signal.SIGTERM, 30), (signal.SIGKILL, 10)):
         try:
-            os.killpg(pgid, sig)
+            os.killpg(proc.pid, sig)
         except ProcessLookupError:
             return
         log.append(f"sent {sig.name} to harbor")
@@ -304,22 +309,41 @@ def stop(proc: subprocess.Popen, log: list[str]) -> None:
             continue
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--label", required=True, help="short name for this run's folder")
-    ap.add_argument("--task", required=True, help="Harbor task-name glob, e.g. '*valohai__valohai-cli-321'")
+    ap.add_argument("--task", required=True, help="Harbor task name or glob, e.g. 'swe-rebench/valohai__valohai-cli-321'")
+    ap.add_argument("--run-dir", type=Path, help="new directory for this run (defaults to runs/smoke)")
     ap.add_argument("--agent", default="routed_eval.safe_pi:SafePi")
     ap.add_argument("--model", help="provider/model, e.g. openrouter/openai/gpt-6.2-sol")
-    ap.add_argument("--keycheck", action="store_true", help="free test: check keys reach the container, call no model")
+    ap.add_argument("--keycheck", action="store_true",
+                    help="free test: check keys and RoutedPi startup, call no model")
     ap.add_argument("--preflight-only", action="store_true")
     ap.add_argument("--keep-build-cache", action="store_true",
                     help="keep this task's base image cached (iterating on one task); clean up when switching")
     ap.add_argument("--max-turns", type=int,
                     help="Harbor's Pi turn cap (--ak max_turns); use the same value for every configuration")
-    args = ap.parse_args()
-    task_slug = args.task.strip("*")
+    args = ap.parse_args(argv)
+    if args.preflight_only:
+        return run(args)
 
-    run_dir = REPO / "runs" / "smoke" / f"{datetime.now(timezone.utc):%Y-%m-%dT%H-%M-%SZ}_{args.label}"
+    # Preflight sees running containers. The lock also covers the time when
+    # Harbor is still pulling or building an image.
+    with LOCK_PATH.open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("Not starting: another guarded Harbor run is active.")
+            return 1
+        return run(args)
+
+
+def run(args: argparse.Namespace) -> int:
+    task_slug = args.task.rsplit("/", 1)[-1].strip("*")
+    run_dir = args.run_dir or (
+        REPO / "runs" / "smoke" / f"{datetime.now(timezone.utc):%Y-%m-%dT%H-%M-%SZ}_{args.label}"
+    )
+    run_dir = run_dir.resolve()
     log: list[str] = []
     record: dict = {"label": args.label, "task": args.task, "agent": args.agent, "model": args.model}
 
@@ -332,25 +356,38 @@ def main() -> int:
         print("Not starting: " + "; ".join(pf.reasons))
         return 1
 
-    # Keys: only the one this model's provider needs, in the environment only.
+    # Pass only the selected provider's keys, in the environment only.
     env = dict(os.environ)
-    for name in PROVIDER_KEYS.values():
-        env.pop(name, None)
+    for names in PROVIDER_KEYS.values():
+        for name in names:
+            env.pop(name, None)
     secrets: list[str] = []
     if args.model:
         provider = args.model.split("/", 1)[0]
-        key_name = PROVIDER_KEYS.get(provider)
         dotenv = load_env_file(REPO / ".env")
-        if key_name:
+        names = PROVIDER_KEYS.get(provider, ())
+        if provider == "routed":
+            engine = env.get("ROUTED_ENGINE", "rules")
+            if engine not in ("rules", "jev"):
+                print(f"Not starting: unknown routing engine {engine!r}")
+                return 1
+            names = routed_provider_keys(engine)
+            record["engine"] = engine
+        for key_name in names:
             if key_name not in dotenv:
                 print(f"Not starting: {key_name} is empty in .env")
                 return 1
             env[key_name] = dotenv[key_name]
             secrets.append(dotenv[key_name])
+    env.pop("ROUTED_KEYCHECK", None)
     if args.keycheck:
         env["ROUTED_KEYCHECK"] = "1"
 
-    run_dir.mkdir(parents=True)
+    try:
+        run_dir.mkdir(parents=True)
+    except FileExistsError:
+        print(f"Not starting: run folder already exists at {run_dir}")
+        return 1
     cmd = ["uv", "run", "-q", "harbor", "run", "-d", DATASET, "-a", args.agent, "-i", args.task,
            "-n", "1", "-o", str(run_dir / "jobs"), "--quiet",
            "--override-memory-mb", str(pf.memory_cap_mb), "--memory", "limit",
@@ -377,47 +414,52 @@ def main() -> int:
     with open(run_dir / "harbor.log", "w") as out, open(run_dir / "watchdog.jsonl", "w") as wd:
         proc = subprocess.Popen(cmd, cwd=EVAL_DIR, env=env, stdout=out, stderr=subprocess.STDOUT,
                                 start_new_session=True)
-        while proc.poll() is None:
-            time.sleep(SAMPLE_EVERY_S)
-            if proc.poll() is not None:
-                break
-            mem, disk = mem_available_mb(), disk_free_gb()
-            cs = containers()
-            staging = [c for c in cs if not is_ours(c)]
-            sick = [c.name for c in staging if c.name in staging_before and
-                    (c.unhealthy or c.restarts > staging_before[c.name])]
-            leaked = secrets_on_command_lines(secrets)
-            # Harbor names containers after the compose project, not hb__; only
-            # their images carry the hb__ prefix, so match stats rows by name.
-            our_names = {c.name for c in cs if is_ours(c)}
-            stats = sh("docker", "stats", "--no-stream", "--format",
-                       "{{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}", timeout=90).splitlines()
-            rows = [r.split("\t") for r in stats if r.count("\t") == 2]
-            staging_cpu_max = max((float(cpu.rstrip("%")) for name, cpu, _ in rows
-                                   if name not in our_names
-                                   and cpu.rstrip("%").replace(".", "", 1).isdigit()), default=0.0)
-            sample = {"at": now(), "elapsed_s": int(time.time() - started), "mem_available_mb": mem,
-                      "disk_free_gb": round(disk, 1), "load_1m": round(os.getloadavg()[0], 2),
-                      "ours": [f"{c.name} {c.status}" for c in cs if is_ours(c)],
-                      "ours_stats": ["\t".join(r) for r in rows if r[0] in our_names],
-                      "staging_cpu_max_pct": staging_cpu_max,
-                      "staging_problems": sick, "key_on_command_line": leaked}
-            wd.write(json.dumps(sample) + "\n")
-            wd.flush()
-            if mem < MIN_MEM_FREE_MB:
-                stop_reason = f"memory available {mem} MB < {MIN_MEM_FREE_MB} MB"
-            elif disk < MIN_DISK_DURING_GB:
-                stop_reason = f"disk free {disk:.1f} GB < {MIN_DISK_DURING_GB} GB"
-            elif sick:
-                stop_reason = "staging containers unhealthy or restarted: " + ", ".join(sick)
-            elif leaked:
-                stop_reason = "an API key appeared on a host command line"
-            elif time.time() - started > RUN_HARD_LIMIT_S:
-                stop_reason = f"run exceeded {RUN_HARD_LIMIT_S // 60} minutes"
-            if stop_reason:
-                log.append(f"stopping: {stop_reason}")
-                stop(proc, log)
-                break
+        try:
+            while proc.poll() is None:
+                time.sleep(SAMPLE_EVERY_S)
+                if proc.poll() is not None:
+                    break
+                mem, disk = mem_available_mb(), disk_free_gb()
+                cs = containers()
+                staging = [c for c in cs if not is_ours(c)]
+                sick = [c.name for c in staging if c.name in staging_before and
+                        (c.unhealthy or c.restarts > staging_before[c.name])]
+                leaked = secrets_on_command_lines(secrets)
+                # Harbor names containers after the compose project, not hb__; only
+                # their images carry the hb__ prefix, so match stats rows by name.
+                our_names = {c.name for c in cs if is_ours(c)}
+                stats = sh("docker", "stats", "--no-stream", "--format",
+                           "{{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}", timeout=90).splitlines()
+                rows = [r.split("\t") for r in stats if r.count("\t") == 2]
+                staging_cpu_max = max((float(cpu.rstrip("%")) for name, cpu, _ in rows
+                                       if name not in our_names
+                                       and cpu.rstrip("%").replace(".", "", 1).isdigit()), default=0.0)
+                sample = {"at": now(), "elapsed_s": int(time.time() - started), "mem_available_mb": mem,
+                          "disk_free_gb": round(disk, 1), "load_1m": round(os.getloadavg()[0], 2),
+                          "ours": [f"{c.name} {c.status}" for c in cs if is_ours(c)],
+                          "ours_stats": ["\t".join(r) for r in rows if r[0] in our_names],
+                          "staging_cpu_max_pct": staging_cpu_max,
+                          "staging_problems": sick, "key_on_command_line": leaked}
+                wd.write(json.dumps(sample) + "\n")
+                wd.flush()
+                if mem < MIN_MEM_FREE_MB:
+                    stop_reason = f"memory available {mem} MB < {MIN_MEM_FREE_MB} MB"
+                elif disk < MIN_DISK_DURING_GB:
+                    stop_reason = f"disk free {disk:.1f} GB < {MIN_DISK_DURING_GB} GB"
+                elif sick:
+                    stop_reason = "staging containers unhealthy or restarted: " + ", ".join(sick)
+                elif leaked:
+                    stop_reason = "an API key appeared on a host command line"
+                elif time.time() - started > RUN_HARD_LIMIT_S:
+                    stop_reason = f"run exceeded {RUN_HARD_LIMIT_S // 60} minutes"
+                if stop_reason:
+                    log.append(f"stopping: {stop_reason}")
+                    stop(proc, log)
+                    break
+        except KeyboardInterrupt:
+            stop_reason = "interrupted"
+            log.append("stopping: interrupted")
+            stop(proc, log)
         exit_code = proc.wait()
 
     cleanup(task_slug, before_ids, log)

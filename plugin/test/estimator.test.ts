@@ -57,3 +57,18 @@ test("stepping down from Sol to Haiku pays back on cheaper output and cache writ
 	assert.equal(e.pays, true);
 	assert.ok(e.promptTokens.target > e.promptTokens.current); // Haiku counts more tokens
 });
+
+test("saved cache warming extends freshness; a cold effort change still prices a rewrite", () => {
+	const now = Date.now();
+	const calls = callsOf(modelCall(SOL, { cacheWrite: 5_000, output: 100 }, [], now - 1_900_000));
+	const cacheWarming = [{ modelKey: SOL, timestamp: now - 100, usage: { cacheRead: 5_000 } }];
+	const args = {
+		calls, prices, current: SOL, target: SOL, newTextTokens: 200, remainingCalls: 1,
+		now, compactedAt: null, cacheWarming,
+	};
+	assert.equal(stayVsSwitch(args).cachedTokens.target, 5_000);
+	const change = stayVsSwitch({ ...args, targetCacheReset: true });
+	assert.equal(change.cachedTokens.target, 0);
+	assert.ok(change.switch.usd > change.stay.usd);
+	assert.equal(stayVsSwitch({ ...args, compactedAt: now - 50 }).cachedTokens.current, 0);
+});

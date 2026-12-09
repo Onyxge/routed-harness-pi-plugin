@@ -1,0 +1,60 @@
+{
+  "requests": [
+    {
+      "model": "frontier",
+      "parent": true,
+      "tools": 5
+    },
+    {
+      "model": "routine",
+      "parent": false,
+      "tools": 0
+    },
+    {
+      "model": "frontier",
+      "parent": true,
+      "tools": 5
+    },
+    {
+      "model": "frontier",
+      "parent": false,
+      "tools": 0
+    },
+    {
+      "model": "frontier",
+      "parent": true,
+      "tools": 5
+    }
+  ],
+  "decisions": [
+    {
+      "to": "B",
+      "rules": [
+        "T1"
+      ],
+      "status": "answered"
+    },
+    {
+      "to": "A",
+      "rules": [
+        "T1",
+        "F1"
+      ],
+      "status": "answered"
+    }
+  ],
+  "child_usage": [
+    {
+      "model": "routine",
+      "input": 80,
+      "output": 8
+    },
+    {
+      "model": "frontier",
+      "input": 80,
+      "output": 8
+    }
+  ],
+  "estimated_subtask_cost_usd": 0.000252,
+  "billed_usd": 0
+}

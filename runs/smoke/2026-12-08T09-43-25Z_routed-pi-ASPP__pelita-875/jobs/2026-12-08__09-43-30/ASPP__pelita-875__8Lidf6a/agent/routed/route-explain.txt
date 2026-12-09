@@ -1,0 +1,10 @@
+Call 1: started on A (openrouter/openai/gpt-6.2-sol, effort medium). Rules: S1. start on A. Estimated next call: stay $0.0033, switch $0.0002. Reported cost $0.0037.
+Call 2: stayed on A (openrouter/openai/gpt-6.2-sol, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0009, switch $0.0004. Reported cost $0.0010.
+Call 3: stayed on A (openrouter/openai/gpt-6.2-sol, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0010, switch $0.0004. Reported cost $0.0010.
+Call 4: stayed on A (openrouter/openai/gpt-6.2-sol, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0075, switch $0.0012. Reported cost $0.0085.
+Call 5: stayed on A (openrouter/openai/gpt-6.2-sol, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0133, switch $0.0026. Reported cost $0.0139.
+Call 6: stayed on A (openrouter/openai/gpt-6.2-sol, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0035, switch $0.0029. Reported cost $0.0064.
+Call 7: switched A -> B (anthropic/claude-haiku-5-5, effort medium). Rules: G1, D1. engine advice taken: 6 clean calls after edits: routine work; switch A -> B. Estimated next call: stay $0.0031, switch $0.0031. Reported cost $0.0024.
+Call 8: stayed on B (anthropic/claude-haiku-5-5, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0003, switch $0.0029. Reported cost $0.0003.
+Call 9: stayed on B (anthropic/claude-haiku-5-5, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0003, switch $0.0032. Reported cost $0.0003.
+Call 10: stayed on B (anthropic/claude-haiku-5-5, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0003, switch $0.0032. Reported cost $0.0004.

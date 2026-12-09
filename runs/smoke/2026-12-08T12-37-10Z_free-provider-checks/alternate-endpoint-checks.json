@@ -1,0 +1,131 @@
+[
+  {
+    "provider": "Google",
+    "model": "gemini-4-hydrogen",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+    "fixture": "short",
+    "calls": [
+      {
+        "http": 200,
+        "elapsed_s": 6.916,
+        "usage": {
+          "total_tokens": 187,
+          "total_input_tokens": 141,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 141
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 24,
+          "output_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 24
+            }
+          ],
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 22,
+          "initial_input_tokens": 141
+        },
+        "tool_calls": [
+          {
+            "id": "call_6810378521575493274",
+            "type": "function_call",
+            "name": "lookup_invoice",
+            "arguments": {
+              "invoice_id": "smoke-42"
+            }
+          }
+        ],
+        "status": "requires_action",
+        "response_id": "v1_Chd2X29YYTRMaE5vbTJuc0VQMVpHVGtBVRIXdl9vWGE0TGhOb20ybnNFUDFaR1RrQVU"
+      },
+      {
+        "http": 200,
+        "elapsed_s": 6.634,
+        "usage": {
+          "total_tokens": 328,
+          "total_input_tokens": 234,
+          "input_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 234
+            }
+          ],
+          "total_cached_tokens": 0,
+          "total_output_tokens": 5,
+          "output_tokens_by_modality": [
+            {
+              "modality": "text",
+              "tokens": 5
+            }
+          ],
+          "total_tool_use_tokens": 0,
+          "total_thought_tokens": 89,
+          "initial_input_tokens": 234
+        },
+        "answer": "1275",
+        "status": "completed",
+        "response_id": "v1_Chd2X29YYTRMaE5vbTJuc0VQMVpHVGtBVRIXeHZvWGEtUDhOLTc5dmRJUDN1YXVtQWc",
+        "answer_verified_via": "GET stored interaction, steps[].model_output.content"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "provider": "Requesty",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "endpoint": "https://router.requesty.ai/v1/chat/completions",
+    "fixture": "short",
+    "calls": [
+      {
+        "http": 200,
+        "elapsed_s": 0.944,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "usage": {
+          "completion_tokens": 80,
+          "completion_tokens_details": {
+            "reasoning_tokens": 48
+          },
+          "prompt_tokens": 329,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 409,
+          "cost": 0
+        },
+        "finish_reason": "tool_calls",
+        "response_id": "rqsty-cmpl-ce2e3c33-8100-450c-aa83-5618f4f15f89",
+        "tool_calls": [
+          {
+            "arguments": "{\"invoice_id\": \"smoke-42\"}",
+            "name": "lookup_invoice"
+          }
+        ]
+      },
+      {
+        "http": 200,
+        "elapsed_s": 3.435,
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "usage": {
+          "completion_tokens": 206,
+          "completion_tokens_details": {
+            "reasoning_tokens": 200
+          },
+          "prompt_tokens": 400,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 606,
+          "cost": 0
+        },
+        "finish_reason": "stop",
+        "response_id": "rqsty-cmpl-52d0a95b-49c1-4f61-a7b8-e6022b9b9988",
+        "answer": "1275"
+      }
+    ],
+    "passed": true
+  }
+]

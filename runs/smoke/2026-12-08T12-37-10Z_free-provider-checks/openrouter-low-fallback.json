@@ -1,0 +1,64 @@
+{
+  "model": "liquid/lfm-3-1.7b:free",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "catalog_price_usd_per_token": {
+    "prompt": "0",
+    "completion": "0"
+  },
+  "paid_reference_price_usd_per_million": {
+    "prompt": 0.08,
+    "completion": 0.2,
+    "input_cache_read": 0.02
+  },
+  "long_fixture": "provider-api-checks.json",
+  "calls": [
+    {
+      "http": 200,
+      "elapsed_s": 7.187,
+      "response_id": "gen-1796733556-UoQv4mMA6gx8iwRY358s",
+      "provider": "Liquid",
+      "model": "liquid/lfm-3-1.7b:free",
+      "usage": {
+        "prompt_tokens": 32938,
+        "completion_tokens": 258,
+        "total_tokens": 33196,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 234,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+        {
+          "name": "lookup_invoice",
+          "arguments": "{\"invoice_id\": \"smoke-42\"}"
+        }
+      ]
+    },
+    {
+      "http": 429,
+      "elapsed_s": 0.35,
+      "response_id": null,
+      "provider": null,
+      "model": null,
+      "usage": null,
+      "finish_reason": null,
+      "answer": ""
+    }
+  ],
+  "passed": false
+}

@@ -34,7 +34,7 @@ Rules that force a model override the engine: floors, the step-up signals and th
 
 A task starts on A. The exception is when the engine is at least 0.9 confident (*guess*) that the task is routine. Then it starts on B.
 
-Engine 1 (rules) cannot judge this from the task text, so it always starts on A. Engine 2 (Jev) can. Floors still apply from the first edit.
+Engine 1 (rules) always starts on A. Engine 2 (Jev) can suggest B from the available session features, which include prompt size. Jev does not receive the task text. Floors still apply from the first edit.
 
 ## Floors: minimum model, applied last (F1 to F5)
 
@@ -91,18 +91,18 @@ The price table includes Haiku's higher prices above 100,000 tokens and Sol's ab
 
 ## Effort (E1)
 
-The engine may suggest an effort within the set allowed for the model in use (M1). What an effort change costs depends on the model. Both cases were measured on 7 Dec (`runs/smoke/2026-12-07T20-45-00Z_midrun-switch`).
+The engine may suggest an allowed effort for the chosen model (M1), subject to the same confidence threshold (G1). A retry keeps the previous effort. Floors keep at least A's default effort. Both cases below were measured on 7 Dec (`runs/smoke/2026-12-07T20-45-00Z_midrun-switch`).
 
 - **A (Sol)**: Pi changes Sol's top-level effort setting, and that empties Sol's cache. The next call writes the whole conversation again (1,135 tokens, none read from the cache). An effort change on A is therefore priced like a switch.
 - **B (Haiku)**: Pi sends the new effort as a marker inside the conversation, and the cache survives (2,361 tokens read from the cache on the next call). An effort change on B costs no more than a normal call.
 
 ## Sub-tasks (T1)
 
-A sub-task starts with an empty cache, so choosing its model has no switch cost. Its default is B, and floors apply inside it.
+A sub-task starts in a fresh Pi context. Its default is B at the configured effort. The parent supplies a goal, file paths, findings, constraints and a done condition. An active parent floor or a sensitive path named in the spec selects A. The child returns analysis for the parent and has no editing tools. The estimate assumes a cold cache.
 
 ## Requests outside the task (X1)
 
-Pi also makes requests that are not steps of the task, such as the summary it writes when it compacts a long conversation. These go to the model that answered last, whose cache already holds the conversation. They change no routing state, and they are recorded without a cost because Pi does not report one for them.
+Pi also makes requests such as compaction summaries outside the task loop. For these requests the plugin selects the last answering model and effort. It leaves routing state untouched. Pi saves available compaction and cache-warming usage in the session file, which the results builder uses to calculate cost.
 
 ## Off switch (O1)
 

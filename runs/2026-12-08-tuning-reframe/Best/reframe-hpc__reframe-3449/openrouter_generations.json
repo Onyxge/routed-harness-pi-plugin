@@ -1,0 +1,420 @@
+[
+ {
+  "responseId": "gen-1796737595-wfZtm5mJDu2VEEiclGS7",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 1286,
+  "native_cached": 0,
+  "native_completion": 50,
+  "native_reasoning": 0,
+  "cost_usd": 0.0037135,
+  "cache_discount": -0.0006415,
+  "pi_usage": {
+   "input": 3,
+   "output": 50,
+   "cacheRead": 0,
+   "cacheWrite": 1283,
+   "reasoning": 0,
+   "totalTokens": 1336,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.0005,
+    "cacheRead": 0,
+    "cacheWrite": 0.0032075,
+    "total": 0.0037135,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796737598-zPeJCTmgxJ3dceAZ7kLA",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 1436,
+  "native_cached": 1283,
+  "native_completion": 82,
+  "native_reasoning": 0,
+  "cost_usd": 0.0013293,
+  "cache_discount": 0.0023627,
+  "pi_usage": {
+   "input": 3,
+   "output": 82,
+   "cacheRead": 1283,
+   "cacheWrite": 150,
+   "reasoning": 0,
+   "totalTokens": 1518,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00082,
+    "cacheRead": 0.0001283,
+    "cacheWrite": 0.000375,
+    "total": 0.0013293,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796737601-n20r42huEUMI3j27sd7Z",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 1710,
+  "native_cached": 1433,
+  "native_completion": 62,
+  "native_reasoning": 0,
+  "cost_usd": 0.0014543,
+  "cache_discount": 0.0025857,
+  "pi_usage": {
+   "input": 3,
+   "output": 62,
+   "cacheRead": 1433,
+   "cacheWrite": 274,
+   "reasoning": 0,
+   "totalTokens": 1772,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00062,
+    "cacheRead": 0.00014330000000000001,
+    "cacheWrite": 0.000685,
+    "total": 0.0014543,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796737604-KbOsC0mJ5xFRzDgZeqmH",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 1857,
+  "native_cached": 1707,
+  "native_completion": 81,
+  "native_reasoning": 0,
+  "cost_usd": 0.0013542,
+  "cache_discount": 0.0031698,
+  "pi_usage": {
+   "input": 3,
+   "output": 81,
+   "cacheRead": 1707,
+   "cacheWrite": 147,
+   "reasoning": 0,
+   "totalTokens": 1938,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00081,
+    "cacheRead": 0.0001707,
+    "cacheWrite": 0.0003675,
+    "total": 0.0013542,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796737607-nHhkox71Gf4zgInL6xtT",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 2551,
+  "native_cached": 1854,
+  "native_completion": 198,
+  "native_reasoning": 0,
+  "cost_usd": 0.0039064,
+  "cache_discount": 0.0031756,
+  "pi_usage": {
+   "input": 3,
+   "output": 198,
+   "cacheRead": 1854,
+   "cacheWrite": 694,
+   "reasoning": 0,
+   "totalTokens": 2749,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00198,
+    "cacheRead": 0.0001854,
+    "cacheWrite": 0.001735,
+    "total": 0.0039064,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796737612-XTdH2rAV8mnblWdu8vkE",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 7708,
+  "native_cached": 2548,
+  "native_completion": 151,
+  "native_reasoning": 18,
+  "cost_usd": 0.0146633,
+  "cache_discount": 0.0022627,
+  "pi_usage": {
+   "input": 3,
+   "output": 151,
+   "cacheRead": 2548,
+   "cacheWrite": 5157,
+   "reasoning": 18,
+   "totalTokens": 7859,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00151,
+    "cacheRead": 0.0002548,
+    "cacheWrite": 0.0128925,
+    "total": 0.0146633,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796737618-BPOVi2N7zi9JuA2YNAk7",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 8177,
+  "native_cached": 7705,
+  "native_completion": 206,
+  "native_reasoning": 63,
+  "cost_usd": 0.004009,
+  "cache_discount": 0.014405,
+  "pi_usage": {
+   "input": 3,
+   "output": 206,
+   "cacheRead": 7705,
+   "cacheWrite": 469,
+   "reasoning": 63,
+   "totalTokens": 8383,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00206,
+    "cacheRead": 0.0007705,
+    "cacheWrite": 0.0011725,
+    "total": 0.004009,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796737625-yZXg9hzXUlx9kebJ3rOn",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 11431,
+  "native_cached": 8174,
+  "native_completion": 94,
+  "native_reasoning": 13,
+  "cost_usd": 0.0098984,
+  "cache_discount": 0.0139036,
+  "pi_usage": {
+   "input": 3,
+   "output": 94,
+   "cacheRead": 8174,
+   "cacheWrite": 3254,
+   "reasoning": 13,
+   "totalTokens": 11525,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00094,
+    "cacheRead": 0.0008174,
+    "cacheWrite": 0.008135,
+    "total": 0.0098984,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796737628-GedoNQX12WHkmfMqrlz9",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 11618,
+  "native_cached": 11428,
+  "native_completion": 107,
+  "native_reasoning": 0,
+  "cost_usd": 0.0026863,
+  "cache_discount": 0.0216197,
+  "pi_usage": {
+   "input": 3,
+   "output": 107,
+   "cacheRead": 11428,
+   "cacheWrite": 187,
+   "reasoning": 0,
+   "totalTokens": 11725,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00107,
+    "cacheRead": 0.0011428,
+    "cacheWrite": 0.0004675,
+    "total": 0.0026863,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "gen-1796737632-xDlw3ZKJZ9TFjnebWk0J",
+  "pi_provider": "openrouter",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "OpenAI",
+  "native_prompt": 12059,
+  "native_cached": 11615,
+  "native_completion": 677,
+  "native_reasoning": 466,
+  "cost_usd": 0.00904,
+  "cache_discount": 0.021848,
+  "pi_usage": {
+   "input": 3,
+   "output": 677,
+   "cacheRead": 11615,
+   "cacheWrite": 441,
+   "reasoning": 466,
+   "totalTokens": 12736,
+   "cost": {
+    "input": 6e-06,
+    "output": 0.00677,
+    "cacheRead": 0.0011615000000000002,
+    "cacheWrite": 0.0011025,
+    "total": 0.00904,
+    "totalFromProvider": true
+   }
+  }
+ },
+ {
+  "responseId": "msg_011ChpMzYJpuH4PJvyDwjf66",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 2030,
+   "cacheRead": 0,
+   "cacheWrite": 21027,
+   "totalTokens": 23059,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 0.001015,
+    "cacheRead": 0,
+    "cacheWrite": 0.002628375,
+    "total": 0.003643575,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 1414
+  }
+ },
+ {
+  "responseId": "msg_011ChpN1hZUYNYPEqj55QA6j",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 253,
+   "cacheRead": 21027,
+   "cacheWrite": 2224,
+   "totalTokens": 23506,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 0.0001265,
+    "cacheRead": 0.00021027,
+    "cacheWrite": 0.000278,
+    "total": 0.0006149700000000001,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 40
+  }
+ },
+ {
+  "responseId": "msg_011ChpN1wpDcTfVehW51B5S8",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 207,
+   "cacheRead": 23251,
+   "cacheWrite": 482,
+   "totalTokens": 23942,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 0.0001035,
+    "cacheRead": 0.00023251,
+    "cacheWrite": 6.025e-05,
+    "total": 0.00039645999999999995,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 41
+  }
+ },
+ {
+  "responseId": "msg_011ChpN2Kd9JxkTAF2TyeDKm",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 170,
+   "cacheRead": 23733,
+   "cacheWrite": 587,
+   "totalTokens": 24492,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 8.5e-05,
+    "cacheRead": 0.00023733,
+    "cacheWrite": 7.3375e-05,
+    "total": 0.000395905,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 0
+  }
+ },
+ {
+  "responseId": "msg_011ChpN2yk5p25b8KnEqkyjV",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 311,
+   "cacheRead": 24320,
+   "cacheWrite": 319,
+   "totalTokens": 24952,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 0.0001555,
+    "cacheRead": 0.0002432,
+    "cacheWrite": 3.9875e-05,
+    "total": 0.00043877499999999997,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 21
+  }
+ },
+ {
+  "responseId": "msg_011ChpN3DY42h5jH2rHvf6TF",
+  "pi_provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "cost_usd": null,
+  "pi_usage": {
+   "input": 2,
+   "output": 436,
+   "cacheRead": 24639,
+   "cacheWrite": 346,
+   "totalTokens": 25423,
+   "cost": {
+    "input": 2.0000000000000002e-07,
+    "output": 0.000218,
+    "cacheRead": 0.00024639000000000003,
+    "cacheWrite": 4.325e-05,
+    "total": 0.0005078400000000001,
+    "totalFromProvider": false
+   },
+   "cacheWrite1h": 0,
+   "reasoning": 0
+  }
+ }
+]

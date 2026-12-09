@@ -1,0 +1,50 @@
+{
+  "parent_model_requests": 0,
+  "children": [
+    {
+      "spec": "routine",
+      "returned_marker": true,
+      "usage_recorded_in_parent": true,
+      "model": "anthropic/claude-haiku-5-5",
+      "usage": {
+        "input": 4,
+        "output": 10,
+        "cacheRead": 0,
+        "cacheWrite": 713,
+        "totalTokens": 727,
+        "cost": {
+          "input": 4.0000000000000003e-7,
+          "output": 0.000005,
+          "cacheRead": 0,
+          "cacheWrite": 0.000089125,
+          "total": 0.000094525,
+          "totalFromProvider": false
+        },
+        "cacheWrite1h": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "spec": "protected",
+      "returned_marker": true,
+      "usage_recorded_in_parent": true,
+      "model": "openrouter/openai/gpt-6.2-sol",
+      "usage": {
+        "input": 436,
+        "output": 8,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "reasoning": 0,
+        "totalTokens": 444,
+        "cost": {
+          "input": 0.0008719999999999999,
+          "output": 0.00008,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 0.000952,
+          "totalFromProvider": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+version: 1
+models:
+  google/gemini-4-hydrogen:
+    tiers:
+    - up_to_prompt_tokens: null
+      input: 1.5
+      output: 7.5
+      cache_read: 0.075
+      cache_write: 1.5
+  requesty/nvidia/nemotron-3-ultra-550b-a55b:
+    tiers:
+    - up_to_prompt_tokens: null
+      input: 0.25
+      output: 2.0
+      cache_read: 0.1
+      cache_write: 0.25

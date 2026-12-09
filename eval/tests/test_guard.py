@@ -1,5 +1,9 @@
 """The guard prunes only this task's build-cache records, never other users'."""
 
+import fcntl
+from unittest.mock import Mock
+
+from routed_eval import guard
 from routed_eval.guard import task_buildcache_ids, task_image_repo
 
 SLUG = "valohai__valohai-cli-321"
@@ -43,3 +47,25 @@ def test_harbor_containers_are_recognised_by_compose_project():
     # Staging services on the same server are never matched.
     assert not is_harbor("tenx-compass-fresh-20260917", "tenx_compass:check-8a93e2b")
     assert not is_harbor("", "ttms-platform:dev-339633f")
+
+
+def test_guard_refuses_a_second_run_while_the_first_is_building(monkeypatch, tmp_path):
+    lock_path = tmp_path / "harbor.lock"
+    monkeypatch.setattr(guard, "LOCK_PATH", lock_path)
+    run = Mock()
+    monkeypatch.setattr(guard, "run", run)
+
+    with lock_path.open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        assert guard.main(["--label", "other-run", "--task", f"swe-rebench/{SLUG}"]) == 1
+
+    run.assert_not_called()
+
+
+def test_guard_uses_the_package_slug_for_preflight(monkeypatch):
+    preflight = Mock(return_value=guard.Preflight(ok=True))
+    monkeypatch.setattr(guard, "preflight", preflight)
+
+    assert guard.main(["--label", "name-check", "--task", f"swe-rebench/{SLUG}", "--preflight-only"]) == 0
+
+    preflight.assert_called_once_with(SLUG)

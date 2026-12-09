@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "terminal_error_http": 429,
+  "successful_calls": 6,
+  "switch_call": 4,
+  "first_prompt_tokens": 37825,
+  "cached_tokens_before_switch": 35922,
+  "cached_tokens_on_switch": 0,
+  "cached_tokens_after_switch": 35072,
+  "actual_cost_usd": 0
+}

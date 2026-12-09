@@ -1,0 +1,5 @@
+Call 1: started on B (anthropic/claude-haiku-5-5, effort low). Rules: S1, E1. start on B: engine is 0.90 sure the task is routine; effort medium -> low. Estimated next call: stay $0.0033, switch $0.0002. Reported cost $0.0004.
+Call 2: stayed on B (anthropic/claude-haiku-5-5, effort low). Rules: none. no rule changed the model. Estimated next call: stay $0.0005, switch $0.0080. Reported cost $0.0003.
+Call 3: stayed on B (anthropic/claude-haiku-5-5, effort low). Rules: none. no rule changed the model. Estimated next call: stay $0.0002, switch $0.0074. Reported cost $0.0002.
+Call 4: stayed on B (anthropic/claude-haiku-5-5, effort low). Rules: none. no rule changed the model. Estimated next call: stay $0.0002, switch $0.0081. Reported cost $0.0003.
+Call 5: stayed on B (anthropic/claude-haiku-5-5, effort low). Rules: none. no rule changed the model. Estimated next call: stay $0.0002, switch $0.0091. Reported cost $0.0002.

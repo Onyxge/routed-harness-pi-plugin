@@ -14,6 +14,7 @@ export interface DecisionInput {
 	reason: "user" | "continuation" | "retry" | "direct";
 	callsSoFar: number;
 	current: Tier | null; // tier of the model that answered last
+	currentEffort?: string;
 	advice: Advice;
 	activeSignals: string[];
 	cleanStreak: number;
@@ -27,6 +28,7 @@ export interface DecisionInput {
 	latencyRatioB: number | null; // median B latency / median A latency in this task
 	bCalls: number;
 	retryTier: Tier | null;
+	retryEffort?: string;
 }
 
 export interface Decision {
@@ -154,10 +156,26 @@ export function decide(i: DecisionInput): Decision {
 		rules.push(...i.floorsFired);
 	}
 
+	const model = p.models[tier];
+	const previous = tier === i.current && model.allowed_efforts.includes(i.currentEffort ?? "")
+		? i.currentEffort! : model.effort;
+	let effort = i.reason === "retry" && tier === i.retryTier && i.retryEffort && model.allowed_efforts.includes(i.retryEffort)
+		? i.retryEffort : previous;
+	if (i.reason !== "retry" && i.advice.tier === tier && i.advice.confidence >= p.engine_advice.min_confidence &&
+		i.advice.effort && model.allowed_efforts.includes(i.advice.effort)) {
+		effort = i.advice.effort;
+	}
+	if (i.floorsFired.length && model.allowed_efforts.indexOf(effort) < model.allowed_efforts.indexOf(model.effort)) {
+		effort = model.effort;
+	}
+	if (effort !== previous) {
+		rules.push(p.effort.id);
+		reasons.push(`effort ${previous} -> ${effort}`);
+	}
 	if (i.current !== null && tier !== i.current) reasons.push(`switch ${i.current} -> ${tier}`);
 	return {
 		tier,
-		effort: p.models[tier].effort,
+		effort,
 		rules: [...new Set(rules)],
 		forcedBy,
 		reasons,

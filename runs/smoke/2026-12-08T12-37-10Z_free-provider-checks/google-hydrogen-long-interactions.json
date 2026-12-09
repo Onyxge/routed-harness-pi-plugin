@@ -1,0 +1,82 @@
+{
+  "provider": "Google",
+  "model": "gemini-4-hydrogen",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "fixture": "long",
+  "calls": [
+    {
+      "http": 200,
+      "elapsed_s": 4.961,
+      "response_id": "v1_Chdfdm9YYTcySERiYXVuc0VQcjllaG1BVRIXX3ZvWGE3MkhEYmF1bnNFUHI5ZWhtQVU",
+      "model": "gemini-4-hydrogen",
+      "status": "requires_action",
+      "usage": {
+        "total_tokens": 37104,
+        "total_input_tokens": 37058,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 37058
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 24,
+        "output_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 24
+          }
+        ],
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 22,
+        "initial_input_tokens": 37058
+      },
+      "tool_calls": [
+        {
+          "id": "call_14894556570106262474",
+          "type": "function_call",
+          "name": "lookup_invoice",
+          "arguments": {
+            "invoice_id": "smoke-42"
+          }
+        }
+      ]
+    },
+    {
+      "http": 200,
+      "elapsed_s": 4.26,
+      "response_id": "v1_Chdfdm9YYTcySERiYXVuc0VQcjllaG1BVRIXQV9zWGE3Q0NIUHJOdmRJUHJKR2N1QTg",
+      "model": "gemini-4-hydrogen",
+      "status": "completed",
+      "usage": {
+        "total_tokens": 37242,
+        "total_input_tokens": 37151,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 37151
+          }
+        ],
+        "total_cached_tokens": 35009,
+        "cached_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 35009
+          }
+        ],
+        "total_output_tokens": 5,
+        "output_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 5
+          }
+        ],
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 86,
+        "initial_input_tokens": 37151
+      },
+      "answer": "1275"
+    }
+  ],
+  "passed": true
+}

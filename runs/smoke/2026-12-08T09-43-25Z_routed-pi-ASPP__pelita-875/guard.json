@@ -1,0 +1,99 @@
+{
+ "label": "routed-pi-ASPP__pelita-875",
+ "task": "*ASPP__pelita-875",
+ "agent": "routed_eval.routed_pi:RoutedPi",
+ "model": "routed/auto",
+ "preflight": {
+  "ok": true,
+  "reasons": [],
+  "memory_cap_mb": 8192,
+  "at": "2026-12-08T09:43:27Z",
+  "disk_free_gb": 30.2,
+  "task_image_estimate_gb": 3.0,
+  "mem_available_mb": 14044,
+  "load_1m": 0.89,
+  "staging": {
+   "ttms-platform-dev-app-1": {
+    "status": "Up 2 weeks (healthy)",
+    "restarts": 0
+   },
+   "tenx-compass-fresh-20260917-worker-1": {
+    "status": "Up 2 weeks (healthy)",
+    "restarts": 0
+   },
+   "tenx-compass-fresh-20260917-api-1": {
+    "status": "Up 2 weeks (healthy)",
+    "restarts": 0
+   },
+   "eagle_v4_staging-eagle-mcp-dev-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   },
+   "eagle_v4_staging-backend-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   },
+   "tenai-webapp-1": {
+    "status": "Up 5 weeks (healthy)",
+    "restarts": 0
+   },
+   "career-scenario-simulator-app-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   },
+   "tenx_content_extractor-app-1": {
+    "status": "Up 5 weeks",
+    "restarts": 0
+   }
+  }
+ },
+ "command": [
+  "uv",
+  "run",
+  "-q",
+  "harbor",
+  "run",
+  "-d",
+  "swe-rebench/swe-rebench-leaderboard",
+  "-a",
+  "routed_eval.routed_pi:RoutedPi",
+  "-i",
+  "*ASPP__pelita-875",
+  "-n",
+  "1",
+  "-o",
+  "/home/yonatan/Tenx-trp2/routed-harness/runs/smoke/2026-12-08T09-43-25Z_routed-pi-ASPP__pelita-875/jobs",
+  "--quiet",
+  "--override-memory-mb",
+  "8192",
+  "--memory",
+  "limit",
+  "--agent-timeout-multiplier",
+  "0.9",
+  "--verifier-timeout-multiplier",
+  "0.2",
+  "--environment-build-timeout-multiplier",
+  "0.34",
+  "-m",
+  "routed/auto",
+  "--ak",
+  "version=1.8.0",
+  "--ak",
+  "max_turns=100"
+ ],
+ "started_at": "2026-12-08T09:43:27Z",
+ "finished_at": "2026-12-08T09:46:40Z",
+ "elapsed_s": 193,
+ "harbor_exit": 0,
+ "stopped": null,
+ "actions": [
+  "pruned 4 build-cache records",
+  "pruned 1 build-cache records",
+  "pruned 4 build-cache records"
+ ],
+ "disk_free_gb_before": 30.2,
+ "after": {
+  "disk_free_gb": 30.1,
+  "mem_available_mb": 14081
+ }
+}

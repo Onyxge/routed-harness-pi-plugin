@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "final": "ROUTE-FREE-274",
+  "calls": 8,
+  "errors": [],
+  "switch_calls": [
+    4
+  ],
+  "tool_results": [
+    {
+      "tool": "write",
+      "error": false
+    },
+    {
+      "tool": "read",
+      "error": false
+    },
+    {
+      "tool": "read",
+      "error": false
+    },
+    {
+      "tool": "read",
+      "error": true
+    },
+    {
+      "tool": "read",
+      "error": false
+    },
+    {
+      "tool": "read",
+      "error": false
+    },
+    {
+      "tool": "read",
+      "error": false
+    }
+  ],
+  "first_prompt_tokens": 37825,
+  "actual_cost_usd": 0
+}

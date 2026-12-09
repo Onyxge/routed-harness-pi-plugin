@@ -1,0 +1,27 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:03:45 0:00:00
+
+swe-rebench/swe-rebench-leaderboard • pi • claude-haiku-5-5
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 3m 45s
+Results written to 
+/home/yonatan/Tenx-trp2/routed-harness/runs/2026-12-08-tuning-pelita/B/ASPP__pel
+ita-875/jobs/2026-12-08__10-47-08/result.json
+Inspect results by running `harbor view 
+/home/yonatan/Tenx-trp2/routed-harness/runs/2026-12-08-tuning-pelita/B/ASPP__pel
+ita-875/jobs`
+Share results by running `harbor upload 
+/home/yonatan/Tenx-trp2/routed-harness/runs/2026-12-08-tuning-pelita/B/ASPP__pel
+ita-875/jobs/2026-12-08__10-47-08`
+

@@ -1,0 +1,7 @@
+Call 1: started on A (google/gemini-4-hydrogen, effort medium). Rules: S1. start on A. Estimated next call: stay $0.0624, switch $0.0106. Reported cost $0.0577.
+Call 2: stayed on A (google/gemini-4-hydrogen, effort medium). Rules: none. no rule changed the model. Estimated next call: stay $0.0578, switch $0.0097. Reported cost $0.0063.
+Call 3: stayed on A (google/gemini-4-hydrogen, effort medium). Rules: G1, D1. engine advice (B) not taken: D1 2 clean calls, need 3; D1 switch does not pay back. Estimated next call: stay $0.0067, switch $0.0097. Reported cost $0.0062.
+Call 4: switched A -> B (requesty/nvidia/nemotron-3-ultra-550b-a55b, effort medium). Rules: G1, D1, C1. engine advice (B) not taken: D1 switch does not pay back; cost ceiling: projected $0.421 > $0.13; switch A -> B. Estimated next call: stay $0.0065, switch $0.0097. Reported cost $0.0097.
+Call 5: stayed on B (requesty/nvidia/nemotron-3-ultra-550b-a55b, effort medium). Rules: C1. no rule changed the model. Estimated next call: stay $0.0097, switch $0.0067. Reported cost $0.0044.
+Call 6: stayed on B (requesty/nvidia/nemotron-3-ultra-550b-a55b, effort medium). Rules: C1. no rule changed the model. Estimated next call: stay $0.0044, switch $0.0068. Reported cost $0.0044.
+Call 7: stayed on B (requesty/nvidia/nemotron-3-ultra-550b-a55b, effort medium). Rules: C1. no rule changed the model. Estimated next call: stay $0.0044, switch $0.0068. Reported cost $0.0000.

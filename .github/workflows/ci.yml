@@ -28,3 +28,14 @@ jobs:
       - name: Run tests against the locked Harbor version
         working-directory: eval
         run: uv run --locked pytest -q tests
+
+  plugin-tests:
+    name: Plugin tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run plugin tests inside Node container
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD:/repo" -w /repo/plugin node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb \
+            sh -c 'npm ci --include=dev --ignore-scripts && npm test'

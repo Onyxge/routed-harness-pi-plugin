@@ -4,6 +4,7 @@
  * Engines are chosen by configuration only (ROUTED_ENGINE); swapping one changes no policy code.
  */
 import type { Tier } from "../config.ts";
+import type { ClassifierContext, ClassifierResult } from "@earendil-works/pi-ai";
 
 export interface Features {
 	callsSoFar: number;
@@ -13,7 +14,6 @@ export interface Features {
 	editsSoFar: number;
 	activeSignals: string[];
 	promptTokens: number;
-	taskText: string; // the user's request; engine 2 may read it, engine 1 does not
 }
 
 export interface Advice {
@@ -25,5 +25,5 @@ export interface Advice {
 
 export interface Engine {
 	name: string;
-	suggest(features: Features): Advice | Promise<Advice>;
+	suggest(features: Features, probe?: (input: ClassifierContext) => Promise<ClassifierResult>): Advice | Promise<Advice>;
 }
